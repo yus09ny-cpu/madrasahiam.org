@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Pelajar Baharu — Madrasah I AM</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Amiri & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldDeep: '#0f4c3a',
+                        emeraldDark: '#0a3629',
+                        emeraldLight: '#186a52',
+                        goldWarm: '#c8a24a',
+                        goldLight: '#dfc174',
+                        creamSoft: '#faf8f2',
+                        creamCard: '#f4f0e4',
+                        charcoal: '#222826'
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Amiri', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .bg-islamic-pattern {
+            background-color: #faf8f2;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230f4c3a' fill-opacity='0.035'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .select-card {
+            transition: all 0.2s ease;
+        }
+        .select-card:hover {
+            border-color: #c8a24a;
+        }
+        input:checked + .select-card {
+            border-color: #0f4c3a;
+            background-color: #f4f0e4;
+            box-shadow: 0 0 0 2px #0f4c3a;
+        }
+    </style>
+</head>
+<body class="bg-islamic-pattern text-charcoal font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- 1. Sticky Top Navigation -->
+    <header class="sticky top-0 z-40 bg-emeraldDeep/95 backdrop-blur-md border-b border-goldWarm/25 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="madrasah_iam.html" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-goldWarm to-goldLight flex items-center justify-center shadow-inner text-emeraldDark shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-white font-bold text-base sm:text-lg leading-tight group-hover:text-goldLight transition">Madrasah I AM</span>
+                        <span data-i18n="navTag" class="text-goldWarm text-[11px] font-semibold tracking-wider uppercase">Borang Pendaftaran</span>
+                    </div>
+                </a>
+
+                <div class="flex items-center gap-3 sm:gap-5">
+                    <!-- 3-Language Switcher -->
+                    <div class="inline-flex items-center bg-emeraldDark/90 border border-goldWarm/30 rounded-full p-1 text-xs font-bold" role="group" aria-label="Pilih Bahasa">
+                        <button type="button" data-lang="my" class="lang-btn px-2.5 sm:px-3 py-1 rounded-full transition cursor-pointer bg-goldWarm text-emeraldDark">MY</button>
+                        <button type="button" data-lang="id" class="lang-btn px-2.5 sm:px-3 py-1 rounded-full transition cursor-pointer text-creamSoft/80 hover:text-white">ID</button>
+                        <button type="button" data-lang="en" class="lang-btn px-2.5 sm:px-3 py-1 rounded-full transition cursor-pointer text-creamSoft/80 hover:text-white">EN</button>
+                    </div>
+                    <a href="madrasah_iam.html" data-i18n="navHome" class="hidden sm:inline text-creamSoft/90 hover:text-goldLight text-sm font-medium transition">Utama</a>
+                    <a href="#intro-akidah-section" data-i18n="navPortal" class="hidden md:inline-flex items-center bg-white/10 hover:bg-white/20 border border-goldWarm/40 text-goldLight text-xs font-bold px-4 py-2 rounded-full transition">Portal Kursus</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Hero Header -->
+    <section class="bg-emeraldDeep text-white pt-10 pb-16 sm:pt-12 sm:pb-20 px-4 sm:px-6 lg:px-8 border-b border-goldWarm/25 text-center">
+        <div class="max-w-4xl mx-auto">
+            <span data-i18n="heroBadge" class="inline-flex items-center gap-2 bg-white/10 border border-goldWarm/40 text-goldLight text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-4">
+                100% Online • Yuran Sifar (Infaq Apa Yang Termampu)
+            </span>
+            <h1 data-i18n="heroTitle" class="font-serif text-3xl sm:text-5xl font-bold leading-tight mb-3">
+                Pendaftaran Pelajar Baharu
+            </h1>
+            <p data-i18n="heroSubtitle" class="text-creamSoft/85 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                Sertai Madrasah I AM merentasi 4 Fakulti Utama. Tonton video pengenalan Topik 1–10 dan cuba kuiz Akidah di bawah sebelum melengkapkan pendaftaran anda.
+            </p>
+        </div>
+    </section>
+
+    <!-- 3. Main Content Container -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 -mt-8 pb-20 relative z-20 space-y-8">
+
+        <!-- Section A: Video Pengenalan Topik 1-10 & Kuiz Akidah (3 Bahasa) -->
+        <section id="intro-akidah-section" class="bg-white rounded-3xl shadow-xl border border-goldWarm/25 overflow-hidden">
+            <div class="bg-emeraldDeep text-white px-6 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span data-i18n="introKicker" class="text-[11px] font-bold uppercase tracking-widest text-goldLight">Gambaran Awal Kurikulum • 3 Bahasa</span>
+                    <h2 data-i18n="introTitle" class="font-serif text-2xl sm:text-3xl font-bold mt-0.5">Video Pengenalan Topik 1–10 &amp; Kuiz Akidah</h2>
+                </div>
+                <span data-i18n="introBadge" class="inline-flex items-center self-start sm:self-center text-xs font-bold bg-goldWarm text-emeraldDark px-3.5 py-1.5 rounded-full">Tonton &amp; Uji Sebelum Daftar</span>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+                <p data-i18n="introDesc" class="text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                    Tonton video pengenalan ringkas bagi Topik 1–10 (Kursus Akidah Islam) dalam bahasa pilihan anda untuk memahami kualiti pengajian Madrasah I AM sebelum mendaftar.
+                </p>
+
+                <!-- Responsive YouTube Video Embed (Auto-switches with MY/ID/EN) -->
+                <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-emeraldDark shadow-inner border border-emeraldDeep/15">
+                    <iframe id="reg-intro-iframe" class="absolute inset-0 w-full h-full"
+                        src="https://www.youtube.com/embed/KmRxjqmuzb4?rel=0"
+                        title="Video Pengenalan Topik 1-10 - Madrasah I AM"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <!-- 10-Topic Quick Preview Grid -->
+                <div class="bg-creamSoft rounded-2xl p-4 sm:p-5 border border-goldWarm/25">
+                    <h3 data-i18n="topicsPreviewTitle" class="text-xs font-bold uppercase tracking-wider text-emeraldDeep mb-3">Ringkasan 10 Topik Akidah Islam:</h3>
+                    <div id="topics-preview-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-charcoal/85"></div>
+                </div>
+
+                <!-- Action Bar -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <button type="button" id="btn-toggle-quiz" class="flex-1 inline-flex items-center justify-center gap-2 bg-emeraldDeep hover:bg-emeraldLight text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow transition cursor-pointer">
+                        <svg class="w-4 h-4 text-goldLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span data-i18n="btnStartQuiz">Mula Kuiz Akidah Topik 1–10</span>
+                    </button>
+                    <button type="button" id="btn-open-quiz-inline"
+                       class="inline-flex items-center justify-center gap-2 bg-creamCard hover:bg-goldWarm/25 border border-goldWarm/40 text-emeraldDeep font-bold text-sm px-5 py-3.5 rounded-xl transition cursor-pointer">
+                        <span data-i18n="btnOpenQuizFull">Buka Kuiz Penuh</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                </div>
+
+                <!-- Inline Mini Quiz Container (3-Language) -->
+                <div id="inline-quiz-box" class="hidden bg-creamSoft/70 border-2 border-emeraldDeep/20 rounded-2xl p-5 sm:p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-goldWarm/30">
+                        <span id="iq-counter" class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">Soalan 1 / 10</span>
+                        <span id="iq-score" class="text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Skor: 0 / 10</span>
+                    </div>
+                    <h4 id="iq-topic" class="text-sm font-bold text-goldWarm"></h4>
+                    <p id="iq-question" class="text-sm sm:text-base font-semibold text-charcoal leading-relaxed"></p>
+                    <div id="iq-options" class="space-y-2"></div>
+                    <div id="iq-feedback" class="hidden rounded-xl p-3.5 text-xs sm:text-sm leading-relaxed"></div>
+                    <div class="flex items-center justify-between pt-2">
+                        <button type="button" id="iq-prev" class="px-4 py-2 rounded-lg text-xs font-bold border border-emeraldDeep/25 bg-white text-emeraldDeep hover:bg-creamCard transition cursor-pointer">←</button>
+                        <button type="button" id="iq-reset" data-i18n="iqReset" class="px-4 py-2 rounded-lg text-xs font-semibold text-charcoal/70 hover:text-emeraldDeep transition cursor-pointer">Ulang Kuiz</button>
+                        <button type="button" id="iq-next" class="px-4 py-2 rounded-lg text-xs font-bold bg-emeraldDeep text-white hover:bg-emeraldLight transition cursor-pointer">→</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section B: Complete Registration Form -->
+        <form id="registration-form" novalidate class="bg-white rounded-3xl shadow-2xl border border-goldWarm/25 overflow-hidden">
+            <div class="p-6 sm:p-10 space-y-10">
+
+                <!-- 1. Maklumat Peribadi -->
+                <div class="space-y-5">
+                    <div class="border-b border-creamCard pb-3">
+                        <span class="text-xs font-bold uppercase tracking-widest text-goldWarm">01</span>
+                        <h2 data-i18n="sec1Title" class="text-xl sm:text-2xl font-bold text-emeraldDeep">Maklumat Peribadi Pelajar</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div class="sm:col-span-2">
+                            <label for="nama" data-i18n="lblNama" class="block text-sm font-semibold text-charcoal mb-1.5">Nama Penuh *</label>
+                            <input type="text" id="nama" name="nama" required
+                                class="w-full rounded-xl border border-emeraldDeep/20 bg-creamSoft/40 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-goldWarm">
+                        </div>
+                        <div>
+                            <label for="noIC" data-i18n="lblIC" class="block text-sm font-semibold text-charcoal mb-1.5">No. Kad Pengenalan / Pasport *</label>
+                            <input type="text" id="noIC" name="noIC" required
+                                class="w-full rounded-xl border border-emeraldDeep/20 bg-creamSoft/40 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-goldWarm">
+                        </div>
+                        <div>
+                            <label for="umur" data-i18n="lblUmur" class="block text-sm font-semibold text-charcoal mb-1.5">Umur *</label>
+                            <input type="number" id="umur" name="umur" min="7" max="100" required
+                                class="w-full rounded-xl border border-emeraldDeep/20 bg-creamSoft/40 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-goldWarm">
+                        </div>
+                        <div>
+                            <label for="jantina" data-i18n="lblJantina" class="block text-sm font-semibold text-charcoal mb-1.5">Jantina *</label>
+                            <select id="jantina" name="jantina" required
+                                class="w-full rounded-xl border border-emeraldDeep/20 bg-creamSoft/40 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-goldWarm">
+                                <option value="Lelaki" data-i18n="optMale">Lelaki</option>
+                                <option value="Perempuan" data-i18n="optFemale">Perempuan</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="telefon" data-i18n="lblPhone" class="block text-sm font-semibold text-charcoal mb-1.5">No. Telefon / WhatsApp *</label>
+                            <input type="tel" id="telefon" name="telefon" required placeholder="+60 / +62 / +65"
+                                class="w-full rounded-xl border border-emeraldDeep/20 bg-creamSoft/40 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-goldWarm">
+                        </div>
+                        <div>
+                            <label for="emel" data-i18n="lblEmail" class="block text-sm font-semibold text-charcoal mb-1.5">Alamat E-mel *</label>
+                            <input type="email" id="emel" name="emel" required
+                                class="w-full rounded-xl border border-emeraldDeep/20 bg-creamSoft/40 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-goldWarm">
+                        </div>
+                        <div>
+                            <label for="negeri" data-i18n="lblRegion" class="block text-sm font-semibold text-charcoal mb-1.5">Negeri / Negara *</label>
+                            <input type="text" id="negeri" name="negeri" required placeholder="Malaysia / Indonesia / Singapura"
+                                class="w-full rounded-xl border border-emeraldDeep/20 bg-creamSoft/40 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-goldWarm">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Pilihan Fakulti -->
+                <div class="space-y-5">
+                    <div class="border-b border-creamCard pb-3">
+                        <span class="text-xs font-bold uppercase tracking-widest text-goldWarm">02</span>
+                        <h2 data-i18n="sec2Title" class="text-xl sm:text-2xl font-bold text-emeraldDeep">Pilih Fakulti Utama *</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <label class="cursor-not-allowed block opacity-60">
+                            <input type="radio" name="fakulti" value="Fakulti 1: Jasmani & Otak (ANS)" class="sr-only" disabled>
+                            <div class="select-card border-2 border-dashed border-gray-300 rounded-2xl p-4 h-full bg-gray-50">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-gray-500">Fakulti 01</span>
+                                    <span data-i18n="facSoonBadge" class="text-[10px] font-bold uppercase bg-gray-200 text-gray-600 px-2 py-0.5 rounded-full">Akan Datang</span>
+                                </div>
+                                <h3 data-i18n="fac1Title" class="font-bold text-gray-600 text-base mt-1">Jasmani &amp; Otak (ANS)</h3>
+                                <p data-i18n="fac1Desc" class="text-xs text-gray-500 mt-1">Sukan sunnah, kesihatan otak &amp; Autonomic Nervous System.</p>
+                            </div>
+                        </label>
+
+                        <label class="cursor-not-allowed block opacity-60">
+                            <input type="radio" name="fakulti" value="Fakulti 2: Rohani - Sistem Qalbu" class="sr-only" disabled>
+                            <div class="select-card border-2 border-dashed border-gray-300 rounded-2xl p-4 h-full bg-gray-50">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-gray-500">Fakulti 02</span>
+                                    <span data-i18n="facSoonBadge" class="text-[10px] font-bold uppercase bg-gray-200 text-gray-600 px-2 py-0.5 rounded-full">Akan Datang</span>
+                                </div>
+                                <h3 data-i18n="fac2Title" class="font-bold text-gray-600 text-base mt-1">Rohani - Sistem Qalbu</h3>
+                                <p data-i18n="fac2Desc" class="text-xs text-gray-500 mt-1">Tazkiyah an-nafs &amp; zikir. 1x bersemuka di Melaka, kemudian online.</p>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="fakulti" value="Fakulti 3: Pengajian Islam (Taraf Universiti)" class="sr-only" checked>
+                            <div class="select-card border-2 border-emeraldDeep/15 rounded-2xl p-4 h-full bg-white">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-goldWarm">Fakulti 03</span>
+                                    <span data-i18n="facOpenBadge" class="text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Dibuka</span>
+                                </div>
+                                <h3 data-i18n="fac3Title" class="font-bold text-emeraldDeep text-base mt-1">Pengajian Islam (Taraf Universiti)</h3>
+                                <p data-i18n="fac3Desc" class="text-xs text-charcoal/70 mt-1">Aqidah, Syariah, Fiqh, Hadis, Sirah, Tafsir &amp; Bahasa Arab.</p>
+                            </div>
+                        </label>
+
+                        <label class="cursor-not-allowed block opacity-60">
+                            <input type="radio" name="fakulti" value="Fakulti 4: Perniagaan Online (Makanan Sunnah)" class="sr-only" disabled>
+                            <div class="select-card border-2 border-dashed border-gray-300 rounded-2xl p-4 h-full bg-gray-50">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-gray-500">Fakulti 04</span>
+                                    <span data-i18n="facSoonBadge" class="text-[10px] font-bold uppercase bg-gray-200 text-gray-600 px-2 py-0.5 rounded-full">Akan Datang</span>
+                                </div>
+                                <h3 data-i18n="fac4Title" class="font-bold text-gray-600 text-base mt-1">Perniagaan Online (Makanan Sunnah)</h3>
+                                <p data-i18n="fac4Desc" class="text-xs text-gray-500 mt-1">E-dagang beretika &amp; produk makanan sunnah.</p>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Notis Qalbu 1x Bersemuka (Conditional) -->
+                    <div id="qalbu-notice" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 flex items-start gap-3">
+                        <input type="checkbox" id="qalbu-ack" class="mt-1 w-4 h-4 accent-emeraldDeep">
+                        <label for="qalbu-ack" data-i18n="qalbuAckText" class="text-xs sm:text-sm text-amber-900 leading-relaxed">
+                            Saya maklum bahawa <strong>Fakulti Rohani (Sistem Qalbu)</strong> memerlukan <strong>1x sesi bersemuka di Melaka</strong>, dan selepas itu semua pengajian diteruskan secara 100% online.
+                        </label>
+                    </div>
+
+                    <!-- Pilihan Laluan Elektif Fakulti 3 (Conditional) -->
+                    <div id="fac3-track-box" class="hidden bg-creamSoft border border-goldWarm/30 rounded-2xl p-5 space-y-3">
+                        <h3 data-i18n="trackHeading" class="text-sm font-bold text-emeraldDeep">Pilih Laluan Elektif Fakulti 3:</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                            <label class="flex items-start gap-2 bg-white p-3 rounded-xl border border-emeraldDeep/15 cursor-pointer">
+                                <input type="radio" name="laluan" value="Laluan A: Pengurusan & Kewangan Islam" checked class="mt-0.5 accent-emeraldDeep">
+                                <span data-i18n="trackA"><strong>Laluan A:</strong> Pengurusan &amp; Kewangan Islam</span>
+                            </label>
+                            <label class="flex items-start gap-2 bg-white p-3 rounded-xl border border-emeraldDeep/15 cursor-pointer">
+                                <input type="radio" name="laluan" value="Laluan B: Dakwah & Kepimpinan" class="mt-0.5 accent-emeraldDeep">
+                                <span data-i18n="trackB"><strong>Laluan B:</strong> Dakwah &amp; Kepimpinan</span>
+                            </label>
+                            <label class="flex items-start gap-2 bg-white p-3 rounded-xl border border-emeraldDeep/15 cursor-pointer">
+                                <input type="radio" name="laluan" value="Laluan C: Penyelidikan & Etika" class="mt-0.5 accent-emeraldDeep">
+                                <span data-i18n="trackC"><strong>Laluan C:</strong> Penyelidikan &amp; Kertas Projek Akhir</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Pilihan Yuran Inklusif / Infaq -->
+                <div class="space-y-5">
+                    <div class="border-b border-creamCard pb-3">
+                        <span class="text-xs font-bold uppercase tracking-widest text-goldWarm">03</span>
+                        <h2 data-i18n="sec3Title" class="text-xl sm:text-2xl font-bold text-emeraldDeep">Pilihan Yuran Pengajian / Infaq *</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="yuran" value="percuma" class="sr-only" checked>
+                            <div class="select-card border-2 border-emeraldDeep/15 rounded-2xl p-4 h-full bg-white text-center">
+                                <span data-i18n="feeFreeBadge" class="inline-block text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full mb-2">Yuran Sifar</span>
+                                <h3 data-i18n="feeFreeTitle" class="font-bold text-emeraldDeep text-base">Percuma (RM0)</h3>
+                                <p data-i18n="feeFreeDesc" class="text-xs text-charcoal/70 mt-1">Ditampung sepenuhnya oleh hasil iklan YouTube &amp; komuniti.</p>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="yuran" value="termampu" class="sr-only">
+                            <div class="select-card border-2 border-emeraldDeep/15 rounded-2xl p-4 h-full bg-white text-center">
+                                <span data-i18n="feeInfaqBadge" class="inline-block text-[11px] font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full mb-2">Infaq</span>
+                                <h3 data-i18n="feeInfaqTitle" class="font-bold text-emeraldDeep text-base">Apa Yang Termampu</h3>
+                                <p data-i18n="feeInfaqDesc" class="text-xs text-charcoal/70 mt-1">Sumbangan sukarela mengikut kemampuan anda.</p>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="yuran" value="penaja" class="sr-only">
+                            <div class="select-card border-2 border-emeraldDeep/15 rounded-2xl p-4 h-full bg-white text-center">
+                                <span data-i18n="feeSponsorBadge" class="inline-block text-[11px] font-bold bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full mb-2">Penajaan</span>
+                                <h3 data-i18n="feeSponsorTitle" class="font-bold text-emeraldDeep text-base">Penaja Pelajar</h3>
+                                <p data-i18n="feeSponsorDesc" class="text-xs text-charcoal/70 mt-1">Bantu menaja kos operasi untuk pelajar lain.</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Error Banner -->
+                <div id="form-error" class="hidden bg-red-50 border border-red-300 text-red-800 text-sm font-medium rounded-xl p-4"></div>
+
+                <!-- Submit Button -->
+                <div class="pt-2">
+                    <button type="submit" data-i18n="btnSubmit"
+                        class="w-full bg-gradient-to-r from-emeraldDeep to-emeraldLight hover:brightness-110 text-white font-bold text-base py-4 rounded-2xl shadow-lg transition transform active:scale-[0.99] cursor-pointer">
+                        Hantar Pendaftaran Sekarang
+                    </button>
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <!-- 4. Confirmation Receipt Modal -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl shadow-2xl border border-goldWarm/40 max-w-lg w-full overflow-hidden my-auto">
+            <div class="bg-emeraldDeep text-white px-6 py-5 text-center">
+                <div class="w-12 h-12 rounded-full bg-goldWarm text-emeraldDark mx-auto flex items-center justify-center mb-2">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <h3 data-i18n="modalTitle" class="font-serif text-2xl font-bold">Pendaftaran Berjaya!</h3>
+                <p class="text-goldLight text-xs font-semibold tracking-wider mt-1"><span data-i18n="modalRefLabel">No. Rujukan:</span> <span id="res-rujukan">MIAM-2026-0000</span></p>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <dl class="space-y-2 text-sm border-b border-creamCard pb-4">
+                    <div class="flex justify-between gap-4">
+                        <dt data-i18n="modalNameLabel" class="text-charcoal/65">Nama:</dt>
+                        <dd id="res-nama" class="font-bold text-charcoal text-right">-</dd>
+                    </div>
+                    <div class="flex justify-between gap-4">
+                        <dt data-i18n="modalFacLabel" class="text-charcoal/65">Fakulti:</dt>
+                        <dd id="res-fakulti" class="font-bold text-emeraldDeep text-right">-</dd>
+                    </div>
+                    <div class="flex justify-between gap-4 items-center pt-1">
+                        <dt data-i18n="modalFeeLabel" class="text-charcoal/65 shrink-0">Status Yuran:</dt>
+                        <dd id="res-yuran" class="font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full text-xs sm:text-sm text-right">-</dd>
+                    </div>
+                </dl>
+
+                <!-- Payment / Infaq Details by Country (Hidden if Free RM0) -->
+                <div id="modal-payment-box" class="hidden bg-creamSoft border-2 border-goldWarm/35 rounded-2xl p-4 space-y-3">
+                    <h4 data-i18n="payBoxTitle" class="text-sm font-bold text-emeraldDeep text-center">Saluran Bayaran Infaq Mengikut Negara</h4>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5" role="group">
+                        <button type="button" data-pay="my" class="pay-tab py-1.5 px-2 rounded-lg text-[11px] font-bold border transition cursor-pointer bg-emeraldDeep text-white border-emeraldDeep">🇲🇾 Malaysia</button>
+                        <button type="button" data-pay="id" class="pay-tab py-1.5 px-2 rounded-lg text-[11px] font-bold border transition cursor-pointer bg-white text-emeraldDeep border-emeraldDeep/20">🇮🇩 Indonesia</button>
+                        <button type="button" data-pay="sg" class="pay-tab py-1.5 px-2 rounded-lg text-[11px] font-bold border transition cursor-pointer bg-white text-emeraldDeep border-emeraldDeep/20">🇸🇬 Singapura</button>
+                        <button type="button" data-pay="intl" class="pay-tab py-1.5 px-2 rounded-lg text-[11px] font-bold border transition cursor-pointer bg-white text-emeraldDeep border-emeraldDeep/20">🌍 Global</button>
+                    </div>
+                    <div id="pay-content-my" class="pay-panel text-xs text-charcoal/85 space-y-1.5 bg-white rounded-xl p-3 border border-emeraldDeep/10">
+                        <p class="font-bold text-emeraldDeep">DuitNow QR (Maybank / CIMB / Touch 'n Go eWallet)</p>
+                        <p>Gunakan kod rujukan <strong class="ref-copy text-emeraldDeep">MIAM-2026-0000</strong> semasa memindahkan infaq.</p>
+                        <p class="text-[11px] text-charcoal/60 italic">*Masukkan imej DuitNow QR &amp; nombor akaun rasmi anda di sini.</p>
+                    </div>
+                    <div id="pay-content-id" class="pay-panel hidden text-xs text-charcoal/85 space-y-1.5 bg-white rounded-xl p-3 border border-emeraldDeep/10">
+                        <p class="font-bold text-emeraldDeep">Rekening Wakil / Bank Tempatan Indonesia (IDR)</p>
+                        <p>Cantumkan kode referensi <strong class="ref-copy text-emeraldDeep">MIAM-2026-0000</strong> pada berita transfer.</p>
+                        <p class="text-[11px] text-charcoal/60 italic">*Masukkan nama bank, nomor rekening &amp; atas nama penerima Indonesia di sini.</p>
+                    </div>
+                    <div id="pay-content-sg" class="pay-panel hidden text-xs text-charcoal/85 space-y-1.5 bg-white rounded-xl p-3 border border-emeraldDeep/10">
+                        <p class="font-bold text-emeraldDeep">Wise Account / PayNow (SGD)</p>
+                        <p>Reference: <strong class="ref-copy text-emeraldDeep">MIAM-2026-0000</strong></p>
+                        <p class="text-[11px] text-charcoal/60 italic">*Insert your Wise email / account link for Singapore donors here.</p>
+                    </div>
+                    <div id="pay-content-intl" class="pay-panel hidden text-xs text-charcoal/85 space-y-1.5 bg-white rounded-xl p-3 border border-emeraldDeep/10">
+                        <p class="font-bold text-emeraldDeep">International Transfer via Wise (USD / GBP / EUR)</p>
+                        <p>Reference: <strong class="ref-copy text-emeraldDeep">MIAM-2026-0000</strong></p>
+                        <p class="text-[11px] text-charcoal/60 italic">*Insert your Wise / PayPal / Stripe international link here.</p>
+                    </div>
+                </div>
+
+                <p data-i18n="modalFooterNote" class="text-xs text-charcoal/75 text-center leading-relaxed bg-creamCard/50 rounded-xl p-3">
+                    Butiran pengesahan dan maklumat orientasi akan dihantar ke WhatsApp / E-mel yang telah anda daftarkan.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                    <button type="button" id="btn-modal-to-quiz" data-i18n="modalBtnPortal"
+                        class="flex-1 text-center bg-goldWarm hover:bg-goldLight text-emeraldDark font-bold text-sm py-3 px-4 rounded-xl transition cursor-pointer">
+                        Mula Video &amp; Kuiz Akidah
+                    </button>
+                    <button type="button" id="btn-daftar-lain" data-i18n="modalBtnAnother"
+                        class="flex-1 bg-emeraldDeep hover:bg-emeraldLight text-white font-bold text-sm py-3 px-4 rounded-xl transition cursor-pointer">
+                        Daftar Pelajar Lain
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Footer -->
+    <footer class="bg-emeraldDark text-creamSoft/80 border-t border-goldWarm/25 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <p data-i18n="footerCopy">Hak Cipta © 2026 Madrasah I AM (madrasahiam.org) • Melaka, Malaysia</p>
+            <div class="flex items-center gap-5">
+                <a href="madrasah_iam.html" data-i18n="navHome" class="hover:text-goldLight transition">Utama</a>
+                <a href="#intro-akidah-section" data-i18n="navPortal" class="hover:text-goldLight transition">Portal Kursus</a>
+                <a href="https://www.youtube.com/@madrasahiam" target="_blank" rel="noopener noreferrer" class="hover:text-goldLight transition">@madrasahiam</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentLang = 'my';
+
+        const videoByLang = {
+            my: 'https://www.youtube.com/embed/KmRxjqmuzb4?rel=0',
+            id: 'https://www.youtube.com/embed/suFHm7ehNX8?rel=0',
+            en: 'https://www.youtube.com/embed/8JsnFiCrzZ8?rel=0'
+        };
+
+        const i18n = {
+            my: {
+                htmlLang: 'ms',
+                pageTitle: 'Pendaftaran Pelajar Baharu — Madrasah I AM',
+                navTag: 'Borang Pendaftaran',
+                navHome: 'Utama',
+                navPortal: 'Portal Kursus',
+                heroBadge: '100% Online • Yuran Sifar (Infaq Apa Yang Termampu)',
+                heroTitle: 'Pendaftaran Pelajar Baharu',
+                heroSubtitle: 'Sertai Madrasah I AM merentasi 4 Fakulti Utama. Tonton video pengenalan Topik 1–10 dan cuba kuiz Akidah di bawah sebelum melengkapkan pendaftaran anda.',
+                introKicker: 'Gambaran Awal Kurikulum • 3 Bahasa',
+                introTitle: 'Video Pengenalan Topik 1–10 & Kuiz Akidah',
+                introBadge: 'Tonton & Uji Sebelum Daftar',
+                introDesc: 'Tonton video pengenalan ringkas bagi Topik 1–10 (Kursus Akidah Islam) dalam bahasa pilihan anda untuk memahami kualiti pengajian Madrasah I AM sebelum mendaftar.',
+                topicsPreviewTitle: 'Ringkasan 10 Topik Akidah Islam:',
+                btnStartQuiz: 'Mula Kuiz Akidah Topik 1–10',
+                btnOpenQuizFull: 'Buka Kuiz Penuh',
+                iqReset: 'Ulang Kuiz',
+                sec1Title: 'Maklumat Peribadi Pelajar',
+                lblNama: 'Nama Penuh *',
+                lblIC: 'No. Kad Pengenalan / Pasport *',
+                lblUmur: 'Umur *',
+                lblJantina: 'Jantina *',
+                optMale: 'Lelaki',
+                optFemale: 'Perempuan',
+                lblPhone: 'No. Telefon / WhatsApp *',
+                lblEmail: 'Alamat E-mel *',
+                lblRegion: 'Negeri / Negara *',
+                sec2Title: 'Pilih Fakulti Utama *',
+                facOpenBadge: 'Dibuka',
+                facSoonBadge: 'Akan Datang',
+                fac1Title: 'Jasmani & Otak (ANS)',
+                fac1Desc: 'Sukan sunnah, kesihatan otak & Autonomic Nervous System.',
+                fac2Title: 'Rohani - Sistem Qalbu',
+                fac2Desc: 'Tazkiyah an-nafs & zikir. 1x bersemuka di Melaka, kemudian online.',
+                fac3Title: 'Pengajian Islam (Taraf Universiti)',
+                fac3Desc: 'Aqidah, Syariah, Fiqh, Hadis, Sirah, Tafsir & Bahasa Arab.',
+                fac4Title: 'Perniagaan Online (Makanan Sunnah)',
+                fac4Desc: 'E-dagang beretika & produk makanan sunnah.',
+                qalbuAckText: 'Saya maklum bahawa Fakulti Rohani (Sistem Qalbu) memerlukan 1x sesi bersemuka di Melaka, dan selepas itu semua pengajian diteruskan secara 100% online.',
+                trackHeading: 'Pilih Laluan Elektif Fakulti 3:',
+                trackA: 'Laluan A: Pengurusan & Kewangan Islam',
+                trackB: 'Laluan B: Dakwah & Kepimpinan',
+                trackC: 'Laluan C: Penyelidikan & Kertas Projek Akhir',
+                sec3Title: 'Pilihan Yuran Pengajian / Infaq *',
+                feeFreeBadge: 'Yuran Sifar',
+                feeFreeTitle: 'Percuma (RM0)',
+                feeFreeDesc: 'Ditampung sepenuhnya oleh hasil iklan YouTube & komuniti.',
+                feeInfaqBadge: 'Infaq',
+                feeInfaqTitle: 'Apa Yang Termampu',
+                feeInfaqDesc: 'Sumbangan sukarela mengikut kemampuan anda.',
+                feeSponsorBadge: 'Penajaan',
+                feeSponsorTitle: 'Penaja Pelajar',
+                feeSponsorDesc: 'Bantu menaja kos operasi untuk pelajar lain.',
+                btnSubmit: 'Hantar Pendaftaran Sekarang',
+                modalTitle: 'Pendaftaran Berjaya!',
+                modalRefLabel: 'No. Rujukan:',
+                modalNameLabel: 'Nama:',
+                modalFacLabel: 'Fakulti:',
+                modalFeeLabel: 'Status Yuran:',
+                payBoxTitle: 'Saluran Bayaran Infaq Mengikut Negara',
+                modalFooterNote: 'Butiran pengesahan dan maklumat orientasi akan dihantar ke WhatsApp / E-mel yang telah anda daftarkan.',
+                modalBtnPortal: 'Masuk Portal Kursus & Kuiz',
+                modalBtnAnother: 'Daftar Pelajar Lain',
+                footerCopy: 'Hak Cipta © 2026 Madrasah I AM (madrasahiam.org) • Melaka, Malaysia',
+                errRequired: 'Sila lengkapkan semua ruangan bertanda (*).',
+                errQalbu: 'Sila tandakan pengakuan sesi 1x bersemuka di Melaka untuk Fakulti Rohani.',
+                feeLabels: { percuma: 'Percuma (Yuran Sifar / RM0)', termampu: 'Infaq (Apa Yang Termampu)', penaja: 'Penaja Pelajar' }
+            },
+            id: {
+                htmlLang: 'id',
+                pageTitle: 'Pendaftaran Santri / Pelajar Baru — Madrasah I AM',
+                navTag: 'Formulir Pendaftaran',
+                navHome: 'Beranda',
+                navPortal: 'Portal Kursus',
+                heroBadge: '100% Online • Gratis (Infak Seikhlasnya)',
+                heroTitle: 'Pendaftaran Pelajar Baru',
+                heroSubtitle: 'Bergabunglah dengan Madrasah I AM di 4 Fakultas Utama. Tonton video pengenalan Topik 1–10 dan coba kuis Akidah di bawah sebelum mendaftar.',
+                introKicker: 'Gambaran Awal Kurikulum • 3 Bahasa',
+                introTitle: 'Video Pengenalan Topik 1–10 & Kuis Akidah',
+                introBadge: 'Tonton & Uji Sebelum Daftar',
+                introDesc: 'Tonton video pengenalan singkat Topik 1–10 (Studi Akidah Islam) dalam bahasa pilihan Anda sebelum mendaftar di Madrasah I AM.',
+                topicsPreviewTitle: 'Ringkasan 10 Topik Akidah Islam:',
+                btnStartQuiz: 'Mulai Kuis Akidah Topik 1–10',
+                btnOpenQuizFull: 'Buka Kuis Penuh',
+                iqReset: 'Ulang Kuis',
+                sec1Title: 'Data Pribadi Pelajar',
+                lblNama: 'Nama Lengkap *',
+                lblIC: 'No. KTP / Paspor *',
+                lblUmur: 'Umur *',
+                lblJantina: 'Jenis Kelamin *',
+                optMale: 'Laki-laki',
+                optFemale: 'Perempuan',
+                lblPhone: 'No. Telepon / WhatsApp *',
+                lblEmail: 'Alamat Email *',
+                lblRegion: 'Provinsi / Negara *',
+                sec2Title: 'Pilih Fakultas Utama *',
+                facOpenBadge: 'Dibuka',
+                facSoonBadge: 'Segera Hadir',
+                fac1Title: 'Jasmani & Otak (ANS)',
+                fac1Desc: 'Olahraga sunnah, kesehatan otak & Autonomic Nervous System.',
+                fac2Title: 'Rohani - Sistem Qalbu',
+                fac2Desc: 'Tazkiyatun nafs & zikir. 1x tatap muka di Melaka, lalu online.',
+                fac3Title: 'Studi Islam (Setaraf Universitas)',
+                fac3Desc: 'Akidah, Syariah, Fikih, Hadis, Sirah, Tafsir & Bahasa Arab.',
+                fac4Title: 'Bisnis Online (Makanan Sunnah)',
+                fac4Desc: 'E-commerce etis & produk makanan sunnah.',
+                qalbuAckText: 'Saya memahami bahwa Fakultas Rohani (Sistem Qalbu) memerlukan 1x sesi tatap muka di Melaka, lalu seluruh studi dilanjutkan secara 100% online.',
+                trackHeading: 'Pilih Jalur Elektif Fakultas 3:',
+                trackA: 'Jalur A: Manajemen & Keuangan Islam',
+                trackB: 'Jalur B: Dakwah & Kepemimpinan',
+                trackC: 'Jalur C: Riset & Tugas Akhir',
+                sec3Title: 'Pilihan Biaya Pendidikan / Infak *',
+                feeFreeBadge: 'Gratis',
+                feeFreeTitle: 'Gratis (Rp0 / RM0)',
+                feeFreeDesc: 'Didukung penuh oleh iklan YouTube & komunitas.',
+                feeInfaqBadge: 'Infak',
+                feeInfaqTitle: 'Seikhlasnya',
+                feeInfaqDesc: 'Kontribusi sukarela sesuai kemampuan Anda.',
+                feeSponsorBadge: 'Donatur',
+                feeSponsorTitle: 'Donatur Pelajar',
+                feeSponsorDesc: 'Membantu membiayai operasional bagi pelajar lain.',
+                btnSubmit: 'Kirim Pendaftaran Sekarang',
+                modalTitle: 'Pendaftaran Berhasil!',
+                modalRefLabel: 'No. Referensi:',
+                modalNameLabel: 'Nama:',
+                modalFacLabel: 'Fakultas:',
+                modalFeeLabel: 'Status Biaya:',
+                payBoxTitle: 'Saluran Pembayaran Infak Per Negara',
+                modalFooterNote: 'Rincian konfirmasi dan informasi orientasi akan dikirim ke WhatsApp / Email yang Anda daftarkan.',
+                modalBtnPortal: 'Masuk Portal Kursus & Kuis',
+                modalBtnAnother: 'Daftar Pelajar Lain',
+                footerCopy: 'Hak Cipta © 2026 Madrasah I AM (madrasahiam.org) • Melaka, Malaysia',
+                errRequired: 'Silakan lengkapi semua kolom bertanda (*).',
+                errQalbu: 'Silakan centang persetujuan sesi 1x tatap muka di Melaka untuk Fakultas Rohani.',
+                feeLabels: { percuma: 'Gratis (Tanpa Biaya)', termampu: 'Infak Seikhlasnya', penaja: 'Donatur Pelajar' }
+            },
+            en: {
+                htmlLang: 'en',
+                pageTitle: 'New Student Registration — Madrasah I AM',
+                navTag: 'Registration Form',
+                navHome: 'Home',
+                navPortal: 'Course Portal',
+                heroBadge: '100% Online • Zero Tuition (Pay What You Can)',
+                heroTitle: 'New Student Registration',
+                heroSubtitle: 'Join Madrasah I AM across 4 Core Faculties. Watch the Topic 1–10 intro video and try the Aqidah quiz below before completing your registration.',
+                introKicker: 'Curriculum Preview • 3 Languages',
+                introTitle: 'Topic 1–10 Intro Video & Aqidah Quiz',
+                introBadge: 'Watch & Try Before Registering',
+                introDesc: 'Watch the short introduction video for Topics 1–10 (Islamic Aqidah) in your preferred language to experience Madrasah I AM before enrolling.',
+                topicsPreviewTitle: 'Overview of the 10 Aqidah Topics:',
+                btnStartQuiz: 'Start Topic 1–10 Aqidah Quiz',
+                btnOpenQuizFull: 'Open Full Quiz',
+                iqReset: 'Reset Quiz',
+                sec1Title: 'Student Personal Information',
+                lblNama: 'Full Name *',
+                lblIC: 'ID / Passport Number *',
+                lblUmur: 'Age *',
+                lblJantina: 'Gender *',
+                optMale: 'Male',
+                optFemale: 'Female',
+                lblPhone: 'Phone / WhatsApp *',
+                lblEmail: 'Email Address *',
+                lblRegion: 'State / Country *',
+                sec2Title: 'Select Core Faculty *',
+                facOpenBadge: 'Open Now',
+                facSoonBadge: 'Coming Soon',
+                fac1Title: 'Body & Brain (ANS)',
+                fac1Desc: 'Prophetic sports, brain health & Autonomic Nervous System.',
+                fac2Title: 'Spiritual - Qalbu System',
+                fac2Desc: 'Heart purification & dhikr. 1x in-person in Melaka, then online.',
+                fac3Title: 'Islamic Studies (University Level)',
+                fac3Desc: 'Aqidah, Shariah, Fiqh, Hadith, Seerah, Tafsir & Arabic.',
+                fac4Title: 'Online Business (Sunnah Foods)',
+                fac4Desc: 'Ethical e-commerce & Sunnah food products.',
+                qalbuAckText: 'I acknowledge that the Spiritual Faculty (Qalbu System) requires a 1x in-person session in Melaka, after which all studies continue 100% online.',
+                trackHeading: 'Choose Faculty 3 Elective Track:',
+                trackA: 'Track A: Islamic Management & Finance',
+                trackB: 'Track B: Dawah & Leadership',
+                trackC: 'Track C: Research & Final Project',
+                sec3Title: 'Tuition Fee / Infaq Option *',
+                feeFreeBadge: 'Zero Tuition',
+                feeFreeTitle: 'Free (RM0 / $0)',
+                feeFreeDesc: 'Fully sustained by YouTube ad-revenue & community.',
+                feeInfaqBadge: 'Infaq',
+                feeInfaqTitle: 'Pay What You Can',
+                feeInfaqDesc: 'Voluntary contribution based on your ability.',
+                feeSponsorBadge: 'Sponsor',
+                feeSponsorTitle: 'Student Sponsor',
+                feeSponsorDesc: 'Help sponsor operational costs for other students.',
+                btnSubmit: 'Submit Registration Now',
+                modalTitle: 'Registration Successful!',
+                modalRefLabel: 'Reference No.:',
+                modalNameLabel: 'Name:',
+                modalFacLabel: 'Faculty:',
+                modalFeeLabel: 'Fee Status:',
+                payBoxTitle: 'Infaq Payment Channels by Country',
+                modalFooterNote: 'Confirmation details and orientation info will be sent to your registered WhatsApp / Email.',
+                modalBtnPortal: 'Open Course & Quiz Portal',
+                modalBtnAnother: 'Register Another Student',
+                footerCopy: 'Copyright © 2026 Madrasah I AM (madrasahiam.org) • Melaka, Malaysia',
+                errRequired: 'Please fill in all required fields marked (*).',
+                errQalbu: 'Please acknowledge the 1x in-person session in Melaka for the Spiritual Faculty.',
+                feeLabels: { percuma: 'Free (Zero Tuition)', termampu: 'Infaq (Pay What You Can)', penaja: 'Student Sponsor' }
+            }
+        };
+
+        const akidahQuiz = [
+            { t: { my: 'T1: Islam, Iman & Ihsan', id: 'T1: Islam, Iman & Ihsan', en: 'T1: Islam, Iman & Ihsan' },
+              q: { my: 'Mengapakah Islam, Iman & Ihsan dihuraikan berasingan dahulu?', id: 'Mengapa Islam, Iman & Ihsan dijelaskan terpisah dulu?', en: 'Why are Islam, Iman & Ihsan explained separately first?' },
+              o: { my: ['Ramai menyangka ketiganya sama sahaja', 'Hanya untuk pelajar akhir', 'Tiada kaitan antara satu sama lain', 'Tiada rumusan topik'],
+                   id: ['Banyak yang mengira ketiganya sama', 'Hanya untuk tingkat akhir', 'Tidak saling berkaitan', 'Tidak ada ringkasan'],
+                   en: ['Many assume all three are identical', 'Only for final-year students', 'They have no connection', 'No topic summary exists'] }, a: 0 },
+            { t: { my: 'T2: Pengertian & Sumber Akidah', id: 'T2: Pengertian & Sumber Akidah', en: 'T2: Meaning & Sources of Aqidah' },
+              q: { my: 'Apakah empat sumber akidah Islam yang sahih?', id: 'Apa empat sumber akidah Islam yang sahih?', en: 'What are the four authentic sources of Islamic Aqidah?' },
+              o: { my: ['Adat, ilham, falsafah, sejarah', 'Al-Quran, Sunah, Ijmak, Akal & Fitrah', 'Kitab lama sahaja', 'Logik mutlak Barat'],
+                   id: ['Adat, ilham, filsafat, sejarah', 'Al-Quran, Sunah, Ijmak, Akal & Fitrah', 'Kitab terdahulu saja', 'Logika mutlak Barat'],
+                   en: ['Custom, intuition, philosophy, history', 'Quran, Sunnah, Ijma, Reason & Fitrah', 'Past scriptures only', 'Western absolute logic'] }, a: 1 },
+            { t: { my: 'T3: Beriman kepada Allah', id: 'T3: Beriman kepada Allah', en: 'T3: Belief in Allah' },
+              q: { my: 'Selain dalil kewujudan & keesaan Allah, apakah tumpuan Topik 3?', id: 'Selain dalil wujud & keesaan Allah, apa fokus Topik 3?', en: 'Besides Allah’s existence & Oneness, what does Topic 3 cover?' },
+              o: { my: ['Aliran pemikiran luar', 'Tugas makhluk ghaib', 'Pengisbatan sifat Allah secara benar', 'Isu takfir sesama Muslim'],
+                   id: ['Aliran pemikiran luar', 'Tugas makhluk gaib', 'Penetapan sifat Allah secara benar', 'Isu takfir'],
+                   en: ['External ideologies', 'Duties of unseen beings', 'Affirming Allah’s attributes properly', 'Issues of takfir'] }, a: 2 },
+            { t: { my: 'T4: Beriman kepada Malaikat', id: 'T4: Beriman kepada Malaikat', en: 'T4: Belief in Angels' },
+              q: { my: 'Manakah susunan perbahasan Topik 4 yang tepat?', id: 'Manakah urutan pembahasan Topik 4 yang tepat?', en: 'Which sequence accurately describes Topic 4?' },
+              o: { my: ['Sumber akidah & aliran', 'Kewujudan, tugas & kesan beriman kepada malaikat', 'Sifat wajib Rasul', 'Alam barzakh & kiamat'],
+                   id: ['Sumber akidah & aliran', 'Wujud, tugas & dampak iman pada malaikat', 'Sifat wajib Rasul', 'Alam barzakh & kiamat'],
+                   en: ['Sources of Aqidah', 'Existence, duties & impact of belief in angels', 'Attributes of Messengers', 'Barzakh & Judgment Day'] }, a: 1 },
+            { t: { my: 'T5: Beriman kepada Rasul & Kitab', id: 'T5: Beriman kepada Rasul & Kitab', en: 'T5: Belief in Messengers & Books' },
+              q: { my: 'Mengapakah Rasul dan Kitab digabungkan dalam Topik 5?', id: 'Mengapa Rasul dan Kitab digabung dalam Topik 5?', en: 'Why are Messengers and Books combined in Topic 5?' },
+              o: { my: ['Kitab tiada kaitan kini', 'Memendekkan silibus', 'Sifat Rasul tidak penting', 'Peranan utusan dan wahyu saling melengkapi'],
+                   id: ['Kitab tidak relevan', 'Memendekkan silabus', 'Sifat Rasul tidak perlu', 'Peran utusan dan wahyu saling melengkapi'],
+                   en: ['Books are only historical', 'To shorten the syllabus', 'Prophet traits are irrelevant', 'Messengers and revelation complement each other'] }, a: 3 },
+            { t: { my: 'T6: Beriman kepada Hari Akhirat', id: 'T6: Beriman kepada Hari Akhirat', en: 'T6: Belief in the Hereafter' },
+              q: { my: 'Apakah alam yang turut diteliti konsepnya dalam Topik 6?', id: 'Alam apa yang turut dibahas dalam Topik 6?', en: 'Which realm is also studied in Topic 6?' },
+              o: { my: ['Alam pemikiran moden', 'Alam dunia', 'Alam barzakh', 'Alam fitrah'],
+                   id: ['Alam pikiran modern', 'Alam dunia', 'Alam barzakh', 'Alam fitrah'],
+                   en: ['Modern thought realm', 'Worldly realm', 'Alam al-Barzakh', 'Fitrah realm'] }, a: 2 },
+            { t: { my: 'T7: Beriman kepada Qadak & Qadar', id: 'T7: Beriman kepada Qadak & Qadar', en: 'T7: Belief in Qada & Qadar' },
+              q: { my: 'Apakah hasil penguasaan apabila selesai Topik 7?', id: 'Apa hasil belajar setelah selesai Topik 7?', en: 'What milestone is reached upon completing Topic 7?' },
+              o: { my: ['Melengkapkan tapak keenam-enam Rukun Iman', 'Tamat kajian orientalis', 'Sejarah aliran sahaja', 'Mula belajar Islam & Iman'],
+                   id: ['Melengkapi keenam Rukun Iman', 'Selesai studi orientalis', 'Sejarah aliran saja', 'Mulai belajar Islam & Iman'],
+                   en: ['Completing all six Articles of Faith', 'Finishing orientalist studies', 'History of sects only', 'First learning Islam & Iman'] }, a: 0 },
+            { t: { my: 'T8: Hakikat Iman', id: 'T8: Hakikat Iman', en: 'T8: Nature of Faith (Iman)' },
+              q: { my: 'Apakah tiga bahagian utama dalam Topik 8?', id: 'Apa tiga bagian utama Topik 8?', en: 'What are the three main parts of Topic 8?' },
+              o: { my: ['Wujud Allah, malaikat, kitab', 'Orientalisme, tauhid, i’jaz', 'Definisi & ciri akidah', 'Iman turun naik, pembatalan iman & isu takfir'],
+                   id: ['Wujud Allah, malaikat, kitab', 'Orientalisme, tauhid, i’jaz', 'Definisi & ciri akidah', 'Iman naik turun, pembatal iman & takfir'],
+                   en: ['Allah, angels, books', 'Orientalism, tawhid, i’jaz', 'Definition of Aqidah', 'Increasing/decreasing faith, nullifiers & takfir'] }, a: 3 },
+            { t: { my: 'T9: Ahli Sunah Wal Jamaah', id: 'T9: Ahli Sunah Wal Jamaah', en: 'T9: Ahlus Sunnah wal Jamaah' },
+              q: { my: 'Mengapakah Topik 9 diletakkan sebelum Topik 10?', id: 'Mengapa Topik 9 diletakkan sebelum Topik 10?', en: 'Why is Topic 9 placed before Topic 10?' },
+              o: { my: ['Kenalkan ideologi Barat dulu', 'Melengkapkan asas aliran pegangan sebelum menilai pemikiran luar', 'Ganti Rukun Iman', 'Fokus i’jaz al-Quran sahaja'],
+                   id: ['Kenalkan ideologi Barat dulu', 'Memantapkan dasar pegangan sebelum menilai paham luar', 'Mengganti Rukun Iman', 'Fokus i’jaz saja'],
+                   en: ['Introduce Western ideas first', 'Establish a stable creed foundation before evaluating outside thought', 'Replace Articles of Faith', 'Focus on Quranic i’jaz only'] }, a: 1 },
+            { t: { my: 'T10: Isu Akidah & Orientalis', id: 'T10: Isu Akidah & Orientalis', en: 'T10: Contemporary Issues & Orientalism' },
+              q: { my: 'Apakah tiga ideologi Barat yang dianalisis dalam Topik 10?', id: 'Apa tiga ideologi Barat yang dianalisis dalam Topik 10?', en: 'Which three Western ideologies are analyzed in Topic 10?' },
+              o: { my: ['Kapitalisme, sosialisme, nasionalisme', 'Sekularisme, relativisme, rasionalisme', 'Pluralisme, feminisme & liberalisme', 'Humanisme, pragmatisme, eksistensialisme'],
+                   id: ['Kapitalisme, sosialisme, nasionalisme', 'Sekularisme, relativisme, rasionalisme', 'Pluralisme, feminisme & liberalisme', 'Humanisme, pragmatisme, eksistensialisme'],
+                   en: ['Capitalism, socialism, nationalism', 'Secularism, relativism, rationalism', 'Pluralism, feminism & liberalism', 'Humanism, pragmatism, existentialism'] }, a: 2 }
+        ];
+
+        let iqIdx = 0;
+        let iqAnswers = {};
+
+        function renderTopicsPreview() {
+            const grid = document.getElementById('topics-preview-grid');
+            if (!grid) return;
+            grid.innerHTML = akidahQuiz.map(item =>
+                `<div class="bg-white border border-emeraldDeep/10 rounded-lg px-3 py-1.5 font-medium">${item.t[currentLang]}</div>`
+            ).join('');
+        }
+
+        function renderInlineQuiz() {
+            const item = akidahQuiz[iqIdx];
+            const score = Object.keys(iqAnswers).filter(k => iqAnswers[k] === akidahQuiz[k].a).length;
+            document.getElementById('iq-counter').textContent = `${currentLang === 'en' ? 'Question' : 'Soalan'} ${iqIdx + 1} / 10`;
+            document.getElementById('iq-score').textContent = `${currentLang === 'en' ? 'Score' : 'Skor'}: ${score} / 10`;
+            document.getElementById('iq-topic').textContent = item.t[currentLang];
+            document.getElementById('iq-question').textContent = item.q[currentLang];
+
+            const optsEl = document.getElementById('iq-options');
+            const fbEl = document.getElementById('iq-feedback');
+            const chosen = iqAnswers[iqIdx];
+            optsEl.innerHTML = '';
+            fbEl.classList.add('hidden');
+
+            item.o[currentLang].forEach((txt, idx) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'w-full text-left px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition cursor-pointer ';
+                if (chosen === undefined) {
+                    b.className += 'bg-white border-emeraldDeep/20 hover:border-goldWarm text-charcoal';
+                } else if (idx === item.a) {
+                    b.className += 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
+                } else if (idx === chosen) {
+                    b.className += 'bg-red-50 border-red-400 text-red-900';
+                } else {
+                    b.className += 'bg-white border-emeraldDeep/10 text-charcoal/50';
+                }
+                b.textContent = `${['A','B','C','D'][idx]}. ${txt}`;
+                if (chosen === undefined) {
+                    b.addEventListener('click', () => {
+                        iqAnswers[iqIdx] = idx;
+                        renderInlineQuiz();
+                    });
+                }
+                optsEl.appendChild(b);
+            });
+
+            if (chosen !== undefined) {
+                const ok = chosen === item.a;
+                fbEl.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'bg-red-50', 'text-red-900');
+                fbEl.classList.add(ok ? 'bg-emerald-50' : 'bg-red-50', ok ? 'text-emerald-900' : 'text-red-900');
+                fbEl.textContent = ok
+                    ? (currentLang === 'en' ? 'Correct!' : (currentLang === 'id' ? 'Benar!' : 'Tepat sekali!'))
+                    : (currentLang === 'en' ? `Not quite. Correct answer: ${['A','B','C','D'][item.a]}.` : `Kurang tepat. Jawapan betul: ${['A','B','C','D'][item.a]}.`);
+            }
+        }
+
+        function applyLanguage(lang) {
+            const t = i18n[lang];
+            if (!t) return;
+            currentLang = lang;
+            document.documentElement.lang = t.htmlLang;
+            document.title = t.pageTitle;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (t[key] !== undefined) el.textContent = t[key];
+            });
+
+            const introIframe = document.getElementById('reg-intro-iframe');
+            if (introIframe && videoByLang[lang]) introIframe.src = videoByLang[lang];
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                const active = btn.dataset.lang === lang;
+                btn.classList.toggle('bg-goldWarm', active);
+                btn.classList.toggle('text-emeraldDark', active);
+                btn.classList.toggle('text-creamSoft/80', !active);
+            });
+
+            renderTopicsPreview();
+            renderInlineQuiz();
+        }
+
+        // Toggle Faculty-specific panels
+        function updateFacultyConditionals() {
+            const selected = document.querySelector('input[name="fakulti"]:checked')?.value || '';
+            document.getElementById('qalbu-notice').classList.toggle('hidden', !selected.includes('Qalbu'));
+            document.getElementById('fac3-track-box').classList.toggle('hidden', !selected.includes('Fakulti 3'));
+        }
+        document.querySelectorAll('input[name="fakulti"]').forEach(r => r.addEventListener('change', updateFacultyConditionals));
+
+        // Language switcher listeners
+        document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => applyLanguage(btn.dataset.lang)));
+
+        // Quiz listeners
+        document.getElementById('btn-toggle-quiz').addEventListener('click', () => {
+            document.getElementById('inline-quiz-box').classList.toggle('hidden');
+            renderInlineQuiz();
+        });
+        document.getElementById('btn-open-quiz-inline').addEventListener('click', () => {
+            const quizBox = document.getElementById('inline-quiz-box');
+            quizBox.classList.remove('hidden');
+            renderInlineQuiz();
+            quizBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        document.getElementById('iq-prev').addEventListener('click', () => { if (iqIdx > 0) { iqIdx--; renderInlineQuiz(); } });
+        document.getElementById('iq-next').addEventListener('click', () => { if (iqIdx < 9) { iqIdx++; renderInlineQuiz(); } });
+        document.getElementById('iq-reset').addEventListener('click', () => { iqIdx = 0; iqAnswers = {}; renderInlineQuiz(); });
+
+        // Payment country tabs inside confirmation modal
+        document.querySelectorAll('.pay-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const c = tab.dataset.pay;
+                document.querySelectorAll('.pay-tab').forEach(t => {
+                    const act = t.dataset.pay === c;
+                    t.classList.toggle('bg-emeraldDeep', act);
+                    t.classList.toggle('text-white', act);
+                    t.classList.toggle('border-emeraldDeep', act);
+                    t.classList.toggle('bg-white', !act);
+                    t.classList.toggle('text-emeraldDeep', !act);
+                });
+                document.querySelectorAll('.pay-panel').forEach(p => p.classList.toggle('hidden', p.id !== `pay-content-${c}`));
+            });
+        });
+
+        // Form submission handler
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwx-q-vYfI1E-ulaf_0bxzUtwi41z7JUzahkjBkgUSQn6T6u-IiyF8Jbt7DG453pcrg/exec';
+        const form = document.getElementById('registration-form');
+        const errBox = document.getElementById('form-error');
+        const modal = document.getElementById('confirm-modal');
+        const submitBtn = form.querySelector('button[type="submit"]');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const t = i18n[currentLang];
+            errBox.classList.add('hidden');
+
+            const nama = document.getElementById('nama').value.trim();
+            const noIC = document.getElementById('noIC').value.trim();
+            const umur = document.getElementById('umur').value.trim();
+            const jantina = document.getElementById('jantina').value;
+            const telefon = document.getElementById('telefon').value.trim();
+            const emel = document.getElementById('emel').value.trim();
+            const negeri = document.getElementById('negeri').value.trim();
+            const fakulti = document.querySelector('input[name="fakulti"]:checked')?.value || '';
+            const jenisYuran = document.querySelector('input[name="yuran"]:checked')?.value || 'percuma';
+
+            if (!nama || !noIC || !umur || !telefon || !emel || !negeri) {
+                errBox.textContent = t.errRequired;
+                errBox.classList.remove('hidden');
+                errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+            if (fakulti.includes('Qalbu') && !document.getElementById('qalbu-ack').checked) {
+                errBox.textContent = t.errQalbu;
+                errBox.classList.remove('hidden');
+                errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            const refCode = `MIAM-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+            const payload = {
+                rujukan: refCode,
+                nama,
+                noIC,
+                umur,
+                jantina,
+                telefon,
+                emel,
+                negeri,
+                fakulti,
+                yuran: t.feeLabels[jenisYuran] || jenisYuran
+            };
+
+            const originalBtnText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = currentLang === 'en' ? 'Saving...' : 'Menyimpan...';
+
+            if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.startsWith('https://')) {
+                const params = new URLSearchParams(payload).toString();
+                const requestUrl = `${GOOGLE_SCRIPT_URL}?${params}`;
+                try {
+                    await fetch(requestUrl, {
+                        method: 'GET',
+                        mode: 'no-cors'
+                    });
+                } catch (err) {
+                    // Fallback beacon ensures GET reaches Google Apps Script even if fetch is blocked
+                    const beacon = new Image();
+                    beacon.src = requestUrl;
+                    console.error('Google Sheet save fallback triggered:', err);
+                }
+            }
+
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalBtnText;
+
+            document.getElementById('res-rujukan').textContent = refCode;
+            document.querySelectorAll('.ref-copy').forEach(el => el.textContent = refCode);
+            document.getElementById('res-nama').textContent = nama;
+            document.getElementById('res-fakulti').textContent = fakulti;
+            document.getElementById('res-yuran').textContent = payload.yuran;
+
+            document.getElementById('modal-payment-box').classList.toggle('hidden', jenisYuran === 'percuma');
+            modal.classList.remove('hidden');
+        });
+
+        document.getElementById('btn-daftar-lain').addEventListener('click', () => {
+            modal.classList.add('hidden');
+            form.reset();
+            updateFacultyConditionals();
+        });
+
+        document.getElementById('btn-modal-to-quiz').addEventListener('click', () => {
+            modal.classList.add('hidden');
+            const quizBox = document.getElementById('inline-quiz-box');
+            quizBox.classList.remove('hidden');
+            renderInlineQuiz();
+            quizBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // Init
+        applyLanguage('my');
+        updateFacultyConditionals();
+    </script>
+</body>
+</html>
