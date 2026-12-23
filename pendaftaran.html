@@ -895,15 +895,25 @@
                 const params = new URLSearchParams(payload).toString();
                 const requestUrl = `${GOOGLE_SCRIPT_URL}?${params}`;
                 try {
-                    await fetch(requestUrl, {
+                    // Use a hidden iframe to navigate directly to the Apps Script URL (same as opening in Chrome)
+                    let hiddenFrame = document.getElementById('gsheet-hidden-frame');
+                    if (!hiddenFrame) {
+                        hiddenFrame = document.createElement('iframe');
+                        hiddenFrame.id = 'gsheet-hidden-frame';
+                        hiddenFrame.name = 'gsheet-hidden-frame';
+                        hiddenFrame.style.display = 'none';
+                        document.body.appendChild(hiddenFrame);
+                    }
+                    hiddenFrame.src = requestUrl;
+
+                    // Secondary backup: fire a lightweight GET fetch
+                    fetch(requestUrl, {
                         method: 'GET',
-                        mode: 'no-cors'
-                    });
+                        mode: 'no-cors',
+                        cache: 'no-store'
+                    }).catch(() => {});
                 } catch (err) {
-                    // Fallback beacon ensures GET reaches Google Apps Script even if fetch is blocked
-                    const beacon = new Image();
-                    beacon.src = requestUrl;
-                    console.error('Google Sheet save fallback triggered:', err);
+                    console.error('Google Sheet save error:', err);
                 }
             }
 
