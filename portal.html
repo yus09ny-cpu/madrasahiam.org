@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Pembelajaran — Madrasah I AM</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Amiri & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldDeep: '#0f4c3a',
+                        emeraldDark: '#0a3629',
+                        emeraldLight: '#186a52',
+                        goldWarm: '#c8a24a',
+                        goldLight: '#dfc174',
+                        creamSoft: '#faf8f2',
+                        creamCard: '#f4f0e4',
+                        charcoal: '#222826'
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Amiri', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .bg-islamic-pattern {
+            background-color: #faf8f2;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230f4c3a' fill-opacity='0.035'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .lesson-card {
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .lesson-card:hover {
+            transform: translateY(-2px);
+            border-color: #c8a24a;
+        }
+    </style>
+</head>
+<body class="bg-islamic-pattern text-charcoal font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- 1. Sticky Top Navigation -->
+    <header class="sticky top-0 z-40 bg-emeraldDeep/95 backdrop-blur-md border-b border-goldWarm/25 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#top" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-goldWarm to-goldLight flex items-center justify-center shadow-inner text-emeraldDark shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-white font-bold text-base sm:text-lg leading-tight group-hover:text-goldLight transition">Madrasah I AM</span>
+                        <span data-i18n="portalTag" class="text-goldWarm text-[11px] font-semibold tracking-wider uppercase">Portal Pembelajaran</span>
+                    </div>
+                </a>
+
+                <div class="flex items-center gap-3 sm:gap-5">
+                    <!-- 3-Language Switcher -->
+                    <div class="flex items-center gap-2">
+                        <div class="inline-flex items-center bg-emeraldDark/90 border border-goldWarm/30 rounded-full p-1 text-xs font-bold" role="group">
+                            <button type="button" data-lang="my" class="lang-btn px-2.5 sm:px-3 py-1 rounded-full transition cursor-pointer bg-goldWarm text-emeraldDark">MY</button>
+                            <button type="button" data-lang="id" class="lang-btn px-2.5 sm:px-3 py-1 rounded-full transition cursor-pointer text-creamSoft/80 hover:text-white">ID</button>
+                            <button type="button" data-lang="en" class="lang-btn px-2.5 sm:px-3 py-1 rounded-full transition cursor-pointer text-creamSoft/80 hover:text-white">EN</button>
+                        </div>
+                        <button type="button" id="btn-reset-lang" class="hidden text-[11px] font-semibold text-goldLight/90 hover:text-white underline underline-offset-2 cursor-pointer" title="Tukar bahasa jika tersalah pilih">
+                            Tukar?
+                        </button>
+                    </div>
+                    <a href="index.html" data-i18n="navHome" class="hidden sm:inline text-creamSoft/90 hover:text-goldLight text-sm font-medium transition">Utama</a>
+                    <a href="#faculty-tabs" data-i18n="navRegister" class="hidden md:inline-flex items-center bg-white/10 hover:bg-white/20 border border-goldWarm/40 text-goldLight text-xs font-bold px-4 py-2 rounded-full transition">Daftar</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Welcome & Overall Progress Banner -->
+    <section class="bg-emeraldDeep text-white py-8 sm:py-10 px-4 sm:px-6 lg:px-8 border-b border-goldWarm/25">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+                <p class="text-goldLight text-xs font-bold uppercase tracking-widest mb-1" data-i18n="heroBadge">100% Online • Yuran Sifar (Disokong Iklan YouTube)</p>
+                <h1 class="font-serif text-3xl sm:text-4xl font-bold" data-i18n="heroTitle">Portal Pengajian &amp; Kuiz Interaktif</h1>
+                <p class="text-creamSoft/85 text-sm mt-1.5 max-w-2xl" data-i18n="heroSubtitle">Pilih fakulti dan subjek di bawah untuk menonton kuliah di YouTube dan menjawab kuiz kefahaman.</p>
+            </div>
+            <!-- Progress Widget -->
+            <div class="bg-emeraldDark/90 border border-goldWarm/30 rounded-2xl p-4 sm:p-5 min-w-[240px] shrink-0">
+                <div class="flex items-center justify-between text-xs font-semibold mb-2">
+                    <span class="text-creamSoft/80" data-i18n="progressLabel">Kemajuan Pengajian</span>
+                    <span id="progress-percent" class="text-goldLight font-bold">0%</span>
+                </div>
+                <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-goldWarm to-goldLight rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <p id="progress-count" class="text-[11px] text-creamSoft/70 mt-2">0 / 16 modul selesai</p>
+                <div class="mt-3 pt-3 border-t border-white/10 text-[11px] text-creamSoft/80 space-y-1">
+                    <div class="flex justify-between gap-2">
+                        <span>Masa Masuk:</span>
+                        <span id="session-checkin" class="font-mono text-goldLight">-</span>
+                    </div>
+                    <div class="flex justify-between gap-2">
+                        <span>Tempoh Sesi:</span>
+                        <span id="session-duration" class="font-mono text-goldLight">00:00</span>
+                    </div>
+                    <div class="flex justify-between gap-2">
+                        <span>Masa Keluar Terakhir:</span>
+                        <span id="session-checkout" class="font-mono text-creamSoft/90">-</span>
+                    </div>
+                </div>
+                <button type="button" id="btn-checkout" class="mt-3 w-full bg-white/10 hover:bg-white/20 text-white border border-goldWarm/40 text-[11px] font-bold py-1.5 px-3 rounded-lg transition cursor-pointer">
+                    Log Keluar &amp; Simpan Rekod Sesi
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Main Learning Layout -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+
+        <!-- Faculty Filter Tabs -->
+        <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-goldWarm/30 rounded-2xl px-4 py-3 shadow-sm">
+                <div class="flex items-center gap-2.5">
+                    <span class="bg-emeraldDeep text-goldLight text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Semester 1</span>
+                    <p class="text-xs sm:text-sm font-semibold text-emeraldDeep">1 Semester = 4 Fakulti Utama</p>
+                </div>
+                <span class="text-[11px] font-bold text-emerald-800 bg-emerald-100 border border-emerald-200 px-3 py-1 rounded-full">
+                    Aktif Sekarang: Fakulti 3 (Pengajian Islam)
+                </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5" id="faculty-tabs">
+                <button type="button" data-faculty="f3" class="fac-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer bg-emeraldDeep text-white border-emeraldDeep">3. Pengajian Islam (Aktif)</button>
+                <button type="button" data-faculty="f1" disabled class="fac-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition cursor-not-allowed bg-gray-100 text-gray-400 border-gray-200 opacity-75">1. Jasmani &amp; Otak (ANS) — Akan Datang</button>
+                <button type="button" data-faculty="f2" disabled class="fac-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition cursor-not-allowed bg-gray-100 text-gray-400 border-gray-200 opacity-75">2. Rohani (Sistem Qalbu) — Akan Datang</button>
+                <button type="button" data-faculty="f4" disabled class="fac-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition cursor-not-allowed bg-gray-100 text-gray-400 border-gray-200 opacity-75">4. Perniagaan Sunnah — Akan Datang</button>
+            </div>
+        </div>
+
+        <!-- Main Learning Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+
+            <!-- Left Column: Video Player, Support Bar & Quiz -->
+            <div class="lg:col-span-2 space-y-6">
+
+                <!-- Active Lesson Card -->
+                <div class="bg-white rounded-3xl shadow-xl border border-goldWarm/25 overflow-hidden">
+                    <!-- 16:9 YouTube Player -->
+                    <div class="relative w-full aspect-video bg-emeraldDark">
+                        <iframe id="lesson-iframe" class="absolute inset-0 w-full h-full"
+                            src="https://www.youtube.com/embed/KmRxjqmuzb4?rel=0"
+                            title="Kuliah Madrasah I AM"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <div class="p-6 sm:p-7 space-y-5">
+                        <!-- Lesson Meta & Complete Button -->
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                            <div class="space-y-1.5">
+                                <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider">
+                                    <span id="active-fac-badge" class="bg-goldWarm/15 text-goldWarm px-2.5 py-0.5 rounded-full">Fakulti 03</span>
+                                    <span class="text-charcoal/50">•</span>
+                                    <span id="active-lecturer" class="text-emeraldDeep">Ustaz Nabil</span>
+                                </div>
+                                <h2 id="active-title" class="font-serif text-2xl sm:text-3xl font-bold text-emeraldDeep leading-snug">Aqidah Islamiah (Teras)</h2>
+                                <p id="active-desc" class="text-sm text-charcoal/80 leading-relaxed">Rukun Iman, Tauhid, dan asas keyakinan ahli sunnah untuk semua pelajar &amp; mualaf.</p>
+                            </div>
+                            <button type="button" id="btn-mark-complete"
+                                class="inline-flex items-center justify-center gap-2 shrink-0 px-4 py-2.5 rounded-xl border-2 border-emeraldDeep text-emeraldDeep text-xs sm:text-sm font-bold transition cursor-pointer hover:bg-emeraldDeep hover:text-white">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span id="btn-complete-text">Tandakan Selesai</span>
+                            </button>
+                        </div>
+
+                        <!-- YouTube Support Bar (Like, Share, Comment & Watch Ads) -->
+                        <div class="bg-creamSoft border border-goldWarm/30 rounded-2xl p-4 space-y-3">
+                            <p data-i18n-html="ctaSupport" class="text-xs sm:text-sm text-charcoal/85 leading-relaxed">
+                                <strong class="text-emeraldDeep">Sokong Pengajian Percuma:</strong> Sila tonton iklan YouTube tanpa <em>skip</em>, tekan <strong>Like</strong>, <strong>Share</strong> &amp; tinggalkan <strong>Komen</strong> untuk kelangsungan Madrasah I AM.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <a id="active-yt-link" href="https://youtu.be/KmRxjqmuzb4" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow transition">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                                    <span data-i18n="openYtBtn">Buka di YouTube</span>
+                                </a>
+                                <button type="button" id="btn-share-lesson"
+                                    class="inline-flex items-center gap-1.5 bg-white hover:bg-creamCard border border-emeraldDeep/20 text-emeraldDeep text-xs font-bold px-4 py-2.5 rounded-xl transition cursor-pointer">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                                    <span>Salin Pautan (Share)</span>
+                                </button>
+                                <span id="share-toast" class="hidden text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Pautan disalin!</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Quiz Card -->
+                <div class="bg-white rounded-3xl shadow-xl border border-goldWarm/25 p-6 sm:p-7 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-creamCard">
+                        <div>
+                            <h3 data-i18n="quizHeading" class="font-serif text-xl sm:text-2xl font-bold text-emeraldDeep">Kuiz Kefahaman Ringkas</h3>
+                            <p data-i18n="quizSub" class="text-xs text-charcoal/70">Uji kefahaman anda selepas menonton kuliah ini.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                            <span id="quiz-attempt-badge" class="bg-creamCard text-emeraldDeep px-3 py-1 rounded-full">Ulangan Topik Ini: 0</span>
+                            <span id="quiz-best-score" class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Skor Terbaik: -</span>
+                        </div>
+                    </div>
+                    <p id="quiz-question" class="text-sm sm:text-base font-semibold text-charcoal leading-relaxed"></p>
+                    <div id="quiz-options" class="space-y-2.5"></div>
+                    <div id="quiz-feedback" class="hidden rounded-xl p-3.5 text-xs sm:text-sm font-medium leading-relaxed"></div>
+                </div>
+
+                <!-- Quiz History & Feedback Log Table -->
+                <div class="bg-white rounded-3xl shadow-xl border border-goldWarm/25 p-6 sm:p-7 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-creamCard">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-emeraldDeep">Rekod Prestasi, Ulangan &amp; Maklum Balas Kuiz</h3>
+                            <p class="text-xs text-charcoal/70">Semua percubaan kuiz anda disimpan secara automatik dalam pelayar ini.</p>
+                        </div>
+                        <button type="button" id="btn-clear-logs" class="text-xs font-semibold text-red-700 hover:text-red-800 bg-red-50 hover:bg-red-100 border border-red-200 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                            Padam Rekod
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead>
+                                <tr class="bg-creamSoft text-emeraldDeep border-b border-goldWarm/25">
+                                    <th class="py-2.5 px-3 font-bold">Tarikh &amp; Masa</th>
+                                    <th class="py-2.5 px-3 font-bold">Topik</th>
+                                    <th class="py-2.5 px-3 font-bold text-center">Ulangan</th>
+                                    <th class="py-2.5 px-3 font-bold">Markah</th>
+                                    <th class="py-2.5 px-3 font-bold">Maklum Balas</th>
+                                </tr>
+                            </thead>
+                            <tbody id="quiz-history-body" class="divide-y divide-creamCard">
+                                <tr>
+                                    <td colspan="5" class="py-4 px-3 text-center text-charcoal/50 italic">Belum ada rekod kuiz. Jawab kuiz di atas untuk mula mencatat kemajuan anda.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Subject Playlist Sidebar -->
+            <aside class="space-y-4">
+                <div class="bg-white rounded-3xl shadow-xl border border-goldWarm/25 p-5 sm:p-6 space-y-4 lg:sticky lg:top-24">
+                    <div class="flex items-center justify-between gap-2 pb-3 border-b border-creamCard">
+                        <h3 data-i18n="playlistTitle" class="font-serif text-xl font-bold text-emeraldDeep">Senarai Subjek &amp; Modul</h3>
+                        <span id="lesson-count-badge" class="text-[11px] font-bold bg-goldWarm/15 text-goldWarm px-2.5 py-1 rounded-full">9 modul</span>
+                    </div>
+                    <div id="lesson-list" class="space-y-2.5 max-h-[600px] overflow-y-auto pr-1"></div>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-emeraldDark text-creamSoft/80 border-t border-goldWarm/25 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <p data-i18n="footerCopy">Hak Cipta © 2026 Madrasah I AM (madrasahiam.org) • Melaka, Malaysia</p>
+            <div class="flex items-center gap-5">
+                <a href="index.html" data-i18n="navHome" class="hover:text-goldLight transition">Utama</a>
+                <a href="#faculty-tabs" data-i18n="navRegister" class="hover:text-goldLight transition">Daftar</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Pengesahan Bahasa (Elak Tersalah Pilih) -->
+    <div id="lang-confirm-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl border border-goldWarm/40 max-w-md w-full p-6 sm:p-7 text-center space-y-4">
+            <div class="w-12 h-12 rounded-full bg-goldWarm/20 text-emeraldDeep mx-auto flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
+            </div>
+            <h3 id="lang-modal-title" class="font-serif text-2xl font-bold text-emeraldDeep">Sahkan Bahasa Kelas</h3>
+            <p id="lang-modal-desc" class="text-sm text-charcoal/80 leading-relaxed">
+                Adakah anda pasti mahu memilih bahasa ini sebagai bahasa utama kelas anda? Bahasa lain akan dikunci bagi mengelakkan anda tersalah masuk kelas.
+            </p>
+            <div class="flex items-center gap-3 pt-2">
+                <button type="button" id="btn-lang-cancel" class="flex-1 px-4 py-2.5 rounded-xl border border-emeraldDeep/20 text-sm font-bold text-charcoal hover:bg-creamSoft transition cursor-pointer">
+                    Batal
+                </button>
+                <button type="button" id="btn-lang-confirm" class="flex-1 px-4 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldLight text-white text-sm font-bold transition cursor-pointer">
+                    Ya, Sahkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const videoByLang = {
+            my: { embed: 'https://www.youtube.com/embed/KmRxjqmuzb4?rel=0', link: 'https://youtu.be/KmRxjqmuzb4' },
+            id: { embed: 'https://www.youtube.com/embed/EmiXhxuF2GU?rel=0', link: 'https://youtu.be/EmiXhxuF2GU' },
+            en: { embed: 'https://www.youtube.com/embed/8JsnFiCrzZ8?rel=0', link: 'https://youtu.be/8JsnFiCrzZ8' }
+        };
+
+        const uiText = {
+            my: {
+                htmlLang: 'ms',
+                pageTitle: 'Portal Pembelajaran — Madrasah I AM',
+                portalTag: 'Portal Pembelajaran',
+                navHome: 'Utama',
+                navRegister: 'Daftar',
+                heroBadge: '100% Online • Yuran Sifar (Disokong Iklan YouTube)',
+                heroTitle: 'Portal Pengajian & Kuiz Interaktif',
+                heroSubtitle: 'Pilih fakulti dan subjek di bawah untuk menonton kuliah di YouTube dan menjawab kuiz kefahaman.',
+                progressLabel: 'Kemajuan Pengajian',
+                modulesDone: (d, t) => `${d} / ${t} modul selesai`,
+                tabAll: 'Semua Fakulti',
+                tabF1: '1. Jasmani & Otak (ANS)',
+                tabF2: '2. Rohani (Sistem Qalbu)',
+                tabF3: '3. Pengajian Islam',
+                tabF4: '4. Perniagaan Sunnah',
+                markComplete: 'Tandakan Selesai',
+                completed: 'Selesai',
+                ctaSupport: '<strong class="text-emeraldDeep">Sokong Pengajian Percuma:</strong> Sila tonton iklan YouTube tanpa <em>skip</em>, tekan <strong>Like</strong>, <strong>Share</strong> &amp; tinggalkan <strong>Komen</strong> untuk kelangsungan Madrasah I AM.',
+                openYtBtn: 'Buka di YouTube',
+                quizHeading: 'Kuiz Kefahaman Ringkas',
+                quizSub: 'Uji kefahaman anda selepas menonton kuliah ini.',
+                playlistTitle: 'Senarai Subjek & Modul',
+                quizCorrect: 'Tahniah! Jawapan anda tepat. Modul ini telah ditandakan selesai.',
+                quizWrong: 'Kurang tepat. Cuba sekali lagi selepas merujuk semula kuliah.',
+                footerCopy: 'Hak Cipta © 2026 Madrasah I AM (madrasahiam.org) • Melaka, Malaysia',
+                modulesWord: 'modul'
+            },
+            id: {
+                htmlLang: 'id',
+                pageTitle: 'Portal Pembelajaran — Madrasah I AM',
+                portalTag: 'Portal Pembelajaran',
+                navHome: 'Beranda',
+                navRegister: 'Daftar',
+                heroBadge: '100% Online • Gratis (Didukung Iklan YouTube)',
+                heroTitle: 'Portal Studi & Kuis Interaktif',
+                heroSubtitle: 'Pilih fakultas dan mata kuliah di bawah untuk menonton kajian di YouTube dan mengerjakan kuis.',
+                progressLabel: 'Kemajuan Belajar',
+                modulesDone: (d, t) => `${d} / ${t} modul selesai`,
+                tabAll: 'Semua Fakultas',
+                tabF1: '1. Jasmani & Otak (ANS)',
+                tabF2: '2. Rohani (Sistem Qalbu)',
+                tabF3: '3. Studi Islam',
+                tabF4: '4. Bisnis Sunnah',
+                markComplete: 'Tandai Selesai',
+                completed: 'Selesai',
+                ctaSupport: '<strong class="text-emeraldDeep">Dukung Pendidikan Gratis:</strong> Tonton hingga selesai, klik <strong>Like</strong>, <strong>Subscribe</strong> &amp; <strong>Komentar</strong> di YouTube.',
+                openYtBtn: 'Buka di YouTube',
+                quizHeading: 'Kuis Pemahaman Singkat',
+                quizSub: 'Uji pemahaman Anda setelah menonton kajian ini.',
+                playlistTitle: 'Daftar Mata Kuliah & Modul',
+                quizCorrect: 'Selamat! Jawaban Anda benar. Modul ini telah ditandai selesai.',
+                quizWrong: 'Kurang tepat. Silakan coba lagi setelah menyimak kajian.',
+                footerCopy: 'Hak Cipta © 2026 Madrasah I AM (madrasahiam.org) • Melaka, Malaysia',
+                modulesWord: 'modul'
+            },
+            en: {
+                htmlLang: 'en',
+                pageTitle: 'Learning Portal — Madrasah I AM',
+                portalTag: 'Learning Portal',
+                navHome: 'Home',
+                navRegister: 'Register',
+                heroBadge: '100% Online • Zero Tuition (YouTube Ad-Supported)',
+                heroTitle: 'Study Portal & Interactive Quizzes',
+                heroSubtitle: 'Choose a faculty and subject below to watch the YouTube lecture and test your understanding.',
+                progressLabel: 'Learning Progress',
+                modulesDone: (d, t) => `${d} / ${t} modules completed`,
+                tabAll: 'All Faculties',
+                tabF1: '1. Body & Brain (ANS)',
+                tabF2: '2. Spiritual (Qalbu System)',
+                tabF3: '3. Islamic Studies',
+                tabF4: '4. Sunnah Business',
+                markComplete: 'Mark Complete',
+                completed: 'Completed',
+                ctaSupport: '<strong class="text-emeraldDeep">Support Free Education:</strong> Watch to the end, click <strong>Like</strong>, <strong>Subscribe</strong> &amp; <strong>Comment</strong> on YouTube.',
+                openYtBtn: 'Open on YouTube',
+                quizHeading: 'Quick Comprehension Quiz',
+                quizSub: 'Test your understanding after watching this lecture.',
+                playlistTitle: 'Subjects & Modules',
+                quizCorrect: 'Well done! Your answer is correct. This module is now marked complete.',
+                quizWrong: 'Not quite right. Please try again after reviewing the lesson.',
+                footerCopy: 'Copyright © 2026 Madrasah I AM (madrasahiam.org) • Melaka, Malaysia',
+                modulesWord: 'modules'
+            }
+        };
+
+        // Full Subject Catalog across all 4 Faculties
+        const lessons = [
+            // Faculty 1: Body & Brain (ANS)
+            { id: 'f1-1', fac: 'f1', facLabel: { my: 'Fakulti 01', id: 'Fakultas 01', en: 'Faculty 01' }, lecturer: 'Ustaz Solihin',
+              title: { my: 'Pengenalan Sistem Saraf Autonomik (ANS)', id: 'Pengenalan Sistem Saraf Otonom (ANS)', en: 'Intro to Autonomic Nervous System (ANS)' },
+              desc: { my: 'Memahami keseimbangan simpatetik dan parasimpatetik untuk ketenangan dalam ibadah.', id: 'Memahami keseimbangan simpatik dan parasimpatik untuk ketenangan ibadah.', en: 'Understanding sympathetic and parasympathetic balance for calm worship.' },
+              quiz: { q: { my: 'Apakah fungsi utama memahami ANS dalam kehidupan Muslim?', id: 'Apa fungsi utama memahami ANS bagi Muslim?', en: 'What is the main benefit of understanding ANS for a Muslim?' },
+                opts: { my: ['Menjaga ketenangan saraf & fokus ibadah', 'Hanya untuk atlet profesional', 'Menggantikan solat'], id: ['Menjaga ketenangan saraf & fokus ibadah', 'Hanya untuk atlet', 'Menggantikan salat'], en: ['Supporting nervous system calm & focus in worship', 'Only for pro athletes', 'Replacing prayer'] }, ans: 0 } },
+            { id: 'f1-2', fac: 'f1', facLabel: { my: 'Fakulti 01', id: 'Fakultas 01', en: 'Faculty 01' }, lecturer: 'Ustaz Solihin',
+              title: { my: 'Kecergasan Fizikal & Sukan Sunnah', id: 'Kebugaran Fisik & Olahraga Sunnah', en: 'Physical Fitness & Prophetic Sports' },
+              desc: { my: 'Asas senaman memanah, berkuda, berenang dan stamina harian.', id: 'Dasar olahraga memanah, berkuda, berenang dan stamina harian.', en: 'Foundations of archery, horseback riding, swimming and daily stamina.' },
+              quiz: { q: { my: 'Manakah antara berikut termasuk dalam sukan Sunnah?', id: 'Manakah yang termasuk olahraga Sunnah?', en: 'Which of the following is a Prophetic sport?' },
+                opts: { my: ['Memanah & berenang', 'Permainan video', 'Tidur sepanjang hari'], id: ['Memanah & berenang', 'Bermain game', 'Tidur seharian'], en: ['Archery & swimming', 'Video games', 'Sleeping all day'] }, ans: 0 } },
+            { id: 'f1-3', fac: 'f1', facLabel: { my: 'Fakulti 01', id: 'Fakultas 01', en: 'Faculty 01' }, lecturer: 'Ustaz Solihin',
+              title: { my: 'Kesihatan Otak, Tidur & Biofeedback', id: 'Kesehatan Otak, Tidur & Biofeedback', en: 'Brain Health, Sleep & Biofeedback' },
+              desc: { my: 'Adab tidur sunnah, pernafasan dalam, dan penjagaan fokus minda.', id: 'Adab tidur sunnah, pernapasan dalam, dan menjaga fokus pikiran.', en: 'Sunnah sleep habits, deep breathing, and maintaining mental focus.' },
+              quiz: { q: { my: 'Apakah kesan tidur berkualiti mengikut sunnah?', id: 'Apa manfaat tidur berkualitas sesuai sunnah?', en: 'What is the effect of quality Sunnah-guided sleep?' },
+                opts: { my: ['Otak segar & lebih mudah bangun Tahajjud', 'Melemahkan daya ingatan', 'Mengurangkan fokus'], id: ['Otak segar & mudah bangun Tahajud', 'Melemahkan ingatan', 'Mengurangi fokus'], en: ['Refreshed mind & easier Tahajjud waking', 'Weakened memory', 'Lower focus'] }, ans: 0 } },
+
+            // Faculty 2: Spiritual - Qalbu System
+            { id: 'f2-1', fac: 'f2', facLabel: { my: 'Fakulti 02', id: 'Fakultas 02', en: 'Faculty 02' }, lecturer: 'Ustaz Siqqidin',
+              title: { my: 'Pengenalan Sistem Qalbu & Tazkiyah an-Nafs', id: 'Pengenalan Sistem Qalbu & Tazkiyatun Nafs', en: 'Intro to Qalbu System & Tazkiyah' },
+              desc: { my: 'Asas penyucian hati dan persediaan sesi 1x bersemuka di Melaka.', id: 'Dasar penyucian hati dan persiapan sesi 1x tatap muka di Melaka.', en: 'Foundations of heart purification and preparing for the 1x in-person session in Melaka.' },
+              quiz: { q: { my: 'Berapa kalikah sesi bersemuka diperlukan bagi Fakulti Rohani?', id: 'Berapa kali sesi tatap muka diwajibkan untuk Fakultas Rohani?', en: 'How many in-person sessions are required for the Spiritual Faculty?' },
+                opts: { my: ['1x bersemuka di Melaka, kemudian online', 'Setiap minggu sepanjang tahun', 'Tiada langsung'], id: ['1x tatap muka di Melaka, lalu online', 'Setiap minggu', 'Tidak ada'], en: ['1x in-person in Melaka, then online', 'Every week', 'None at all'] }, ans: 0 } },
+            { id: 'f2-2', fac: 'f2', facLabel: { my: 'Fakulti 02', id: 'Fakultas 02', en: 'Faculty 02' }, lecturer: 'Ustaz Siqqidin',
+              title: { my: 'Zikir, Keikhlasan & Ketenangan Jiwa', id: 'Zikir, Keikhlasan & Ketenangan Jiwa', en: 'Dhikr, Sincerity & Inner Peace' },
+              desc: { my: 'Membina konsistensi zikir harian dan meluruskan niat (Siddiqin).', id: 'Membangun konsistensi zikir harian dan meluruskan niat.', en: 'Building daily dhikr consistency and purifying intention.' },
+              quiz: { q: { my: 'Apakah buah utama daripada amalan zikir yang ikhlas?', id: 'Apa buah utama dari zikir yang ikhlas?', en: 'What is the main fruit of sincere dhikr?' },
+                opts: { my: ['Ketenangan hati (Tuma\'ninah)', 'Kemegahan dunia', 'Kesibukan fikiran'], id: ['Ketenangan hati', 'Kemegahan dunia', 'Kegelisahan'], en: ['Tranquility of the heart', 'Worldly pride', 'Mental restlessness'] }, ans: 0 } },
+
+            // Faculty 3: Islamic Studies (University Level)
+            { id: 'f3-1', fac: 'f3', facLabel: { my: 'Fakulti 03', id: 'Fakultas 03', en: 'Faculty 03' }, lecturer: 'Ustaz Nabil',
+              title: { my: 'Aqidah Islamiah (Teras)', id: 'Akidah Islamiah (Inti)', en: 'Islamic Aqidah (Core)' },
+              desc: { my: 'Rukun Iman, Tauhid, dan asas keyakinan ahli sunnah untuk semua pelajar & mualaf.', id: 'Rukun Iman, Tauhid, dan dasar keyakinan bagi pelajar & mualaf.', en: 'Pillars of Faith, Tawhid, and core creed for all learners & reverts.' },
+              quiz: { q: { my: 'Apakah asas utama dalam Aqidah Islam?', id: 'Apa dasar utama Akidah Islam?', en: 'What is the core foundation of Islamic Aqidah?' },
+                opts: { my: ['Mengesakan Allah (Tauhid)', 'Mengikut adat semata-mata', 'Menyimpan harta'], id: ['Mengesakan Allah (Tauhid)', 'Mengikuti adat', 'Menumpuk harta'], en: ['Oneness of God (Tawhid)', 'Following tradition only', 'Collecting wealth'] }, ans: 0 } },
+            { id: 'f3-2', fac: 'f3', facLabel: { my: 'Fakulti 03', id: 'Fakultas 03', en: 'Faculty 03' }, lecturer: 'Ustaz Nabil',
+              title: { my: 'Ulum Al-Quran & Tajwid', id: 'Ulumul Quran & Tajwid', en: 'Ulum Al-Quran & Tajwid' },
+              desc: { my: 'Sejarah penurunan Al-Quran, asas tajwid, dan tadabbur ayat pilihan.', id: 'Sejarah turunnya Al-Quran, dasar tajwid, dan tadabbur.', en: 'History of Quranic revelation, Tajwid essentials, and reflection.' },
+              quiz: { q: { my: 'Mengapakah ilmu Tajwid penting semasa membaca Al-Quran?', id: 'Mengapa ilmu Tajwid penting?', en: 'Why is Tajwid important when reciting the Quran?' },
+                opts: { my: ['Memelihara sebutan & makna ayat yang tepat', 'Untuk membaca secepat mungkin', 'Sekadar hiasan suara'], id: ['Menjaga bacaan & makna ayat', 'Agar cepat selesai', 'Hiasan suara saja'], en: ['To preserve accurate pronunciation and meaning', 'To read as fast as possible', 'Just for decoration'] }, ans: 0 } },
+            { id: 'f3-3', fac: 'f3', facLabel: { my: 'Fakulti 03', id: 'Fakultas 03', en: 'Faculty 03' }, lecturer: 'Ustaz Nabil',
+              title: { my: 'Ulum Al-Hadith (Bukhari & Muslim)', id: 'Ulumul Hadis (Bukhari & Muslim)', en: 'Ulum Al-Hadith (Bukhari & Muslim)' },
+              desc: { my: 'Pengenalan sanad, matan, dan kajian teks hadis sahih pilihan.', id: 'Pengenalan sanad, matan, dan kajian teks hadis sahih.', en: 'Introduction to chain of narration, text, and selected authentic hadiths.' },
+              quiz: { q: { my: 'Apakah maksud "Sanad" dalam ilmu hadis?', id: 'Apa arti "Sanad" dalam ilmu hadis?', en: 'What does "Sanad" mean in Hadith sciences?' },
+                opts: { my: ['Rantaian perawi hadis', 'Terjemahan moden', 'Nombor muka surat'], id: ['Rangkaian perawi hadis', 'Terjemahan modern', 'Nomor halaman'], en: ['Chain of narrators', 'Modern translation', 'Page number'] }, ans: 0 } },
+            { id: 'f3-4', fac: 'f3', facLabel: { my: 'Fakulti 03', id: 'Fakultas 03', en: 'Faculty 03' }, lecturer: 'Ustaz Solihin',
+              title: { my: 'Syariah, Usul Fiqh & Fiqh Ibadat', id: 'Syariah, Usul Fikih & Fikih Ibadah', en: 'Shariah, Usul Fiqh & Fiqh of Worship' },
+              desc: { my: 'Hukum bersuci, solat, puasa, zakat, dan prinsip asas Usul Fiqh I & II.', id: 'Hukum bersuci, salat, puasa, zakat, dan prinsip Usul Fikih.', en: 'Rulings on purification, prayer, fasting, zakat, and Usul Fiqh principles.' },
+              quiz: { q: { my: 'Apakah sumber hukum pertama dalam Islam?', id: 'Apa sumber hukum pertama dalam Islam?', en: 'What is the primary source of law in Islam?' },
+                opts: { my: ['Al-Quran al-Karim', 'Pendapat peribadi', 'Berita media sosial'], id: ['Al-Quran', 'Pendapat pribadi', 'Media sosial'], en: ['The Noble Quran', 'Personal opinion', 'Social media'] }, ans: 0 } },
+            { id: 'f3-5', fac: 'f3', facLabel: { my: 'Fakulti 03', id: 'Fakultas 03', en: 'Faculty 03' }, lecturer: 'Ustaz Nabil',
+              title: { my: 'Sirah Nabawiyyah', id: 'Sirah Nabawiyah', en: 'Seerah of the Prophet (PBUH)' },
+              desc: { my: 'Perjalanan hidup Rasulullah SAW di Makkah dan Madinah sebagai teladan.', id: 'Perjalanan hidup Rasulullah SAW sebagai teladan umat.', en: 'Life journey of Prophet Muhammad (PBUH) in Makkah and Madinah.' },
+              quiz: { q: { my: 'Di manakah hijrah utama Rasulullah SAW berlaku?', id: 'Ke mana hijrah utama Rasulullah SAW?', en: 'Where did the major migration (Hijrah) go?' },
+                opts: { my: ['Madinah al-Munawwarah', 'Kairo', 'Jakarta'], id: ['Madinah al-Munawwarah', 'Kairo', 'Jakarta'], en: ['Madinah al-Munawwarah', 'Cairo', 'Jakarta'] }, ans: 0 } },
+            { id: 'f3-6', fac: 'f3', facLabel: { my: 'Fakulti 03', id: 'Fakultas 03', en: 'Faculty 03' }, lecturer: 'Ustaz Nabil',
+              title: { my: 'Bahasa Arab Komunikasi I & II', id: 'Bahasa Arab Komunikasi I & II', en: 'Arabic Communication I & II' },
+              desc: { my: 'Kosakata harian, ungkapan salam, dan asas memahami bahasa Al-Quran.', id: 'Kosakata harian dan dasar memahami bahasa Al-Quran.', en: 'Everyday vocabulary and foundations for understanding Quranic Arabic.' },
+              quiz: { q: { my: 'Apakah maksud ungkapan "Kaifa Haluka"?', id: 'Apa arti ungkapan "Kaifa Haluka"?', en: 'What does "Kaifa Haluka" mean?' },
+                opts: { my: ['Apa khabar?', 'Terima kasih', 'Selamat tidur'], id: ['Apa kabar?', 'Terima kasih', 'Selamat tidur'], en: ['How are you?', 'Thank you', 'Good night'] }, ans: 0 } },
+            { id: 'f3-7', fac: 'f3', facLabel: { my: 'Fakulti 03 • Elektif A', id: 'Fakultas 03 • Jalur A', en: 'Faculty 03 • Track A' }, lecturer: 'Ustazah Syuhadah',
+              title: { my: 'Pengurusan & Kewangan Islam', id: 'Manajemen & Keuangan Islam', en: 'Islamic Management & Finance' },
+              desc: { my: 'Prinsip ekonomi Islam, pemasaran beretika, dan pengurusan sumber manusia.', id: 'Prinsip ekonomi Islam, pemasaran etis, dan manajemen SDM.', en: 'Principles of Islamic economics, ethical marketing, and HR management.' },
+              quiz: { q: { my: 'Apakah perkara utama yang dilarang dalam kewangan Islam?', id: 'Apa hal utama yang dilarang dalam keuangan Islam?', en: 'What is strictly prohibited in Islamic finance?' },
+                opts: { my: ['Riba (faedah berlipat/menindas)', 'Jual beli jujur', 'Sedekah'], id: ['Riba', 'Jual beli jujur', 'Sedekah'], en: ['Riba (usury/interest)', 'Honest trade', 'Charity'] }, ans: 0 } },
+            { id: 'f3-8', fac: 'f3', facLabel: { my: 'Fakulti 03 • Elektif B', id: 'Fakultas 03 • Jalur B', en: 'Faculty 03 • Track B' }, lecturer: 'Ustazah Syuhadah',
+              title: { my: 'Dakwah, Komunikasi & Kepimpinan', id: 'Dakwah, Komunikasi & Kepemimpinan', en: 'Dawah, Communication & Leadership' },
+              desc: { my: 'Seni komunikasi hikmah, Siasah Syar\'iyyah, dan ketamadunan Islam.', id: 'Seni komunikasi hikmah dan kepemimpinan Islam.', en: 'Art of wise communication, Islamic governance, and civilization.' },
+              quiz: { q: { my: 'Bagaimanakah pendekatan dakwah yang dianjurkan Al-Quran?', id: 'Bagaimana pendekatan dakwah yang dianjurkan Al-Quran?', en: 'How does the Quran instruct us to call people to Islam?' },
+                opts: { my: ['Dengan hikmah & nasihat yang baik', 'Dengan paksaan & kemarahan', 'Dengan menghina'], id: ['Dengan hikmah & nasihat baik', 'Dengan paksaan', 'Dengan hinaan'], en: ['With wisdom and good advice', 'With force and anger', 'With insults'] }, ans: 0 } },
+            { id: 'f3-9', fac: 'f3', facLabel: { my: 'Fakulti 03 • Elektif C', id: 'Fakultas 03 • Jalur C', en: 'Faculty 03 • Track C' }, lecturer: 'Ustazah Syuhadah',
+              title: { my: 'Kemahiran Berfikir, Etika & Penyelidikan', id: 'Berpikir Kritis, Etika & Riset', en: 'Critical Thinking, Ethics & Research' },
+              desc: { my: 'Metodologi penyelidikan, etika profesional, dan penyediaan Kertas Projek Akhir.', id: 'Metodologi riset, etika profesional, dan penulisan tugas akhir.', en: 'Research methodology, professional ethics, and Final Project writing.' },
+              quiz: { q: { my: 'Apakah sikap penting bagi seorang penyelidik Muslim?', id: 'Apa sikap penting seorang peneliti Muslim?', en: 'What is a vital trait of a Muslim researcher?' },
+                opts: { my: ['Amanah & menyemak kesahihan fakta', 'Menyebar khabar angin', 'Meniru tanpa rujukan'], id: ['Amanah & verifikasi fakta', 'Menyebar hoaks', 'Plagiat'], en: ['Integrity & verifying facts', 'Spreading rumors', 'Plagiarism'] }, ans: 0 } },
+
+            // Faculty 4: Online Business (Sunnah Foods)
+            { id: 'f4-1', fac: 'f4', facLabel: { my: 'Fakulti 04', id: 'Fakultas 04', en: 'Faculty 04' }, lecturer: 'Ustazah Syuhadah',
+              title: { my: 'Asas Keusahawanan Digital & Makanan Sunnah', id: 'Dasar Bisnis Digital & Makanan Sunnah', en: 'Digital Entrepreneurship & Sunnah Foods' },
+              desc: { my: 'Membina perniagaan online produk kurma, madu, habbatussauda, dan minyak zaitun.', id: 'Membangun bisnis online kurma, madu, habbatussauda, dan zaitun.', en: 'Building an online business with dates, honey, black seed, and olive oil.' },
+              quiz: { q: { my: 'Apakah asas keberkatan dalam perniagaan online?', id: 'Apa kunci keberkahan dalam bisnis online?', en: 'What brings blessing (barakah) to an online business?' },
+                opts: { my: ['Kejujuran produk & tiada penipuan', 'Menipu gambar produk', 'Menyembunyikan kecacatan'], id: ['Kejujuran & tanpa penipuan', 'Menipu foto produk', 'Menyembunyikan cacat'], en: ['Honest descriptions & zero deception', 'Fake product photos', 'Hiding defects'] }, ans: 0 } },
+            { id: 'f4-2', fac: 'f4', facLabel: { my: 'Fakulti 04', id: 'Fakultas 04', en: 'Faculty 04' }, lecturer: 'Ustazah Syuhadah',
+              title: { my: 'Pemasaran Konten & E-Dagang Beretika', id: 'Pemasaran Konten & E-Commerce Etis', en: 'Ethical Content Marketing & E-Commerce' },
+              desc: { my: 'Strategi media sosial, membina kepercayaan pelanggan, dan pengurusan pesanan.', id: 'Strategi media sosial dan membangun kepercayaan pelanggan.', en: 'Social media strategy, customer trust, and order fulfillment.' },
+              quiz: { q: { my: 'Apakah kunci utama mengekalkan pelanggan tetap?', id: 'Apa kunci menjaga pelanggan setia?', en: 'What is key to retaining loyal customers?' },
+                opts: { my: ['Layanan mesra & kualiti konsisten', 'Mengabaikan pertanyaan pelanggan', 'Harga tidak telus'], id: ['Pelayanan ramah & kualitas konsisten', 'Mengabaikan chat', 'Harga tidak jelas'], en: ['Friendly service & consistent quality', 'Ignoring messages', 'Hidden pricing'] }, ans: 0 } }
+        ];
+        let currentLang = localStorage.getItem('miam_locked_lang') || 'my';
+        let lockedLang = localStorage.getItem('miam_locked_lang') || null;
+        let currentFaculty = 'f3';
+        let activeLessonId = 'f3-1';
+        let completedIds = JSON.parse(localStorage.getItem('miam_completed_lessons') || '[]');
+        let quizLogs = JSON.parse(localStorage.getItem('miam_quiz_logs') || '[]');
+        const sessionStartTime = new Date();
+        let lastCheckoutTime = localStorage.getItem('miam_last_checkout') || '-';
+
+        function formatDateTime(d) {
+            return d.toLocaleString('ms-MY', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        }
+
+        function updateSessionUI() {
+            const ci = document.getElementById('session-checkin');
+            const co = document.getElementById('session-checkout');
+            const dur = document.getElementById('session-duration');
+            if (ci) ci.textContent = formatDateTime(sessionStartTime);
+            if (co) co.textContent = lastCheckoutTime;
+            if (dur) {
+                const secs = Math.floor((Date.now() - sessionStartTime.getTime()) / 1000);
+                const m = String(Math.floor(secs / 60)).padStart(2, '0');
+                const s = String(secs % 60).padStart(2, '0');
+                dur.textContent = `${m}:${s}`;
+            }
+        }
+        setInterval(updateSessionUI, 1000);
+        updateSessionUI();
+
+        function saveQuizLogs() {
+            localStorage.setItem('miam_quiz_logs', JSON.stringify(quizLogs));
+            renderQuizHistory();
+        }
+
+        function renderQuizHistory() {
+            const tbody = document.getElementById('quiz-history-body');
+            if (!tbody) return;
+            if (quizLogs.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="py-4 px-3 text-center text-charcoal/50 italic">Belum ada rekod kuiz. Jawab kuiz di atas untuk mula mencatat kemajuan anda.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = quizLogs.slice(0, 30).map(log => `
+                <tr>
+                    <td class="py-2.5 px-3 font-mono text-[11px] whitespace-nowrap">${log.time}</td>
+                    <td class="py-2.5 px-3 font-semibold text-emeraldDeep">${log.topic}</td>
+                    <td class="py-2.5 px-3 text-center">#${log.attempt}</td>
+                    <td class="py-2.5 px-3 font-bold ${log.passed ? 'text-emerald-700' : 'text-amber-700'}">${log.score}%</td>
+                    <td class="py-2.5 px-3">${log.feedback}</td>
+                </tr>
+            `).join('');
+        }
+
+        const iframeEl = document.getElementById('lesson-iframe');
+        const ytLinkEl = document.getElementById('active-yt-link');
+        const activeFacBadge = document.getElementById('active-fac-badge');
+        const activeLecturer = document.getElementById('active-lecturer');
+        const activeTitle = document.getElementById('active-title');
+        const activeDesc = document.getElementById('active-desc');
+        const btnComplete = document.getElementById('btn-mark-complete');
+        const btnCompleteText = document.getElementById('btn-complete-text');
+        const lessonListEl = document.getElementById('lesson-list');
+        const lessonCountBadge = document.getElementById('lesson-count-badge');
+        const quizQuestion = document.getElementById('quiz-question');
+        const quizOptions = document.getElementById('quiz-options');
+        const quizFeedback = document.getElementById('quiz-feedback');
+
+        function saveProgress() {
+            localStorage.setItem('miam_completed_lessons', JSON.stringify(completedIds));
+            updateProgressUI();
+        }
+
+        function updateProgressUI() {
+            const t = uiText[currentLang];
+            const total = lessons.length;
+            const done = completedIds.length;
+            const pct = Math.round((done / total) * 100);
+            document.getElementById('progress-percent').textContent = `${pct}%`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+            document.getElementById('progress-count').textContent = t.modulesDone(done, total);
+        }
+
+        function renderActiveLesson() {
+            const t = uiText[currentLang];
+            const lesson = lessons.find(l => l.id === activeLessonId) || lessons[0];
+            activeLessonId = lesson.id;
+
+            activeFacBadge.textContent = lesson.facLabel[currentLang];
+            activeLecturer.textContent = lesson.lecturer;
+            activeTitle.textContent = lesson.title[currentLang];
+            activeDesc.textContent = lesson.desc[currentLang];
+
+            const v = videoByLang[currentLang];
+            if (iframeEl.src !== v.embed) iframeEl.src = v.embed;
+            ytLinkEl.href = v.link;
+
+            const isDone = completedIds.includes(lesson.id);
+            btnComplete.classList.toggle('bg-emeraldDeep', isDone);
+            btnComplete.classList.toggle('text-white', isDone);
+            btnComplete.classList.toggle('text-emeraldDeep', !isDone);
+            btnCompleteText.textContent = isDone ? t.completed : t.markComplete;
+
+            // Render Quiz
+            const lessonLogs = quizLogs.filter(l => l.lessonId === lesson.id);
+            const attemptBadge = document.getElementById('quiz-attempt-badge');
+            const bestScoreBadge = document.getElementById('quiz-best-score');
+            if (attemptBadge) attemptBadge.textContent = `Ulangan Topik Ini: ${lessonLogs.length}`;
+            if (bestScoreBadge) {
+                const best = lessonLogs.length ? Math.max(...lessonLogs.map(l => l.score)) : null;
+                bestScoreBadge.textContent = best !== null ? `Skor Terbaik: ${best}%` : 'Skor Terbaik: -';
+            }
+
+            quizQuestion.textContent = lesson.quiz.q[currentLang];
+            quizFeedback.classList.add('hidden');
+            quizOptions.innerHTML = '';
+            lesson.quiz.opts[currentLang].forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'w-full text-left px-4 py-3 rounded-xl border-2 border-emeraldDeep/15 bg-creamSoft/40 hover:border-goldWarm text-sm font-medium text-charcoal transition cursor-pointer';
+                btn.textContent = optText;
+                btn.addEventListener('click', () => {
+                    const correct = idx === lesson.quiz.ans;
+                    const attemptNum = quizLogs.filter(l => l.lessonId === lesson.id).length + 1;
+                    quizLogs.unshift({
+                        lessonId: lesson.id,
+                        topic: lesson.title[currentLang],
+                        attempt: attemptNum,
+                        score: correct ? 100 : 0,
+                        passed: correct,
+                        time: formatDateTime(new Date()),
+                        feedback: correct ? 'Cemerlang — Lulus' : 'Ulang kaji & cuba lagi'
+                    });
+                    saveQuizLogs();
+
+                    quizFeedback.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200', 'bg-red-50', 'text-red-900', 'border-red-200');
+                    if (correct) {
+                        quizFeedback.classList.add('bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200');
+                        quizFeedback.textContent = t.quizCorrect;
+                        if (!completedIds.includes(lesson.id)) {
+                            completedIds.push(lesson.id);
+                            saveProgress();
+                        }
+                    } else {
+                        quizFeedback.classList.add('bg-red-50', 'text-red-900', 'border', 'border-red-200');
+                        quizFeedback.textContent = t.quizWrong;
+                    }
+                    renderActiveLesson();
+                    renderLessonList();
+                });
+                quizOptions.appendChild(btn);
+            });
+        }
+
+        function renderLessonList() {
+            const t = uiText[currentLang];
+            const filtered = currentFaculty === 'all' ? lessons : lessons.filter(l => l.fac === currentFaculty);
+            lessonCountBadge.textContent = `${filtered.length} ${t.modulesWord}`;
+            lessonListEl.innerHTML = '';
+
+            filtered.forEach(lesson => {
+                const isActive = lesson.id === activeLessonId;
+                const isDone = completedIds.includes(lesson.id);
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = `lesson-card w-full text-left p-4 rounded-2xl border-2 flex items-start gap-3 cursor-pointer ${
+                    isActive ? 'bg-emeraldDeep text-white border-emeraldDeep shadow-md' : 'bg-white text-charcoal border-emeraldDeep/10'
+                }`;
+                card.innerHTML = `
+                    <div class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 border-2 ${
+                        isDone
+                            ? 'bg-goldWarm border-goldWarm text-emeraldDark'
+                            : (isActive ? 'border-goldLight/60 text-goldLight' : 'border-emeraldDeep/20 text-emeraldDeep/40')
+                    }">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-[10px] font-bold uppercase tracking-wider ${isActive ? 'text-goldLight' : 'text-goldWarm'}">${lesson.facLabel[currentLang]} • ${lesson.lecturer}</p>
+                        <p class="text-xs sm:text-sm font-bold mt-0.5 leading-snug">${lesson.title[currentLang]}</p>
+                    </div>
+                `;
+                card.addEventListener('click', () => {
+                    activeLessonId = lesson.id;
+                    renderActiveLesson();
+                    renderLessonList();
+                });
+                lessonListEl.appendChild(card);
+            });
+        }
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            const t = uiText[lang];
+            document.documentElement.lang = t.htmlLang;
+            document.title = t.pageTitle;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.dataset.i18n;
+                if (t[k] !== undefined) el.textContent = t[k];
+            });
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const k = el.dataset.i18nHtml;
+                if (t[k] !== undefined) el.innerHTML = t[k];
+            });
+
+            // Update Faculty Tab labels
+            const tabMap = {
+                f3: `${t.tabF3} (${currentLang === 'en' ? 'Active' : 'Aktif'})`,
+                f1: `${t.tabF1} — ${currentLang === 'en' ? 'Coming Soon' : 'Akan Datang'}`,
+                f2: `${t.tabF2} — ${currentLang === 'en' ? 'Coming Soon' : 'Akan Datang'}`,
+                f4: `${t.tabF4} — ${currentLang === 'en' ? 'Coming Soon' : 'Akan Datang'}`
+            };
+            document.querySelectorAll('.fac-tab').forEach(tab => {
+                if (tabMap[tab.dataset.faculty]) tab.textContent = tabMap[tab.dataset.faculty];
+            });
+
+            // Update Lang Switcher active style
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                const active = btn.dataset.lang === lang;
+                btn.classList.toggle('bg-goldWarm', active);
+                btn.classList.toggle('text-emeraldDark', active);
+                btn.classList.toggle('text-creamSoft/80', !active);
+            });
+
+            updateProgressUI();
+            // Update Lang Switcher active & locked style
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                const isThisLang = btn.dataset.lang === lang;
+                const isDisabled = lockedLang !== null && !isThisLang;
+
+                btn.disabled = isDisabled;
+                btn.classList.toggle('bg-goldWarm', isThisLang);
+                btn.classList.toggle('text-emeraldDark', isThisLang);
+                btn.classList.toggle('text-creamSoft/80', !isThisLang && !isDisabled);
+                btn.classList.toggle('opacity-35', isDisabled);
+                btn.classList.toggle('cursor-not-allowed', isDisabled);
+                btn.classList.toggle('cursor-pointer', !isDisabled);
+                btn.title = isDisabled ? 'Bahasa dikunci untuk mengelakkan tersalah kelas' : '';
+            });
+
+            const btnResetLang = document.getElementById('btn-reset-lang');
+            if (btnResetLang) {
+                btnResetLang.classList.toggle('hidden', lockedLang === null);
+            }
+
+            updateProgressUI();
+            renderActiveLesson();
+            renderLessonList();
+        }
+
+        // Event Listeners — Pengesahan & Reset Bahasa
+        const langModal = document.getElementById('lang-confirm-modal');
+        const langModalTitle = document.getElementById('lang-modal-title');
+        const langModalDesc = document.getElementById('lang-modal-desc');
+        const btnLangCancel = document.getElementById('btn-lang-cancel');
+        const btnLangConfirm = document.getElementById('btn-lang-confirm');
+        const btnResetLang = document.getElementById('btn-reset-lang');
+        let pendingLang = null;
+
+        const langNames = {
+            my: 'Bahasa Melayu (MY)',
+            id: 'Bahasa Indonesia (ID)',
+            en: 'English (EN)'
+        };
+
+        const langModalText = {
+            my: {
+                title: (name) => `Sahkan ${name}?`,
+                desc: 'Bahasa ini akan ditetapkan sebagai bahasa utama kelas anda. Bahasa lain akan dikunci bagi mengelakkan tersalah kelas. (Anda masih boleh menukarnya melalui pautan "Tukar?".)',
+                cancel: 'Batal',
+                confirm: 'Ya, Sahkan'
+            },
+            id: {
+                title: (name) => `Konfirmasi ${name}?`,
+                desc: 'Bahasa ini akan ditetapkan sebagai bahasa utama kelas Anda. Bahasa lain akan dikunci agar tidak salah masuk kelas. (Anda masih bisa menggantinya lewat tautan "Tukar?".)',
+                cancel: 'Batal',
+                confirm: 'Ya, Konfirmasi'
+            },
+            en: {
+                title: (name) => `Confirm ${name}?`,
+                desc: 'This language will be set as your main class language. Other languages will be locked to prevent joining the wrong class. (You can still change it using the "Tukar?" link.)',
+                cancel: 'Cancel',
+                confirm: 'Yes, Confirm'
+            }
+        };
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (btn.disabled) return;
+                const chosen = btn.dataset.lang;
+                if (!lockedLang) {
+                    pendingLang = chosen;
+                    const mt = langModalText[chosen] || langModalText.my;
+                    langModalTitle.textContent = mt.title(langNames[chosen]);
+                    langModalDesc.textContent = mt.desc;
+                    if (btnLangCancel) btnLangCancel.textContent = mt.cancel;
+                    if (btnLangConfirm) btnLangConfirm.textContent = mt.confirm;
+                    langModal.classList.remove('hidden');
+                }
+            });
+        });
+
+        if (btnLangCancel) {
+            btnLangCancel.addEventListener('click', () => {
+                pendingLang = null;
+                langModal.classList.add('hidden');
+            });
+        }
+
+        if (btnLangConfirm) {
+            btnLangConfirm.addEventListener('click', () => {
+                if (pendingLang) {
+                    lockedLang = pendingLang;
+                    localStorage.setItem('miam_locked_lang', lockedLang);
+                    pendingLang = null;
+                    langModal.classList.add('hidden');
+                    applyLanguage(lockedLang);
+                }
+            });
+        }
+
+        if (btnResetLang) {
+            btnResetLang.addEventListener('click', () => {
+                lockedLang = null;
+                localStorage.removeItem('miam_locked_lang');
+                applyLanguage(currentLang);
+            });
+        }
+
+        btnComplete.addEventListener('click', () => {
+            if (completedIds.includes(activeLessonId)) {
+                completedIds = completedIds.filter(id => id !== activeLessonId);
+            } else {
+                completedIds.push(activeLessonId);
+            }
+            saveProgress();
+            renderActiveLesson();
+            renderLessonList();
+        });
+
+        // Check-out button
+        const btnCheckout = document.getElementById('btn-checkout');
+        if (btnCheckout) {
+            btnCheckout.addEventListener('click', () => {
+                lastCheckoutTime = formatDateTime(new Date());
+                localStorage.setItem('miam_last_checkout', lastCheckoutTime);
+                updateSessionUI();
+            });
+        }
+
+        // Share link button (uses execCommand for iframe compatibility)
+        const btnShareLesson = document.getElementById('btn-share-lesson');
+        const shareToast = document.getElementById('share-toast');
+        if (btnShareLesson) {
+            btnShareLesson.addEventListener('click', () => {
+                const link = videoByLang[currentLang].link;
+                const tempInput = document.createElement('input');
+                tempInput.value = link;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                if (shareToast) {
+                    shareToast.classList.remove('hidden');
+                    setTimeout(() => shareToast.classList.add('hidden'), 2000);
+                }
+            });
+        }
+
+        // Clear logs button
+        const btnClearLogs = document.getElementById('btn-clear-logs');
+        if (btnClearLogs) {
+            btnClearLogs.addEventListener('click', () => {
+                quizLogs = [];
+                saveQuizLogs();
+                renderActiveLesson();
+            });
+        }
+
+        // Init
+        renderQuizHistory();
+        applyLanguage(currentLang);
+    </script>
+</body>
+</html>
