@@ -436,11 +436,11 @@
                                 </div>
                             </div>
                         </div>
-                        <a id="btn-wa-receipt" href="#" target="_blank" rel="noopener noreferrer"
+                        <a id="btn-wa-receipt" href="https://wa.me/60182119135" target="_blank" rel="noopener noreferrer"
                            class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 px-4 rounded-xl transition">
-                            Hantar Resit Infaq via WhatsApp
+                            Hantar Resit Infaq via WhatsApp (60182119135)
                         </a>
-                        <p class="text-[11px] text-charcoal/60 italic text-center">*Muat naik fail <strong>duitnow-qr.png</strong> sebaris dengan <strong>pendaftaran.html</strong> dan ganti nombor akaun &amp; WhatsApp admin.</p>
+                        <p class="text-[11px] text-charcoal/60 italic text-center">*Muat naik fail <strong>duitnow-qr.png</strong> sebaris dengan <strong>pendaftaran.html</strong> dan berikan butiran bank untuk dikemas kini.</p>
                     </div>
                     <div id="pay-content-id" class="pay-panel hidden text-xs text-charcoal/85 space-y-1.5 bg-white rounded-xl p-3 border border-emeraldDeep/10">
                         <p class="font-bold text-emeraldDeep">Rekening Wakil / Bank Tempatan Indonesia (IDR)</p>
@@ -1008,8 +1008,8 @@
             document.getElementById('res-fakulti').textContent = fakulti;
             document.getElementById('res-yuran').textContent = payload.yuran;
 
-            // Update WhatsApp Receipt Button (replace 60123456789 with your official Admin WhatsApp number)
-            const waAdminNumber = '60123456789';
+            // Update WhatsApp Receipt Button (Official Admin WhatsApp)
+            const waAdminNumber = '60182119135';
             const waMessage = encodeURIComponent(
                 `Assalamualaikum Madrasah I AM,\nSaya ingin menghantar resit infaq.\n\nNo. Rujukan: ${refCode}\nNama: ${nama}\nFakulti: ${fakulti}\nStatus Yuran: ${payload.yuran}`
             );
