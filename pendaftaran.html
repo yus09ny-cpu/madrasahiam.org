@@ -362,6 +362,29 @@
                             </div>
                         </label>
                     </div>
+
+                    <!-- Conditional Infaq Amount Selector (Multi-Country Currency) -->
+                    <div id="infaq-amount-box" class="hidden bg-creamSoft border border-goldWarm/30 rounded-2xl p-5 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <h3 class="text-sm font-bold text-emeraldDeep">Pilih Negara / Mata Wang &amp; Jumlah Infaq:</h3>
+                            <select id="infaq-country" class="rounded-xl border border-emeraldDeep/25 bg-white px-3 py-1.5 text-xs font-bold text-emeraldDeep focus:outline-none focus:ring-2 focus:ring-goldWarm">
+                                <option value="my">🇲🇾 Malaysia (RM)</option>
+                                <option value="id">🇮🇩 Indonesia (Rp)</option>
+                                <option value="sg">🇸🇬 Singapura (SGD)</option>
+                                <option value="intl">🌍 Global (USD)</option>
+                            </select>
+                        </div>
+
+                        <div id="infaq-presets" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                            <!-- Filled dynamically by JS based on selected country -->
+                        </div>
+
+                        <div id="infaq-custom-wrap" class="hidden flex items-center gap-2">
+                            <span id="infaq-currency-prefix" class="text-sm font-bold text-emeraldDeep bg-white border border-emeraldDeep/20 rounded-xl px-3.5 py-2.5">RM</span>
+                            <input type="number" id="infaq-custom-input" min="1" placeholder="Masukkan jumlah pilihan anda"
+                                class="flex-1 rounded-xl border border-emeraldDeep/20 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-goldWarm">
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Error Banner -->
@@ -425,6 +448,7 @@
                             </div>
                             <div class="space-y-1.5 text-center sm:text-left w-full">
                                 <p class="font-bold text-emeraldDeep text-sm">DuitNow QR &amp; Pindahan Bank</p>
+                                <p><strong>Cadangan Infaq:</strong> RM10 / RM20 / RM50 / RM200 / Custom</p>
                                 <p><strong>Bank:</strong> Maybank / Bank Islam *(Ganti dengan bank anda)*</p>
                                 <p><strong>Nama Akaun:</strong> Madrasah I AM *(Ganti dengan nama rasmi)*</p>
                                 <p><strong>No. Akaun:</strong> <span class="font-mono font-bold text-emeraldDeep">XXXX XXXX XXXX</span></p>
@@ -444,16 +468,19 @@
                     </div>
                     <div id="pay-content-id" class="pay-panel hidden text-xs text-charcoal/85 space-y-1.5 bg-white rounded-xl p-3 border border-emeraldDeep/10">
                         <p class="font-bold text-emeraldDeep">Rekening Wakil / Bank Tempatan Indonesia (IDR)</p>
+                        <p><strong>Pilihan Infak:</strong> Rp30.000 / Rp50.000 / Rp150.000 / Rp500.000 / Custom</p>
                         <p>Cantumkan kode referensi <strong class="ref-copy text-emeraldDeep">MIAM-2026-0000</strong> pada berita transfer.</p>
                         <p class="text-[11px] text-charcoal/60 italic">*Masukkan nama bank, nomor rekening &amp; atas nama penerima Indonesia di sini.</p>
                     </div>
                     <div id="pay-content-sg" class="pay-panel hidden text-xs text-charcoal/85 space-y-1.5 bg-white rounded-xl p-3 border border-emeraldDeep/10">
                         <p class="font-bold text-emeraldDeep">Wise Account / PayNow (SGD)</p>
+                        <p><strong>Suggested Infaq:</strong> SGD 10 / SGD 20 / SGD 50 / SGD 100 / Custom</p>
                         <p>Reference: <strong class="ref-copy text-emeraldDeep">MIAM-2026-0000</strong></p>
                         <p class="text-[11px] text-charcoal/60 italic">*Insert your Wise email / account link for Singapore donors here.</p>
                     </div>
                     <div id="pay-content-intl" class="pay-panel hidden text-xs text-charcoal/85 space-y-1.5 bg-white rounded-xl p-3 border border-emeraldDeep/10">
-                        <p class="font-bold text-emeraldDeep">International Transfer via Wise (USD / GBP / EUR)</p>
+                        <p class="font-bold text-emeraldDeep">International Transfer via Wise (USD)</p>
+                        <p><strong>Suggested Infaq:</strong> USD 10 / USD 20 / USD 50 / USD 100 / Custom</p>
                         <p>Reference: <strong class="ref-copy text-emeraldDeep">MIAM-2026-0000</strong></p>
                         <p class="text-[11px] text-charcoal/60 italic">*Insert your Wise / PayPal / Stripe international link here.</p>
                     </div>
@@ -503,6 +530,66 @@
             id: 'https://youtu.be/EmiXhxuF2GU',
             en: 'https://youtu.be/8JsnFiCrzZ8'
         };
+
+        const infaqPresets = {
+            my: { prefix: 'RM', values: ['10', '20', '50', '200'] },
+            id: { prefix: 'Rp', values: ['30000', '50000', '150000', '500000'] },
+            sg: { prefix: 'SGD', values: ['10', '20', '50', '100'] },
+            intl: { prefix: 'USD', values: ['10', '20', '50', '100'] }
+        };
+
+        let selectedInfaqAmount = '20';
+        let isCustomInfaq = false;
+
+        function renderInfaqPresets() {
+            const country = document.getElementById('infaq-country')?.value || 'my';
+            const cfg = infaqPresets[country] || infaqPresets.my;
+            const container = document.getElementById('infaq-presets');
+            const prefixEl = document.getElementById('infaq-currency-prefix');
+            const customWrap = document.getElementById('infaq-custom-wrap');
+            if (!container) return;
+
+            if (prefixEl) prefixEl.textContent = cfg.prefix;
+            container.innerHTML = '';
+
+            cfg.values.forEach(val => {
+                const active = !isCustomInfaq && selectedInfaqAmount === val;
+                const displayVal = country === 'id' ? Number(val).toLocaleString('id-ID') : val;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border-2 transition cursor-pointer ${
+                    active ? 'bg-emeraldDeep text-white border-emeraldDeep' : 'bg-white text-emeraldDeep border-emeraldDeep/15 hover:border-goldWarm'
+                }`;
+                btn.textContent = `${cfg.prefix} ${displayVal}`;
+                btn.addEventListener('click', () => {
+                    isCustomInfaq = false;
+                    selectedInfaqAmount = val;
+                    if (customWrap) customWrap.classList.add('hidden');
+                    renderInfaqPresets();
+                });
+                container.appendChild(btn);
+            });
+
+            const customBtn = document.createElement('button');
+            customBtn.type = 'button';
+            customBtn.className = `py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border-2 transition cursor-pointer ${
+                isCustomInfaq ? 'bg-emeraldDeep text-white border-emeraldDeep' : 'bg-white text-emeraldDeep border-emeraldDeep/15 hover:border-goldWarm'
+            }`;
+            customBtn.textContent = currentLang === 'en' ? 'Custom' : 'Lain-lain';
+            customBtn.addEventListener('click', () => {
+                isCustomInfaq = true;
+                if (customWrap) customWrap.classList.remove('hidden');
+                renderInfaqPresets();
+            });
+            container.appendChild(customBtn);
+        }
+
+        function updateInfaqVisibility() {
+            const jenis = document.querySelector('input[name="yuran"]:checked')?.value || 'percuma';
+            const box = document.getElementById('infaq-amount-box');
+            if (box) box.classList.toggle('hidden', jenis === 'percuma');
+            renderInfaqPresets();
+        }
 
         const i18n = {
             my: {
@@ -864,6 +951,7 @@
 
             renderTopicsPreview();
             renderInlineQuiz();
+            renderInfaqPresets();
         }
 
         // Toggle Faculty-specific panels
@@ -873,6 +961,14 @@
             document.getElementById('fac3-track-box').classList.toggle('hidden', !selected.includes('Fakulti 3'));
         }
         document.querySelectorAll('input[name="fakulti"]').forEach(r => r.addEventListener('change', updateFacultyConditionals));
+        document.querySelectorAll('input[name="yuran"]').forEach(r => r.addEventListener('change', updateInfaqVisibility));
+        document.getElementById('infaq-country')?.addEventListener('change', () => {
+            isCustomInfaq = false;
+            const c = document.getElementById('infaq-country').value;
+            selectedInfaqAmount = infaqPresets[c]?.values[0] || '10';
+            document.getElementById('infaq-custom-wrap')?.classList.add('hidden');
+            renderInfaqPresets();
+        });
 
         // Language switcher listeners
         document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => applyLanguage(btn.dataset.lang)));
@@ -943,6 +1039,16 @@
                 return;
             }
 
+            let yuranDisplay = t.feeLabels[jenisYuran] || jenisYuran;
+            if (jenisYuran !== 'percuma') {
+                const c = document.getElementById('infaq-country')?.value || 'my';
+                const prefix = infaqPresets[c]?.prefix || 'RM';
+                const amt = isCustomInfaq
+                    ? (document.getElementById('infaq-custom-input')?.value.trim() || 'Custom')
+                    : selectedInfaqAmount;
+                yuranDisplay = `${yuranDisplay} — ${prefix} ${amt}`;
+            }
+
             const refCode = `MIAM-2026-${Math.floor(1000 + Math.random() * 9000)}`;
             const payload = {
                 rujukan: refCode,
@@ -954,7 +1060,7 @@
                 emel,
                 negeri,
                 fakulti,
-                yuran: t.feeLabels[jenisYuran] || jenisYuran
+                yuran: yuranDisplay
             };
 
             const originalBtnText = submitBtn.textContent;
@@ -1042,11 +1148,13 @@
             modal.classList.add('hidden');
             form.reset();
             updateFacultyConditionals();
+            updateInfaqVisibility();
         });
 
         // Init
         applyLanguage('my');
         updateFacultyConditionals();
+        updateInfaqVisibility();
     </script>
 </body>
 </html>
