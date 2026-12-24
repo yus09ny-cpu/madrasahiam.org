@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madrasah I AM — Pengajian Islam & 4 Fakulti Utama</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Amiri untuk sentuhan kaligrafi/elegan -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Konfigurasi Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldDeep: '#0f4c3a',
+                        emeraldDark: '#0a3629',
+                        emeraldLight: '#186a52',
+                        goldWarm: '#c8a24a',
+                        goldLight: '#dfc174',
+                        creamSoft: '#faf8f2',
+                        creamCard: '#f4f0e4',
+                        charcoal: '#222826'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Amiri', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Corak Geometri Islam Halus (SVG Background Pattern) */
+        .bg-islamic-pattern {
+            background-color: #faf8f2;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230f4c3a' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .bg-hero-pattern {
+            background-color: #0f4c3a;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(200, 162, 74, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(24, 106, 82, 0.6) 0%, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c8a24a' stroke-opacity='0.08' stroke-width='1'%3E%3Cpath d='M40 0L50 30L80 40L50 50L40 80L30 50L0 40L30 30Z'/%3E%3Ccircle cx='40' cy='40' r='12'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Animasi kad */
+        .faculty-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .faculty-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px -10px rgba(15, 76, 58, 0.12);
+            border-color: #c8a24a;
+        }
+    </style>
+</head>
+<body class="bg-islamic-pattern text-charcoal font-sans antialiased selection:bg-goldWarm selection:text-white">
+
+    <!-- 1. Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-emeraldDeep/95 backdrop-blur-md border-b border-goldWarm/25 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & Jenama -->
+                <a href="#utama" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-goldWarm to-goldLight flex items-center justify-center shadow-inner text-emeraldDark">
+                        <!-- Ikon Geometri Islam / Buku -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-white font-bold text-lg sm:text-xl tracking-wide leading-tight group-hover:text-goldLight transition">Madrasah I AM</span>
+                        <span class="text-goldWarm text-xs font-medium tracking-wider uppercase">madrasahiam.org</span>
+                    </div>
+                </a>
+
+                <!-- Pautan Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-6">
+                    <a href="#utama" data-i18n="navHome" class="text-creamSoft/90 hover:text-goldLight text-sm font-medium transition">Utama</a>
+                    <a href="#video-pengenalan" data-i18n="navVideo" class="text-creamSoft/90 hover:text-goldLight text-sm font-medium transition">Video Pengenalan</a>
+                    <a href="#fakulti" data-i18n="navFaculties" class="text-creamSoft/90 hover:text-goldLight text-sm font-medium transition">4 Fakulti</a>
+                    <a href="#fakulti" data-i18n="navPortal" class="text-creamSoft/90 hover:text-goldLight text-sm font-medium transition">Portal Kursus</a>
+                    <!-- Language Switcher Desktop -->
+                    <div class="inline-flex items-center bg-emeraldDark/90 border border-goldWarm/30 rounded-full p-1 text-xs font-bold" role="group" aria-label="Pilih Bahasa">
+                        <button type="button" data-lang="my" class="lang-btn px-3 py-1 rounded-full transition cursor-pointer bg-goldWarm text-emeraldDark">MY</button>
+                        <button type="button" data-lang="id" class="lang-btn px-3 py-1 rounded-full transition cursor-pointer text-creamSoft/80 hover:text-white">ID</button>
+                        <button type="button" data-lang="en" class="lang-btn px-3 py-1 rounded-full transition cursor-pointer text-creamSoft/80 hover:text-white">EN</button>
+                    </div>
+                    <a href="#pendaftaran"
+                       class="inline-flex items-center gap-2 bg-gradient-to-r from-goldWarm to-goldLight text-emeraldDark font-bold text-sm px-5 py-2.5 rounded-full shadow-lg hover:brightness-105 transition transform active:scale-95">
+                        <span id="nav-cta-text" data-i18n="navCta">Daftar Sekarang</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </a>
+                </nav>
+
+                <!-- Butang Menu Mudah Alih -->
+                <button id="mobile-menu-btn" aria-label="Buka menu" class="md:hidden text-creamSoft hover:text-goldLight p-2 rounded-lg focus:outline-none">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mudah Alih -->
+        <div id="mobile-menu" class="hidden md:hidden bg-emeraldDark border-t border-goldWarm/20 px-4 pt-3 pb-5 space-y-2">
+            <!-- Language Switcher Mobile -->
+            <div class="flex items-center justify-center gap-2 pb-2 border-b border-goldWarm/20">
+                <button type="button" data-lang="my" class="lang-btn px-4 py-1.5 rounded-full text-xs font-bold transition cursor-pointer bg-goldWarm text-emeraldDark">🇲🇾 Melayu</button>
+                <button type="button" data-lang="id" class="lang-btn px-4 py-1.5 rounded-full text-xs font-bold transition cursor-pointer text-creamSoft/80 bg-emeraldLight/30">🇮🇩 Indonesia</button>
+                <button type="button" data-lang="en" class="lang-btn px-4 py-1.5 rounded-full text-xs font-bold transition cursor-pointer text-creamSoft/80 bg-emeraldLight/30">🇬🇧 English</button>
+            </div>
+            <a href="#utama" data-i18n="navHome" class="block px-3 py-2.5 rounded-lg text-creamSoft hover:bg-emeraldLight/40 text-sm font-medium">Utama</a>
+            <a href="#video-pengenalan" data-i18n="navVideo" class="block px-3 py-2.5 rounded-lg text-creamSoft hover:bg-emeraldLight/40 text-sm font-medium">Video Pengenalan</a>
+            <a href="#fakulti" data-i18n="navFaculties" class="block px-3 py-2.5 rounded-lg text-creamSoft hover:bg-emeraldLight/40 text-sm font-medium">4 Fakulti</a>
+            <a href="#fakulti" data-i18n="navPortal" class="block px-3 py-2.5 rounded-lg text-creamSoft hover:bg-emeraldLight/40 text-sm font-medium">Portal Kursus</a>
+            <a href="#pendaftaran" data-i18n="navRegister" class="block px-3 py-2.5 rounded-lg text-creamSoft hover:bg-emeraldLight/40 text-sm font-medium">Pendaftaran</a>
+            <a href="#pendaftaran" data-i18n="navCta"
+               class="block text-center mt-3 bg-gradient-to-r from-goldWarm to-goldLight text-emeraldDark font-bold text-sm px-5 py-3 rounded-full shadow">
+                Daftar Sekarang
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="utama" class="bg-hero-pattern relative overflow-hidden text-white py-20 sm:py-28 lg:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <!-- Lencana Kecil -->
+            <div class="inline-flex items-center gap-2 bg-white/10 border border-goldWarm/40 backdrop-blur-sm px-4 py-1.5 rounded-full text-goldLight text-xs sm:text-sm font-medium mb-6">
+                <span class="w-2 h-2 rounded-full bg-goldWarm animate-pulse"></span>
+                <span data-i18n="heroBadge">Institusi Pendidikan Islam Holistik • Melaka, Malaysia</span>
+            </div>
+
+            <!-- Tajuk Utama -->
+            <h1 data-i18n-html="heroTitle" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight max-w-4xl mx-auto mb-6">
+                Pengajian Islam – <span class="text-goldLight">Madrasah I AM</span>
+            </h1>
+
+            <!-- Subtajuk -->
+            <p data-i18n="heroSubtitle" class="text-creamSoft/90 text-base sm:text-lg lg:text-xl max-w-3xl mx-auto leading-relaxed mb-10 font-light">
+                Membentuk Generasi Rabbani Berilmu, Sihat &amp; Berdaya Usaha. Menggabungkan ilmu wahyu, kesedaran sistem saraf (ANS), penyucian qalbu, dan keusahawanan Sunnah.
+            </p>
+
+            <!-- Butang CTA -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#video-pengenalan"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 border border-creamSoft/30 text-white font-semibold px-7 py-3.5 rounded-full backdrop-blur-sm transition">
+                    <svg class="w-5 h-5 text-goldLight" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    <span data-i18n="heroWatchBtn">Tonton Video Pengenalan</span>
+                </a>
+                <a href="#pendaftaran"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-goldWarm to-goldLight text-emeraldDark font-bold px-8 py-3.5 rounded-full shadow-xl hover:brightness-105 transition transform active:scale-95">
+                    <span data-i18n="heroRegisterBtn">Daftar Di Sini</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Lengkungan Hiasan Bawah -->
+        <div class="absolute bottom-0 inset-x-0 h-8 sm:h-12 bg-creamSoft rounded-t-[100%] translate-y-1/2"></div>
+    </section>
+
+    <!-- 3. Video Pengenalan Pengajian Islam (YouTube Embed Section) -->
+    <section id="video-pengenalan" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+            <span id="video-kicker" class="text-goldWarm font-semibold text-xs sm:text-sm tracking-widest uppercase">Saluran Rasmi YouTube</span>
+            <h2 id="video-heading" class="font-serif text-3xl sm:text-4xl font-bold text-emeraldDeep mt-2 mb-4">
+                Video Pengenalan Pengajian Islam
+            </h2>
+            <p id="video-subtitle" class="text-charcoal/80 text-sm sm:text-base">
+                Pilih bahasa pilihan anda di bawah untuk menonton video pengenalan Madrasah I AM terus daripada saluran YouTube rasmi kami.
+            </p>
+        </div>
+
+        <!-- Language Tabs (Video Holders Selector) -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-7">
+            <button type="button" data-lang="my" class="lang-tab inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold shadow-sm border-2 transition cursor-pointer bg-emeraldDeep text-white border-emeraldDeep">
+                <span>🇲🇾</span>
+                <span>Bahasa Melayu</span>
+                <span class="text-[11px] opacity-80 font-medium">@madrasahiam</span>
+            </button>
+            <button type="button" data-lang="id" class="lang-tab inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold shadow-sm border-2 transition cursor-pointer bg-white text-emeraldDeep border-emeraldDeep/20 hover:border-goldWarm">
+                <span>🇮🇩</span>
+                <span>Bahasa Indonesia</span>
+                <span class="text-[11px] opacity-75 font-medium">@madrasahiamid</span>
+            </button>
+            <button type="button" data-lang="en" class="lang-tab inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold shadow-sm border-2 transition cursor-pointer bg-white text-emeraldDeep border-emeraldDeep/20 hover:border-goldWarm">
+                <span>🇬🇧</span>
+                <span>English</span>
+                <span class="text-[11px] opacity-75 font-medium">@madrasahiam_en</span>
+            </button>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-xl border border-goldWarm/25 overflow-hidden p-5 sm:p-8 lg:p-10">
+            <!-- Bingkai Responsif 16:9 YouTube -->
+            <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-emeraldDark shadow-inner border border-emeraldDeep/10">
+                <iframe 
+                    id="youtube-iframe"
+                    class="absolute inset-0 w-full h-full"
+                    src="https://www.youtube.com/embed/KoVUhjJZ8V0?rel=0"
+                    title="Video Pengenalan Pengajian Islam - Madrasah I AM"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <!-- Kotak CTA Yuran Sifar (Ads-Supported) -->
+            <div class="mt-6 bg-creamSoft border border-goldWarm/30 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="w-10 h-10 rounded-xl bg-emeraldDeep text-goldLight flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                </div>
+                <p id="video-cta-note" class="text-xs sm:text-sm text-charcoal/85 leading-relaxed">
+                    <strong class="text-emeraldDeep">Pengajian Yuran Sifar:</strong> Anda boleh menyokong kelangsungan ilmu ini tanpa modal — cukup dengan menonton video di YouTube hingga tamat, tekan <strong>Like</strong>, <strong>Subscribe</strong>, dan tinggalkan <strong>Komen</strong>.
+                </p>
+            </div>
+
+            <!-- Grid 4 Kad Fakulti -->
+            <div id="fakulti" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mt-10">
+                
+                <!-- Fakulti 1 -->
+                <div class="faculty-card bg-white rounded-3xl p-7 sm:p-8 border border-goldWarm/25 shadow-sm flex flex-col">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="w-14 h-14 rounded-2xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <span data-i18n="f1Badge" class="text-xs font-bold tracking-wider uppercase text-goldWarm bg-goldWarm/10 px-3 py-1 rounded-full">Fakulti 01</span>
+                    </div>
+                    <h3 data-i18n="f1Title" class="text-xl font-bold text-emeraldDeep mb-3">1. Jasmani &amp; Otak - ANS</h3>
+                    <ul class="space-y-2.5 text-sm sm:text-base text-charcoal/80 mt-1">
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-goldWarm shrink-0"></span>
+                            <span data-i18n="f1Item1">Latihan Fizikal &amp; Sukan Sunnah</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-goldWarm shrink-0"></span>
+                            <span data-i18n="f1Item2">Kecerdasan Otak &amp; Sistem Saraf (ANS)</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-goldWarm shrink-0"></span>
+                            <span data-i18n="f1Item3">Kesihatan Tubuh &amp; Stamina</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Fakulti 2 -->
+                <div class="faculty-card bg-white rounded-3xl p-7 sm:p-8 border border-goldWarm/25 shadow-sm flex flex-col">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="w-14 h-14 rounded-2xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                            </svg>
+                        </div>
+                        <span data-i18n="f2Badge" class="text-xs font-bold tracking-wider uppercase text-goldWarm bg-goldWarm/10 px-3 py-1 rounded-full">Fakulti 02</span>
+                    </div>
+                    <h3 data-i18n="f2Title" class="text-xl font-bold text-emeraldDeep mb-3">2. Rohani - Sistem Qalbu</h3>
+                    <ul class="space-y-2.5 text-sm sm:text-base text-charcoal/80 mt-1">
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-goldWarm shrink-0"></span>
+                            <span data-i18n="f2Item1">Penyucian Jiwa (Tazkiyah)</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-goldWarm shrink-0"></span>
+                            <span data-i18n="f2Item2">Zikir &amp; Solat Berjemaah</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-goldWarm shrink-0"></span>
+                            <span data-i18n="f2Item3">Pendidikan Sistem Qalbu &amp; Akhlak</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Fakulti 3 -->
+                <div class="faculty-card bg-white rounded-3xl p-7 sm:p-8 border border-goldWarm/25 shadow-sm flex flex-col">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="w-14 h-14 rounded-2xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                            </svg>
+                        </div>
+                        <span data-i18n="f3Badge" class="text-xs font-bold tracking-wider uppercase text-goldWarm bg-goldWarm/10 px-3 py-1 rounded-full">Fakulti 03</span>
+                    </div>
+                    <h3 data-i18n="f3Title" class="text-xl font-bold text-emeraldDeep mb-3">3. Pengajian Islam - Taraf Universiti</h3>
+                    <ul class="space-y-2.5 text-sm sm:text-base text-charcoal/80 mt-1">
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-goldWarm shrink-0"></span>
+                            <span data-i18n="f3Item1">Kurikulum Setaraf Universiti</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-goldWarm shrink-0"></span>
+                            <span data-i18n="f3Item2">Tafsir, Hadis, Fikah &amp; Aqidah</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-goldWarm shrink-0"></span>
+                            <span data-i18n="f3Item3">Melatih Ulama &amp; Pemimpin Ummah</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Fakulti 4 -->
+                <div class="faculty-card bg-white rounded-3xl p-7 sm:p-8 border border-goldWarm/25 shadow-sm flex flex-col">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="w-14 h-14 rounded-2xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                        </div>
+                        <span data-i18n="f4Badge" class="text-xs font-bold tracking-wider uppercase text-goldWarm bg-goldWarm/10 px-3 py-1 rounded-full">Fakulti 04</span>
+                    </div>
+                    <h3 data-i18n="f4Title" class="text-xl font-bold text-emeraldDeep mb-3">4. Perniagaan Online - Berasaskan Makanan Sunnah</h3>
+                    <ul class="space-y-2.5 text-sm sm:text-base text-charcoal/80 mt-1">
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-goldWarm shrink-0"></span>
+                            <span data-i18n="f4Item1">Keusahawanan Digital &amp; E-Dagang</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-goldWarm shrink-0"></span>
+                            <span data-i18n="f4Item2">Perniagaan Makanan Sunnah</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-goldWarm shrink-0"></span>
+                            <span data-i18n="f4Item3">Strategi Pemasaran &amp; Ekonomi Islam</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+            <div id="pendaftaran" class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 px-4 pb-12">
+                <a href="#pendaftaran" data-i18n="ctaBottomBtn"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-goldWarm to-goldLight text-emeraldDark font-bold px-8 py-4 rounded-full shadow-lg hover:brightness-105 transition transform active:scale-95">
+                    Daftar Pengajian Sekarang
+                </a>
+                <a href="#fakulti" data-i18n="navPortal"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emeraldDeep hover:bg-emeraldLight border border-goldWarm/40 text-goldLight font-bold px-7 py-4 rounded-full shadow transition text-sm">
+                    Portal Kursus
+                </a>
+                <a href="https://www.youtube.com/@madrasahiam" target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-creamSoft/30 text-white font-semibold px-6 py-4 rounded-full transition text-sm">
+                    @madrasahiam (MY)
+                </a>
+                <a href="https://www.youtube.com/@madrasahiamid" target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-creamSoft/30 text-white font-semibold px-6 py-4 rounded-full transition text-sm">
+                    @madrasahiamid (ID)
+                </a>
+                <a href="https://www.youtube.com/@madrasahiam_en" target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-creamSoft/30 text-white font-semibold px-6 py-4 rounded-full transition text-sm">
+                    @madrasahiam_en (EN)
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Footer -->
+    <footer class="bg-emeraldDark text-creamSoft/80 border-t border-goldWarm/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <p class="font-bold text-white text-base">Madrasah I AM</p>
+                <p data-i18n="footerCopy" class="text-xs sm:text-sm mt-1">Hak Cipta © 2026 Madrasah I AM (madrasahiam.org) • Melaka, Malaysia</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-5 text-sm">
+                <a href="#utama" data-i18n="navHome" class="hover:text-goldLight transition">Utama</a>
+                <a href="#video-pengenalan" data-i18n="navVideo" class="hover:text-goldLight transition">Video Pengenalan</a>
+                <a href="#fakulti" data-i18n="navFaculties" class="hover:text-goldLight transition">4 Fakulti</a>
+                <a href="#fakulti" data-i18n="navPortal" class="hover:text-goldLight transition">Portal Kursus</a>
+                <a href="#pendaftaran" data-i18n="navRegister" class="hover:text-goldLight transition">Pendaftaran</a>
+                <a href="https://www.youtube.com/@madrasahiam" target="_blank" rel="noopener noreferrer" class="hover:text-goldLight transition">@madrasahiam</a>
+                <a href="https://www.youtube.com/@madrasahiamid" target="_blank" rel="noopener noreferrer" class="hover:text-goldLight transition">@madrasahiamid</a>
+                <a href="https://www.youtube.com/@madrasahiam_en" target="_blank" rel="noopener noreferrer" class="hover:text-goldLight transition">@madrasahiam_en</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Interaktif -->
+    <script>
+        // 1. Kawalan Menu Mudah Alih
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        // Tutup menu selepas klik pautan
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 1b. Penukar 3 Bahasa & Video Holder (MY | ID | EN)
+        const langConfig = {
+            my: {
+                htmlLang: 'ms',
+                pageTitle: 'Madrasah I AM — Pengajian Islam & 4 Fakulti Utama',
+                embedUrl: 'https://www.youtube.com/embed/KoVUhjJZ8V0?rel=0',
+                navHome: 'Utama',
+                navVideo: 'Video Pengenalan',
+                navFaculties: '4 Fakulti',
+                navPortal: 'Portal Kursus',
+                navRegister: 'Pendaftaran',
+                navCta: 'Daftar Sekarang',
+                heroBadge: 'Institusi Pendidikan Islam Holistik • Melaka, Malaysia',
+                heroTitle: 'Pengajian Islam – <span class="text-goldLight">Madrasah I AM</span>',
+                heroSubtitle: 'Membentuk Generasi Rabbani Berilmu, Sihat & Berdaya Usaha. Menggabungkan ilmu wahyu, kesedaran sistem saraf (ANS), penyucian qalbu, dan keusahawanan Sunnah.',
+                heroWatchBtn: 'Tonton Video Pengenalan',
+                heroRegisterBtn: 'Daftar Di Sini',
+                videoKicker: 'Saluran Rasmi YouTube (@madrasahiam)',
+                videoHeading: 'Video Pengenalan Pengajian Islam',
+                videoSubtitle: 'Pilih bahasa pilihan anda di bawah untuk menonton video pengenalan Madrasah I AM terus daripada saluran YouTube rasmi kami.',
+                ctaNote: '<strong class="text-emeraldDeep">Pengajian Yuran Sifar:</strong> Anda boleh menyokong kelangsungan ilmu ini tanpa modal — cukup dengan menonton video di YouTube hingga tamat, tekan <strong>Like</strong>, <strong>Subscribe</strong>, dan tinggalkan <strong>Komen</strong>.',
+                f1Badge: 'Fakulti 01',
+                f1Title: '1. Jasmani & Otak - ANS',
+                f1Item1: 'Latihan Fizikal & Sukan Sunnah',
+                f1Item2: 'Kecerdasan Otak & Sistem Saraf (ANS)',
+                f1Item3: 'Kesihatan Tubuh & Stamina',
+                f2Badge: 'Fakulti 02',
+                f2Title: '2. Rohani - Sistem Qalbu',
+                f2Item1: 'Penyucian Jiwa (Tazkiyah)',
+                f2Item2: 'Zikir & Solat Berjemaah',
+                f2Item3: 'Pendidikan Sistem Qalbu & Akhlak',
+                f3Badge: 'Fakulti 03',
+                f3Title: '3. Pengajian Islam - Taraf Universiti',
+                f3Item1: 'Kurikulum Setaraf Universiti',
+                f3Item2: 'Tafsir, Hadis, Fikah & Aqidah',
+                f3Item3: 'Melatih Ulama & Pemimpin Ummah',
+                f4Badge: 'Fakulti 04',
+                f4Title: '4. Perniagaan Online - Berasaskan Makanan Sunnah',
+                f4Item1: 'Keusahawanan Digital & E-Dagang',
+                f4Item2: 'Perniagaan Makanan Sunnah',
+                f4Item3: 'Strategi Pemasaran & Ekonomi Islam',
+                ctaBottomBtn: 'Daftar Pengajian Sekarang',
+                footerCopy: 'Hak Cipta © 2026 Madrasah I AM (madrasahiam.org) • Melaka, Malaysia'
+            },
+            id: {
+                htmlLang: 'id',
+                pageTitle: 'Madrasah I AM — Studi Islam & 4 Fakultas Utama',
+                embedUrl: 'https://www.youtube.com/embed/suFHm7ehNX8?rel=0',
+                navHome: 'Beranda',
+                navVideo: 'Video Pengenalan',
+                navFaculties: '4 Fakultas',
+                navPortal: 'Portal Kursus',
+                navRegister: 'Pendaftaran',
+                navCta: 'Daftar Sekarang',
+                heroBadge: 'Lembaga Pendidikan Islam Holistik • Melaka, Malaysia',
+                heroTitle: 'Studi Islam – <span class="text-goldLight">Madrasah I AM</span>',
+                heroSubtitle: 'Membentuk Generasi Rabbani Berilmu, Sehat & Berdaya Usaha. Memadukan ilmu wahyu, kesadaran sistem saraf (ANS), penyucian qalbu, dan kewirausahaan Sunnah.',
+                heroWatchBtn: 'Tonton Video Pengenalan',
+                heroRegisterBtn: 'Daftar Di Sini',
+                videoKicker: 'Saluran Resmi YouTube (@madrasahiamid)',
+                videoHeading: 'Video Pengenalan Studi Islam',
+                videoSubtitle: 'Pilih bahasa Anda di bawah untuk menonton video pengenalan Madrasah I AM langsung dari saluran YouTube resmi kami.',
+                ctaNote: '<strong class="text-emeraldDeep">Pendidikan Gratis / Tanpa Biaya:</strong> Dukung dakwah dan ilmu ini tanpa biaya — cukup tonton video hingga selesai, klik <strong>Like</strong>, <strong>Subscribe</strong>, dan tulis <strong>Komentar</strong>.',
+                f1Badge: 'Fakultas 01',
+                f1Title: '1. Jasmani & Otak - ANS',
+                f1Item1: 'Latihan Fisik & Olahraga Sunnah',
+                f1Item2: 'Kecerdasan Otak & Sistem Saraf (ANS)',
+                f1Item3: 'Kesehatan Tubuh & Stamina',
+                f2Badge: 'Fakultas 02',
+                f2Title: '2. Rohani - Sistem Qalbu',
+                f2Item1: 'Penyucian Jiwa (Tazkiyah)',
+                f2Item2: 'Zikir & Shalat Berjamaah',
+                f2Item3: 'Pendidikan Sistem Qalbu & Akhlak',
+                f3Badge: 'Fakultas 03',
+                f3Title: '3. Studi Islam - Setaraf Universitas',
+                f3Item1: 'Kurikulum Setaraf Universitas',
+                f3Item2: 'Tafsir, Hadis, Fikih & Akidah',
+                f3Item3: 'Melatih Ulama & Pemimpin Umat',
+                f4Badge: 'Fakultas 04',
+                f4Title: '4. Bisnis Online - Berbasis Makanan Sunnah',
+                f4Item1: 'Kewirausahaan Digital & E-Commerce',
+                f4Item2: 'Bisnis Makanan Sunnah',
+                f4Item3: 'Strategi Pemasaran & Ekonomi Islam',
+                ctaBottomBtn: 'Daftar Sekarang',
+                footerCopy: 'Hak Cipta © 2026 Madrasah I AM (madrasahiam.org) • Melaka, Malaysia'
+            },
+            en: {
+                htmlLang: 'en',
+                pageTitle: 'Madrasah I AM — Islamic Studies & 4 Core Faculties',
+                embedUrl: 'https://www.youtube.com/embed/8JsnFiCrzZ8?rel=0',
+                navHome: 'Home',
+                navVideo: 'Intro Video',
+                navFaculties: '4 Faculties',
+                navPortal: 'Course Portal',
+                navRegister: 'Registration',
+                navCta: 'Register Now',
+                heroBadge: 'Holistic Islamic Educational Institution • Melaka, Malaysia',
+                heroTitle: 'Islamic Studies – <span class="text-goldLight">Madrasah I AM</span>',
+                heroSubtitle: 'Nurturing a Rabbani Generation — Knowledgeable, Healthy & Purposeful. Integrating revelation, Autonomic Nervous System (ANS) awareness, heart purification (Qalbu), and Sunnah entrepreneurship.',
+                heroWatchBtn: 'Watch Intro Video',
+                heroRegisterBtn: 'Register Here',
+                videoKicker: 'Official YouTube Channel (@madrasahiam_en)',
+                videoHeading: 'Islamic Studies Introduction Video',
+                videoSubtitle: 'Choose your preferred language below to watch the Madrasah I AM introduction directly from our official YouTube channels.',
+                ctaNote: '<strong class="text-emeraldDeep">Zero-Tuition Education:</strong> Support free Islamic learning at no cost — simply watch to the end on YouTube, click <strong>Like</strong>, <strong>Subscribe</strong>, and leave a <strong>Comment</strong>.',
+                f1Badge: 'Faculty 01',
+                f1Title: '1. Body & Brain - ANS',
+                f1Item1: 'Physical Fitness & Prophetic Sports',
+                f1Item2: 'Brain Health & Nervous System (ANS)',
+                f1Item3: 'Physical Wellness & Stamina',
+                f2Badge: 'Faculty 02',
+                f2Title: '2. Spiritual - Qalbu System',
+                f2Item1: 'Purification of the Soul (Tazkiyah)',
+                f2Item2: 'Dhikr & Congregational Prayer',
+                f2Item3: 'Qalbu System & Character Building',
+                f3Badge: 'Faculty 03',
+                f3Title: '3. Islamic Studies - University Level',
+                f3Item1: 'University-Standard Curriculum',
+                f3Item2: 'Tafsir, Hadith, Fiqh & Aqidah',
+                f3Item3: 'Training Scholars & Community Leaders',
+                f4Badge: 'Faculty 04',
+                f4Title: '4. Online Business - Sunnah Foods',
+                f4Item1: 'Digital Entrepreneurship & E-Commerce',
+                f4Item2: 'Sunnah Food-Based Business',
+                f4Item3: 'Marketing Strategy & Islamic Economics',
+                ctaBottomBtn: 'Register for Studies Now',
+                footerCopy: 'Copyright © 2026 Madrasah I AM (madrasahiam.org) • Melaka, Malaysia'
+            }
+        };
+
+        const ytIframe = document.getElementById('youtube-iframe');
+        const langBtns = document.querySelectorAll('.lang-btn');
+        const langTabs = document.querySelectorAll('.lang-tab');
+
+        function switchLanguage(lang) {
+            const cfg = langConfig[lang];
+            if (!cfg) return;
+
+            document.documentElement.lang = cfg.htmlLang;
+            document.title = cfg.pageTitle;
+            if (ytIframe) ytIframe.src = cfg.embedUrl;
+
+            // Translate all elements with data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (cfg[key] !== undefined) el.textContent = cfg[key];
+            });
+
+            // Translate elements that contain HTML markup
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.dataset.i18nHtml;
+                if (cfg[key] !== undefined) el.innerHTML = cfg[key];
+            });
+
+            const kickerEl = document.getElementById('video-kicker');
+            const headingEl = document.getElementById('video-heading');
+            const subtitleEl = document.getElementById('video-subtitle');
+            const ctaNoteEl = document.getElementById('video-cta-note');
+
+            if (kickerEl) kickerEl.textContent = cfg.videoKicker;
+            if (headingEl) headingEl.textContent = cfg.videoHeading;
+            if (subtitleEl) subtitleEl.textContent = cfg.videoSubtitle;
+            if (ctaNoteEl) ctaNoteEl.innerHTML = cfg.ctaNote;
+
+            // Update active state on header buttons
+            langBtns.forEach(btn => {
+                const isActive = btn.dataset.lang === lang;
+                btn.classList.toggle('bg-goldWarm', isActive);
+                btn.classList.toggle('text-emeraldDark', isActive);
+                btn.classList.toggle('text-creamSoft/80', !isActive);
+            });
+
+            // Update active state on video tabs
+            langTabs.forEach(tab => {
+                const isActive = tab.dataset.lang === lang;
+                tab.classList.toggle('bg-emeraldDeep', isActive);
+                tab.classList.toggle('text-white', isActive);
+                tab.classList.toggle('border-emeraldDeep', isActive);
+                tab.classList.toggle('bg-white', !isActive);
+                tab.classList.toggle('text-emeraldDeep', !isActive);
+                tab.classList.toggle('border-emeraldDeep/20', !isActive);
+            });
+        }
+
+        langBtns.forEach(btn => btn.addEventListener('click', () => switchLanguage(btn.dataset.lang)));
+        langTabs.forEach(tab => tab.addEventListener('click', () => switchLanguage(tab.dataset.lang)));
+
+        // 2. Ekstrak ID Video YouTube & Kemas Kini Iframe
+        function extractYouTubeId(input) {
+            const trimmed = input.trim();
+            // Jika pengguna terus masukkan ID 11 aksara
+            if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) {
+                return trimmed;
+            }
+            // Corak URL standard, youtu.be, embed, atau shorts
+            const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i;
+            const match = trimmed.match(regExp);
+            return match ? match[1] : null;
+        }
+
+        const ytInput = document.getElementById('yt-url-input');
+        const ytBtn = document.getElementById('yt-update-btn');
+        const ytStatus = document.getElementById('yt-status');
+        const ytError = document.getElementById('yt-error');
+
+        if (ytBtn && ytInput) {
+            ytBtn.addEventListener('click', () => {
+                const videoId = extractYouTubeId(ytInput.value);
+                if (videoId) {
+                    ytIframe.src = `https://www.youtube.com/embed/${videoId}?rel=0`;
+                    if (ytError) ytError.classList.add('hidden');
+                    if (ytStatus) {
+                        ytStatus.classList.remove('hidden');
+                        setTimeout(() => ytStatus.classList.add('hidden'), 3000);
+                    }
+                } else {
+                    if (ytError) ytError.classList.remove('hidden');
+                    if (ytStatus) ytStatus.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
