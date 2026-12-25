@@ -312,82 +312,103 @@
                     </svg>
                 </div>
                 <h2 class="font-serif text-2xl font-bold">Akses Pelajar Berdaftar</h2>
-                <p class="text-xs text-creamSoft/85">Sila masukkan E-mel &amp; No. Rujukan pendaftaran anda untuk membuka Portal Pembelajaran Madrasah I AM.</p>
+                <p class="text-xs text-creamSoft/85">Sila masukkan E-mel pendaftaran anda. Kod 6 digit akan dihantar ke e-mel tersebut.</p>
             </div>
 
-            <form id="portal-login-form" class="p-6 space-y-4">
+            <form id="step-email" class="p-6 space-y-4">
                 <div>
                     <label for="login-email" class="block text-xs font-bold uppercase tracking-wider text-emeraldDeep mb-1.5">E-mel Berdaftar *</label>
                     <input type="email" id="login-email" required placeholder="contoh@email.com"
                         class="w-full rounded-xl border border-emeraldDeep/20 bg-creamSoft/50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-goldWarm">
                 </div>
+                <button type="submit" id="btn-send-code"
+                    class="w-full bg-gradient-to-r from-emeraldDeep to-emeraldLight hover:brightness-110 text-white font-bold text-sm py-3.5 rounded-xl shadow-lg transition cursor-pointer">
+                    Hantar Kod ke E-mel
+                </button>
+            </form>
+
+            <form id="step-code" class="hidden p-6 space-y-4">
                 <div>
-                    <label for="login-ref" class="block text-xs font-bold uppercase tracking-wider text-emeraldDeep mb-1.5">No. Rujukan *</label>
-                    <input type="text" id="login-ref" required placeholder="MIAM-2026-1234"
-                        class="w-full rounded-xl border border-emeraldDeep/20 bg-creamSoft/50 px-4 py-3 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-goldWarm">
+                    <label for="login-code" class="block text-xs font-bold uppercase tracking-wider text-emeraldDeep mb-1.5">Kod 6 Digit *</label>
+                    <input type="text" id="login-code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required
+                        class="w-full rounded-xl border border-emeraldDeep/20 bg-creamSoft/50 px-4 py-3 text-sm font-mono tracking-widest focus:outline-none focus:ring-2 focus:ring-goldWarm">
                 </div>
-
-                <div id="login-error" class="hidden bg-red-50 border border-red-200 text-red-800 text-xs font-medium rounded-xl p-3"></div>
-
-                <button type="submit" id="btn-login-submit"
+                <button type="submit" id="btn-verify-code"
                     class="w-full bg-gradient-to-r from-emeraldDeep to-emeraldLight hover:brightness-110 text-white font-bold text-sm py-3.5 rounded-xl shadow-lg transition cursor-pointer">
                     Masuk Portal
                 </button>
-
-                <div class="pt-2 border-t border-creamCard text-center text-xs text-charcoal/75">
-                    Belum mendaftar?
-                    <a href="pendaftaran.html" class="font-bold text-emeraldDeep hover:text-goldWarm underline underline-offset-2 ml-1">
-                        Daftar Pelajar Baharu di sini →
-                    </a>
-                </div>
             </form>
+
+            <div id="login-error" class="hidden mx-6 mb-6 bg-red-50 border border-red-200 text-red-800 text-xs font-medium rounded-xl p-3"></div>
+
+            <div class="px-6 pb-6 pt-2 border-t border-creamCard text-center text-xs text-charcoal/75">
+                Belum mendaftar?
+                <a href="pendaftaran.html" class="font-bold text-emeraldDeep hover:text-goldWarm underline underline-offset-2 ml-1">
+                    Daftar Pelajar Baharu di sini →
+                </a>
+            </div>
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="miam-supabase.js"></script>
     <script>
-        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwx-q-vYfI1E-ulaf_0bxzUtwi41z7JUzahkjBkgUSQn6T6u-IiyF8Jbt7DG453pcrg/exec';
+        const gate = document.getElementById('portal-login-gate');
+        const stepEmail = document.getElementById('step-email');
+        const stepCode = document.getElementById('step-code');
+        const loginErr = document.getElementById('login-error');
+        let pendingEmail = '';
 
-        // Login Gate Logic (Verifies Email + Reference Code against Google Sheet)
-        const loginGate = document.getElementById('portal-login-gate');
-        const loginForm = document.getElementById('portal-login-form');
-        const loginError = document.getElementById('login-error');
-        const loginSubmitBtn = document.getElementById('btn-login-submit');
+        const showErr = m => { loginErr.textContent = m; loginErr.classList.remove('hidden'); };
+        const hideErr = () => loginErr.classList.add('hidden');
 
-        if (localStorage.getItem('miam_portal_verified') === 'true' && loginGate) {
-            loginGate.classList.add('hidden');
-        }
+        stepEmail.addEventListener('submit', async e => {
+            e.preventDefault(); hideErr();
+            pendingEmail = document.getElementById('login-email').value.trim().toLowerCase();
+            const btn = document.getElementById('btn-send-code');
+            btn.disabled = true; btn.textContent = 'Menghantar...';
+            try {
+                await MIAM.sendCode(pendingEmail);
+                stepEmail.classList.add('hidden');
+                stepCode.classList.remove('hidden');
+            } catch (err) { showErr(err.message); }
+            finally { btn.disabled = false; btn.textContent = 'Hantar Kod ke E-mel'; }
+        });
 
-        if (loginForm) {
-            loginForm.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const emel = document.getElementById('login-email').value.trim().toLowerCase();
-                const rujukan = document.getElementById('login-ref').value.trim().toUpperCase();
+        stepCode.addEventListener('submit', async e => {
+            e.preventDefault(); hideErr();
+            const btn = document.getElementById('btn-verify-code');
+            btn.disabled = true; btn.textContent = 'Mengesahkan...';
+            try {
+                const info = await MIAM.verifyCode(pendingEmail, document.getElementById('login-code').value.trim());
+                localStorage.setItem('miam_student_name', info.nama);
+                gate.classList.add('hidden');
+                await loadServerState();
+            } catch (err) {
+                showErr(err.message === 'NOT_REGISTERED'
+                    ? 'E-mel ini belum didaftarkan. Sila daftar dahulu.'
+                    : 'Kod tidak sah atau telah tamat tempoh.');
+            } finally { btn.disabled = false; btn.textContent = 'Masuk Portal'; }
+        });
 
-                loginError.classList.add('hidden');
-                loginSubmitBtn.disabled = true;
-                loginSubmitBtn.textContent = 'Mengesahkan...';
-
-                try {
-                    const url = `${GOOGLE_SCRIPT_URL}?action=verify&emel=${encodeURIComponent(emel)}&rujukan=${encodeURIComponent(rujukan)}`;
-                    const res = await fetch(url);
-                    const data = await res.json();
-
-                    if (data && data.valid) {
-                        localStorage.setItem('miam_portal_verified', 'true');
-                        if (data.nama) localStorage.setItem('miam_student_name', data.nama);
-                        loginGate.classList.add('hidden');
-                    } else {
-                        loginError.textContent = 'E-mel atau No. Rujukan tidak dijumpai. Sila semak semula atau daftar sebagai pelajar baharu.';
-                        loginError.classList.remove('hidden');
-                    }
-                } catch (err) {
-                    loginError.textContent = 'Ralat sambungan semasa mengesahkan rekod. Pastikan Google Apps Script telah dikemas kini dan di-deploy sebagai versi baharu.';
-                    loginError.classList.remove('hidden');
-                } finally {
-                    loginSubmitBtn.disabled = false;
-                    loginSubmitBtn.textContent = 'Masuk Portal';
-                }
-            });
+        async function loadServerState() {
+            try {
+                completedIds = await MIAM.loadProgress();
+                const rows = await MIAM.loadQuizLogs();
+                quizLogs = rows.map(l => {
+                    const lesson = lessons.find(x => x.id === l.lesson_id);
+                    return {
+                        lessonId: l.lesson_id,
+                        topic: lesson ? lesson.title[currentLang] : l.lesson_id,
+                        attempt: 0,
+                        score: l.score,
+                        passed: l.score === 100,
+                        time: formatDateTime(new Date(l.created_at)),
+                        feedback: l.score === 100 ? 'Cemerlang — Lulus' : 'Ulang kaji & cuba lagi'
+                    };
+                });
+            } catch (err) { console.error(err); }
+            updateProgressUI(); renderActiveLesson(); renderLessonList(); renderQuizHistory();
         }
 
         const videoByLang = {
@@ -603,7 +624,6 @@
         updateSessionUI();
 
         function saveQuizLogs() {
-            localStorage.setItem('miam_quiz_logs', JSON.stringify(quizLogs));
             renderQuizHistory();
         }
 
@@ -640,7 +660,6 @@
         const quizFeedback = document.getElementById('quiz-feedback');
 
         function saveProgress() {
-            localStorage.setItem('miam_completed_lessons', JSON.stringify(completedIds));
             updateProgressUI();
         }
 
@@ -704,7 +723,8 @@
                         time: formatDateTime(new Date()),
                         feedback: correct ? 'Cemerlang — Lulus' : 'Ulang kaji & cuba lagi'
                     });
-                    saveQuizLogs();
+                    renderQuizHistory();
+                    MIAM.addQuizLog(lesson.id, correct ? 100 : 0).catch(err => console.error(err));
 
                     quizFeedback.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200', 'bg-red-50', 'text-red-900', 'border-red-200');
                     if (correct) {
@@ -712,6 +732,7 @@
                         quizFeedback.textContent = t.quizCorrect;
                         if (!completedIds.includes(lesson.id)) {
                             completedIds.push(lesson.id);
+                            MIAM.setComplete(lesson.id, true).catch(err => console.error(err));
                             saveProgress();
                         }
                     } else {
@@ -898,6 +919,7 @@
                 completedIds.push(activeLessonId);
             }
             saveProgress();
+            MIAM.setComplete(activeLessonId, completedIds.includes(activeLessonId)).catch(err => console.error(err));
             renderActiveLesson();
             renderLessonList();
         });
@@ -944,6 +966,9 @@
         // Init
         renderQuizHistory();
         applyLanguage(currentLang);
+        MIAM.session().then(s => {
+            if (s) { gate.classList.add('hidden'); loadServerState(); }
+        });
     </script>
 </body>
 </html>
