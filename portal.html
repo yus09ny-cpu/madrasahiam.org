@@ -140,10 +140,10 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2.5" id="faculty-tabs">
-                <button type="button" data-faculty="f3" class="fac-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer bg-emeraldDeep text-white border-emeraldDeep">3. Pengajian Islam (Aktif)</button>
-                <button type="button" data-faculty="f1" disabled class="fac-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition cursor-not-allowed bg-gray-100 text-gray-400 border-gray-200 opacity-75">1. Jasmani &amp; Otak (ANS) — Akan Datang</button>
-                <button type="button" data-faculty="f2" disabled class="fac-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition cursor-not-allowed bg-gray-100 text-gray-400 border-gray-200 opacity-75">2. Rohani (Sistem Qalbu) — Akan Datang</button>
-                <button type="button" data-faculty="f4" disabled class="fac-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition cursor-not-allowed bg-gray-100 text-gray-400 border-gray-200 opacity-75">4. Perniagaan Sunnah — Akan Datang</button>
+                <button type="button" data-faculty="f3" class="fac-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer bg-emeraldDeep text-white border-emeraldDeep">3. Islamic Studies (Aktif)</button>
+                <button type="button" data-faculty="f1" disabled class="fac-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition cursor-not-allowed bg-gray-100 text-gray-400 border-gray-200 opacity-75">1. Body &amp; Mind — Akan Datang</button>
+                <button type="button" data-faculty="f2" disabled class="fac-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition cursor-not-allowed bg-gray-100 text-gray-400 border-gray-200 opacity-75">2. Sistem Qalbu — Akan Datang</button>
+                <button type="button" data-faculty="f4" disabled class="fac-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition cursor-not-allowed bg-gray-100 text-gray-400 border-gray-200 opacity-75">4. Bisnes Online — Akan Datang</button>
             </div>
         </div>
 
@@ -219,9 +219,16 @@
                             <span id="quiz-best-score" class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Skor Terbaik: -</span>
                         </div>
                     </div>
+                    <p id="quiz-progress" class="text-[11px] font-bold text-goldWarm uppercase tracking-wider"></p>
                     <p id="quiz-question" class="text-sm sm:text-base font-semibold text-charcoal leading-relaxed"></p>
                     <div id="quiz-options" class="space-y-2.5"></div>
                     <div id="quiz-feedback" class="hidden rounded-xl p-3.5 text-xs sm:text-sm font-medium leading-relaxed"></div>
+                    <div id="quiz-why" class="hidden rounded-xl border border-charcoal/10 bg-white p-3.5 text-xs sm:text-sm text-charcoal leading-relaxed"></div>
+                    <div id="quiz-nav" class="hidden flex justify-end"><button type="button" id="quiz-next" class="px-5 py-2.5 rounded-full bg-emeraldDeep hover:bg-emeraldDark text-white text-sm font-bold cursor-pointer transition"></button></div>
+                    <div id="quiz-share" class="hidden rounded-xl border border-goldWarm/40 bg-creamSoft/60 p-3.5 text-xs sm:text-sm text-charcoal leading-relaxed space-y-2">
+                        <p id="quiz-share-text"></p>
+                        <a id="quiz-share-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-bold text-emeraldDeep underline break-all"></a>
+                    </div>
                 </div>
 
                 <!-- Quiz History & Feedback Log Table -->
@@ -396,7 +403,7 @@
                 completedIds = await MIAM.loadProgress();
                 const rows = await MIAM.loadQuizLogs();
                 quizLogs = rows.map(l => {
-                    const lesson = lessons.find(x => x.id === l.lesson_id);
+                    const lesson = [...lessons, ...archivedLessons].find(x => x.id === l.lesson_id);
                     return {
                         lessonId: l.lesson_id,
                         topic: lesson ? lesson.title[currentLang] : l.lesson_id,
@@ -413,8 +420,8 @@
 
         const videoByLang = {
             my: { embed: 'https://www.youtube.com/embed/hYUGYfkNAHA?rel=0', link: 'https://youtu.be/hYUGYfkNAHA' },
-            id: { embed: 'https://www.youtube.com/embed/FIir45ifpA4?rel=0', link: 'https://youtu.be/FIir45ifpA4' },
-            en: { embed: 'https://www.youtube.com/embed/FIir45ifpA4?rel=0', link: 'https://youtu.be/FIir45ifpA4' }
+            id: { embed: 'https://www.youtube.com/embed/mhzVaLVlez4?rel=0', link: 'https://youtu.be/mhzVaLVlez4' },
+            en: { embed: 'https://www.youtube.com/embed/4-kHeBnu0cE?rel=0', link: 'https://youtu.be/4-kHeBnu0cE' }
         };
 
         const uiText = {
@@ -430,10 +437,10 @@
                 progressLabel: 'Kemajuan Pengajian',
                 modulesDone: (d, t) => `${d} / ${t} modul selesai`,
                 tabAll: 'Semua Fakulti',
-                tabF1: '1. Jasmani & Otak (ANS)',
-                tabF2: '2. Rohani (Sistem Qalbu)',
+                tabF1: '1. Jasmani & Minda',
+                tabF2: '2. Sistem Qalbu',
                 tabF3: '3. Pengajian Islam',
-                tabF4: '4. Perniagaan Sunnah',
+                tabF4: '4. Bisnes Online',
                 markComplete: 'Tandakan Selesai',
                 completed: 'Selesai',
                 ctaSupport: '<strong class="text-emeraldDeep">Sokong Pengajian Percuma:</strong> Sila tonton iklan YouTube tanpa <em>skip</em>, tekan <strong>Like</strong>, <strong>Share</strong> &amp; tinggalkan <strong>Komen</strong> untuk kelangsungan Madrasah I AM.',
@@ -458,10 +465,10 @@
                 progressLabel: 'Kemajuan Belajar',
                 modulesDone: (d, t) => `${d} / ${t} modul selesai`,
                 tabAll: 'Semua Fakultas',
-                tabF1: '1. Jasmani & Otak (ANS)',
-                tabF2: '2. Rohani (Sistem Qalbu)',
+                tabF1: '1. Jasmani & Pikiran',
+                tabF2: '2. Sistem Qalbu',
                 tabF3: '3. Studi Islam',
-                tabF4: '4. Bisnis Sunnah',
+                tabF4: '4. Bisnis Online',
                 markComplete: 'Tandai Selesai',
                 completed: 'Selesai',
                 ctaSupport: '<strong class="text-emeraldDeep">Dukung Pendidikan Gratis:</strong> Tonton hingga selesai, klik <strong>Like</strong>, <strong>Subscribe</strong> &amp; <strong>Komentar</strong> di YouTube.',
@@ -486,10 +493,10 @@
                 progressLabel: 'Learning Progress',
                 modulesDone: (d, t) => `${d} / ${t} modules completed`,
                 tabAll: 'All Faculties',
-                tabF1: '1. Body & Brain (ANS)',
-                tabF2: '2. Spiritual (Qalbu System)',
+                tabF1: '1. Body & Mind',
+                tabF2: '2. Qalbu System',
                 tabF3: '3. Islamic Studies',
-                tabF4: '4. Sunnah Business',
+                tabF4: '4. Online Business',
                 markComplete: 'Mark Complete',
                 completed: 'Completed',
                 ctaSupport: '<strong class="text-emeraldDeep">Support Free Education:</strong> Watch to the end, click <strong>Like</strong>, <strong>Subscribe</strong> &amp; <strong>Comment</strong> on YouTube.',
@@ -505,7 +512,1048 @@
         };
 
         // Full Subject Catalog across all 4 Faculties
+        // Kursus Akidah quiz: 27 questions (2 funding + 25 Topik 1). Languages: my, id, en.
+        const AKIDAH_QUIZ_ITEMS = [
+  {
+    "q": {
+      "my": "Dari manakah Madrasah I AM mendapat dana operasi?",
+      "id": "Dari mana Madrasah I AM mendapatkan dana operasionalnya?",
+      "en": "How is Madrasah I AM funded?"
+    },
+    "opts": {
+      "my": [
+        "Iklan YouTube dan infaq",
+        "Yuran pelajar sahaja",
+        "Jualan buku sahaja"
+      ],
+      "id": [
+        "Iklan YouTube dan infak",
+        "Biaya siswa saja",
+        "Hasil jualan buku saja"
+      ],
+      "en": [
+        "YouTube ads and infaq (voluntary donations)",
+        "Student fees only",
+        "Book sales only"
+      ]
+    },
+    "ans": 0,
+    "why": {
+      "my": "Madrasah I AM beroperasi tanpa yuran pelajar dan disokong oleh iklan YouTube serta infaq.",
+      "id": "Madrasah I AM beroperasi tanpa biaya siswa dan didukung oleh iklan YouTube serta infak.",
+      "en": "Madrasah I AM runs without student fees and is supported by YouTube ads and infaq donations."
+    },
+    "src": {
+      "my": "Sokongan kursus",
+      "id": "Dukungan kursus",
+      "en": "Course support"
+    }
+  },
+  {
+    "q": {
+      "my": "Apakah yang sepatutnya dilakukan pelajar apabila iklan YouTube muncul?",
+      "id": "Apa yang sebaiknya dilakukan siswa ketika iklan YouTube muncul?",
+      "en": "What should students do when a YouTube ad appears?"
+    },
+    "opts": {
+      "my": [
+        "Tonton hingga habis, jangan skip",
+        "Tekan skip dengan segera",
+        "Tutup video dan keluar"
+      ],
+      "id": [
+        "Tonton sampai selesai, jangan di-skip",
+        "Langsung tekan skip",
+        "Tutup video dan keluar"
+      ],
+      "en": [
+        "Watch it through without skipping",
+        "Skip it immediately",
+        "Close the video and leave"
+      ]
+    },
+    "ans": 0,
+    "why": {
+      "my": "Iklan mendukung pengajian percuma. Pelajar digalakkan menonton iklan hingga habis tanpa skip sebagai sokongan kepada Madrasah I AM.",
+      "id": "Iklan mendukung pendidikan gratis. Siswa dianjurkan menonton iklan sampai selesai tanpa skip sebagai dukungan kepada Madrasah I AM.",
+      "en": "Ads help keep the education free. Students are encouraged to watch ads through without skipping as support for Madrasah I AM."
+    },
+    "src": {
+      "my": "Sokongan kursus",
+      "id": "Dukungan kursus",
+      "en": "Course support"
+    }
+  },
+  {
+    "q": {
+      "my": "Apakah dua sumber berautoriti utama yang perlu dirujuk untuk memahami pengertian sebenar agama Islam?",
+      "id": "Apa dua sumber otoritatif utama yang perlu dirujuk untuk memahami pengertian Islam yang sebenarnya?",
+      "en": "What are the two primary authoritative sources to consult in order to understand the true meaning of Islam?"
+    },
+    "opts": {
+      "my": [
+        "Pandangan ahli falsafah dan adat resam masyarakat",
+        "Al-Quran dan hadis Rasulullah SAW",
+        "Ijtihad ulama moden dan sejarah tamadun",
+        "Kitab terdahulu dan perlembagaan negara"
+      ],
+      "id": [
+        "Pandangan para filsuf dan adat istiadat masyarakat",
+        "Al-Quran dan hadis Rasulullah SAW",
+        "Ijtihad ulama modern dan sejarah peradaban",
+        "Kitab-kitab terdahulu dan konstitusi negara"
+      ],
+      "en": [
+        "The views of philosophers and community customs",
+        "The Quran and the Hadith of the Prophet ﷺ",
+        "Modern scholars’ ijtihad and the history of civilisations",
+        "Earlier scriptures and the national constitution"
+      ]
+    },
+    "ans": 1,
+    "why": {
+      "my": "Islam bersumberkan al-Quran dan hadis. Untuk memahami pengertian Islam yang sebenar, kedua-dua sumber berautoriti ini perlu dirujuk.",
+      "id": "Islam bersumber dari Al-Quran dan hadis. Untuk memahami pengertian Islam yang sebenarnya, kedua sumber otoritatif ini harus dirujuk.",
+      "en": "Islam is grounded in the Quran and the Hadith. To understand Islam correctly, both authoritative sources must be consulted."
+    },
+    "src": {
+      "my": "Topik 1.1.1 Pengertian Islam",
+      "id": "Topik 1.1.1 Pengertian Islam",
+      "en": "Topic 1.1.1 Meaning of Islam"
+    }
+  },
+  {
+    "q": {
+      "my": "Dalam Surah Ali Imran (3:19), Allah SWT menegaskan bahawa agama yang benar di sisi-Nya ialah Islam. Mengapakah ahli kitab (Yahudi dan Nasara) berselisih dan enggan menerima Islam setelah sampai pengetahuan yang sah?",
+      "id": "Dalam Surah Ali Imran (3:19), Allah SWT menegaskan bahwa agama yang benar di sisi-Nya adalah Islam. Mengapa Ahli Kitab (Yahudi dan Nasrani) berselisih dan menolak Islam setelah pengetahuan yang sah sampai kepada mereka?",
+      "en": "In Surah Ali Imran (3:19), Allah SWT affirms that the true religion in His sight is Islam. Why did the People of the Book (Jews and Christians) dispute and refuse Islam after valid knowledge had reached them?"
+    },
+    "opts": {
+      "my": [
+        "Kerana ajaran Islam terlalu sukar diamalkan",
+        "Kerana perbezaan bahasa dan budaya Arab",
+        "Kerana sifat hasad dengki yang ada dalam kalangan mereka",
+        "Kerana ketiadaan bukti tentang kebenaran risalah Nabi"
+      ],
+      "id": [
+        "Karena ajaran Islam terlalu sulit untuk diamalkan",
+        "Karena perbedaan bahasa dan budaya Arab",
+        "Karena sifat hasad dengki di kalangan mereka",
+        "Karena tidak ada bukti tentang kebenaran risalah Nabi"
+      ],
+      "en": [
+        "Because Islam’s teachings were too hard to practise",
+        "Because of differences in Arabic language and culture",
+        "Because of envy and jealousy among them",
+        "Because there was no evidence for the truth of the Prophet’s message"
+      ]
+    },
+    "ans": 2,
+    "why": {
+      "my": "Firman Allah dalam Surah Ali Imran ayat 19 menyatakan bahawa perselisihan ahli kitab selepas sampai pengetahuan yang sah adalah semata-mata kerana hasad dengki dalam kalangan mereka.",
+      "id": "Firman Allah dalam Surah Ali Imran ayat 19 menjelaskan bahwa perselisihan Ahli Kitab setelah sampainya ilmu yang sah semata-mata disebabkan oleh hasad di antara mereka.",
+      "en": "Allah’s words in Surah Ali Imran, verse 19, state that the People of the Book disputed after valid knowledge reached them purely because of envy among them."
+    },
+    "src": {
+      "my": "Surah Ali Imran, 3:19",
+      "id": "Surah Ali Imran, 3:19",
+      "en": "Surah Ali Imran, 3:19"
+    }
+  },
+  {
+    "q": {
+      "my": "Surah Ali Imran (3:85) menjelaskan akibat bagi sesiapa yang mencari agama selain daripada agama Islam. Apakah nasib golongan tersebut menurut ayat berkenaan?",
+      "id": "Surah Ali Imran (3:85) menjelaskan akibat bagi siapa pun yang mencari agama selain Islam. Apa nasib mereka menurut ayat tersebut?",
+      "en": "Surah Ali Imran (3:85) explains the consequence for anyone who seeks a religion other than Islam. What is their fate according to that verse?"
+    },
+    "opts": {
+      "my": [
+        "Amalan mereka tetap diterima sekiranya mereka berbuat baik",
+        "Agama itu tidak akan diterima dan mereka termasuk orang-orang yang rugi di akhirat",
+        "Mereka akan diberi pilihan semula pada hari kiamat",
+        "Mereka hanya dikenakan balasan ringan di dunia sahaja"
+      ],
+      "id": [
+        "Amal mereka tetap diterima asalkan mereka berbuat baik",
+        "Agama itu tidak akan diterima dan mereka termasuk orang-orang yang merugi di akhirat",
+        "Mereka akan diberi pilihan kembali pada hari kiamat",
+        "Mereka hanya dikenakan balasan ringan di dunia saja"
+      ],
+      "en": [
+        "Their deeds are still accepted if they do good",
+        "That religion will not be accepted, and they will be among the losers in the Hereafter",
+        "They will be given another choice on the Day of Judgement",
+        "They will only face a light penalty in this world"
+      ]
+    },
+    "ans": 1,
+    "why": {
+      "my": "Allah berfirman dalam Surah Ali Imran ayat 85 bahawa sesiapa yang mencari agama selain Islam, tidak akan diterima daripadanya, dan di akhirat kelak dia termasuk golongan yang rugi.",
+      "id": "Allah berfirman dalam Surah Ali Imran ayat 85 bahwa siapa pun yang mencari agama selain Islam, tidak akan diterima darinya, dan di akhirat ia termasuk orang-orang yang merugi.",
+      "en": "Allah states in Surah Ali Imran, verse 85, that whoever seeks a religion other than Islam will never have it accepted from them, and in the Hereafter they will be among the losers."
+    },
+    "src": {
+      "my": "Surah Ali Imran, 3:85",
+      "id": "Surah Ali Imran, 3:85",
+      "en": "Surah Ali Imran, 3:85"
+    }
+  },
+  {
+    "q": {
+      "my": "Selain lima rukun Islam asas dalam hadis Muslim, hadis riwayat al-Hakim turut menyertakan beberapa amalan lain dalam takrif Islam. Manakah antara berikut merupakan amalan tambahan yang disebut dalam hadis riwayat al-Hakim tersebut?",
+      "id": "Selain lima rukun Islam pokok dalam hadis Muslim, hadis riwayat al-Hakim juga menyebut beberapa amalan lain dalam definisi Islam. Manakah yang termasuk amalan tambahan dalam hadis riwayat al-Hakim tersebut?",
+      "en": "Besides the five pillars of Islam in the Hadith of Muslim, the Hadith narrated by al-Hakim also mentions other practices in the definition of Islam. Which of the following is an additional practice mentioned in that Hadith?"
+    },
+    "opts": {
+      "my": [
+        "Menyuruh yang makruf, melarang kemungkaran, serta memberi salam atau memastikan kesejahteraan ahli keluarga",
+        "Mempelajari ilmu falak dan menuntut ilmu di perantauan",
+        "Membina masjid dan mewakafkan harta kepada fakir miskin",
+        "Menghafaz keseluruhan al-Quran dan membaca doa setiap malam"
+      ],
+      "id": [
+        "Menyuruh kebaikan, mencegah kemungkaran, serta memberi salam atau memastikan kesejahteraan keluarga",
+        "Mempelajari ilmu falak dan menuntut ilmu di perantauan",
+        "Membangun masjid dan mewakafkan harta kepada fakir miskin",
+        "Menghafal seluruh Al-Quran dan membaca doa setiap malam"
+      ],
+      "en": [
+        "Enjoining good, forbidding evil, and giving greetings or ensuring the wellbeing of one’s family",
+        "Studying astronomy and seeking knowledge while travelling",
+        "Building mosques and endowing wealth for the poor",
+        "Memorising the entire Quran and reciting a prayer every night"
+      ]
+    },
+    "ans": 0,
+    "why": {
+      "my": "Hadis riwayat al-Hakim menyebut Islam ialah menyembah Allah tanpa menyekutukan-Nya, solat, zakat, puasa, haji, menyuruh yang makruf, melarang kemungkaran, serta memberi salam atau memastikan kesejahteraan ahli keluarga.",
+      "id": "Hadis riwayat al-Hakim menyebutkan bahwa Islam adalah menyembah Allah tanpa menyekutukan-Nya, salat, zakat, puasa, haji, menyuruh kebaikan, mencegah kemungkaran, serta memberi salam atau memastikan kesejahteraan keluarga.",
+      "en": "The Hadith narrated by al-Hakim describes Islam as worshipping Allah without associating partners with Him, prayer, zakat, fasting, Hajj, enjoining good, forbidding evil, and giving greetings or ensuring the wellbeing of one’s family."
+    },
+    "src": {
+      "my": "Hadis riwayat al-Hakim",
+      "id": "Hadis riwayat al-Hakim",
+      "en": "Hadith narrated by al-Hakim"
+    }
+  },
+  {
+    "q": {
+      "my": "Menurut pengertian Islam yang dikemukakan oleh Abd al-Karim Zaydan (1987), bagaimanakah sifat ketundukan dan penyerahan diri kepada Allah SWT yang melayakkan manusia mendapat balasan baik di akhirat?",
+      "id": "Menurut pengertian Islam yang dikemukakan Abd al-Karim Zaydan (1987), bagaimana sifat penyerahan diri kepada Allah SWT yang membuat manusia layak mendapat balasan baik di akhirat?",
+      "en": "According to the definition of Islam given by Abd al-Karim Zaydan (1987), what kind of submission to Allah SWT qualifies a person for a good reward in the Hereafter?"
+    },
+    "opts": {
+      "my": [
+        "Ketundukan yang dilakukan kerana mengikut tradisi keluarga semata-mata",
+        "Ketundukan secara zahir walaupun hati membenci hukum Allah",
+        "Ketundukan yang terhad kepada ibadat khusus di masjid sahaja",
+        "Ketundukan dan penyerahan diri secara kerelaan (sukarela) dan bukannya dengan paksaan"
+      ],
+      "id": [
+        "Ketundukan yang dilakukan hanya karena mengikuti tradisi keluarga",
+        "Ketundukan secara lahiriah walaupun hati membenci hukum Allah",
+        "Ketundukan yang terbatas pada ibadah khusus di masjid saja",
+        "Penyerahan diri dengan sukarela dan bukan karena paksaan"
+      ],
+      "en": [
+        "Submission done merely by following family tradition",
+        "Outward submission even though the heart hates Allah’s law",
+        "Submission limited to specific worship in the mosque only",
+        "Submission and surrender done willingly, not under compulsion"
+      ]
+    },
+    "ans": 3,
+    "why": {
+      "my": "Abd al-Karim Zaydan (1987) menghuraikan tiga pengertian Islam, antaranya ketundukan dan penyerahan diri kepada Allah SWT secara kerelaan dan bukannya paksaan. Penyerahan sukarela inilah yang melayakkan balasan baik di akhirat.",
+      "id": "Abd al-Karim Zaydan (1987) menjelaskan tiga pengertian Islam, salah satunya ketundukan dan penyerahan diri kepada Allah SWT secara sukarela, bukan karena paksaan. Penyerahan sukarela inilah yang membuat seseorang layak mendapat balasan baik di akhirat.",
+      "en": "Abd al-Karim Zaydan (1987) sets out three meanings of Islam, one being submission to Allah SWT given willingly rather than under compulsion. It is this willing submission that merits a good reward in the Hereafter."
+    },
+    "src": {
+      "my": "Abd al-Karim Zaydan (1987) & Surah al-Maidah, 5:67",
+      "id": "Abd al-Karim Zaydan (1987) & Surah al-Ma’idah, 5:67",
+      "en": "Abd al-Karim Zaydan (1987) & Surah al-Ma’idah, 5:67"
+    }
+  },
+  {
+    "q": {
+      "my": "Berdasarkan hadis riwayat Muslim, apakah enam perkara asas yang wajib diimani oleh seseorang?",
+      "id": "Berdasarkan hadis riwayat Muslim, apa enam perkara pokok yang wajib diimani seseorang?",
+      "en": "According to the Hadith narrated by Muslim, what are the six fundamental matters that a person must believe in?"
+    },
+    "opts": {
+      "my": [
+        "Allah, malaikat-Nya, kitab-Nya, rasul-Nya, hari akhirat, dan ketentuan-Nya sama ada baik ataupun buruk",
+        "Syahadah, solat, zakat, puasa, haji, dan jihad di jalan Allah",
+        "Allah, para sahabat, tabiin, kitab tafsir, hari kebangkitan, dan syurga",
+        "Akidah, syariat, akhlak, muamalat, munakahat, dan jenayah"
+      ],
+      "id": [
+        "Allah, malaikat-Nya, kitab-Nya, rasul-Nya, hari akhir, dan takdir-Nya baik maupun buruk",
+        "Syahadat, salat, zakat, puasa, haji, dan jihad di jalan Allah",
+        "Allah, para sahabat, tabi’in, kitab tafsir, hari kebangkitan, dan surga",
+        "Akidah, syariat, akhlak, muamalat, munakahat, dan jinayat"
+      ],
+      "en": [
+        "Allah, His angels, His books, His messengers, the Last Day, and His decree, whether good or bad",
+        "The testimony of faith, prayer, zakat, fasting, Hajj, and jihad in the way of Allah",
+        "Allah, the companions, the followers, books of tafsir, the Day of Resurrection, and Paradise",
+        "Creed, law, ethics, transactions, marriage, and criminal law"
+      ]
+    },
+    "ans": 0,
+    "why": {
+      "my": "Dalam hadis riwayat Muslim, Rasulullah SAW bersabda bahawa iman ialah beriman dengan Allah, malaikat-Nya, kitab-Nya, rasul-Nya, hari akhirat, dan ketentuan-Nya sama ada baik ataupun buruk.",
+      "id": "Dalam hadis riwayat Muslim, Rasulullah SAW bersabda bahwa iman adalah beriman kepada Allah, malaikat-Nya, kitab-Nya, rasul-Nya, hari akhir, dan takdir-Nya baik maupun buruk.",
+      "en": "In the Hadith narrated by Muslim, the Prophet ﷺ said that faith is belief in Allah, His angels, His books, His messengers, the Last Day, and His decree, both good and bad."
+    },
+    "src": {
+      "my": "Hadis riwayat Muslim",
+      "id": "Hadis riwayat Muslim",
+      "en": "Hadith narrated by Muslim"
+    }
+  },
+  {
+    "q": {
+      "my": "Menurut Nuh ‘Ali Salman (2004) dalam Jadual 1.1, apakah sikap yang wajib mengiringi pembenaran secara putus terhadap ajaran Rasulullah SAW dalam definisi iman dari segi syarak?",
+      "id": "Menurut Nuh ‘Ali Salman (2004) dalam Tabel 1.1, sikap apa yang wajib menyertai pembenaran yang pasti terhadap ajaran Rasulullah SAW dalam definisi iman menurut syarak?",
+      "en": "According to Nuh ‘Ali Salman (2004) in Table 1.1, what attitude must accompany the firm affirmation of the Prophet’s teachings in the legal (shar‘i) definition of faith?"
+    },
+    "opts": {
+      "my": [
+        "Menulis dan menghafaz semua dalil naqli serta aqli",
+        "Menyampaikan ceramah agama kepada masyarakat umum",
+        "Reda menerima ajaran yang disampaikan serta tidak bersikap angkuh dan bertindak menentangnya",
+        "Meninggalkan semua urusan keduniaan demi beribadat"
+      ],
+      "id": [
+        "Menulis dan menghafal semua dalil naqli dan aqli",
+        "Menyampaikan ceramah agama kepada masyarakat umum",
+        "Ridha menerima ajaran yang disampaikan serta tidak sombong dan menentangnya",
+        "Meninggalkan semua urusan dunia demi beribadah"
+      ],
+      "en": [
+        "Writing and memorising all textual and rational evidence",
+        "Delivering religious talks to the general public",
+        "Willingly accepting the teachings, without arrogance or opposing them",
+        "Giving up all worldly affairs in order to worship"
+      ]
+    },
+    "ans": 2,
+    "why": {
+      "my": "Nuh ‘Ali Salman (2004) mendefinisikan iman dari segi syarak sebagai pembenaran secara putus terhadap segala ajaran Rasulullah SAW, disertai reda menerimanya serta tidak bersikap angkuh dan menentangnya.",
+      "id": "Nuh ‘Ali Salman (2004) mendefinisikan iman menurut syarak sebagai pembenaran yang pasti terhadap seluruh ajaran Rasulullah SAW, disertai ridha menerimanya serta tidak sombong dan menentangnya.",
+      "en": "Nuh ‘Ali Salman (2004) defines faith in the shar‘i sense as firm affirmation of all the Prophet’s teachings, accompanied by willing acceptance and by not being arrogant or opposing them."
+    },
+    "src": {
+      "my": "Jadual 1.1, Nuh ‘Ali Salman (2004)",
+      "id": "Tabel 1.1, Nuh ‘Ali Salman (2004)",
+      "en": "Table 1.1, Nuh ‘Ali Salman (2004)"
+    }
+  },
+  {
+    "q": {
+      "my": "Sarjana manakah yang mendefinisikan iman sebagai “kepercayaan atau keyakinan yang cukup pasti lagi putus terhadap sesuatu, tanpa sebarang rasa syak dan keraguan”?",
+      "id": "Cendekiawan manakah yang mendefinisikan iman sebagai “kepercayaan atau keyakinan yang cukup pasti dan mantap terhadap sesuatu, tanpa sedikit pun keraguan”?",
+      "en": "Which scholar defines faith as “a belief or conviction that is sufficiently certain and firm about something, without any doubt or hesitation”?"
+    },
+    "opts": {
+      "my": [
+        "Abd al-Karim Zaydan (1987)",
+        "Sayyid Sabiq (2003)",
+        "Nuh ‘Ali Salman (2004)",
+        "Zakaria Stapa dan Mohamed Asin Dolah (2001)"
+      ],
+      "id": [
+        "Abd al-Karim Zaydan (1987)",
+        "Sayyid Sabiq (2003)",
+        "Nuh ‘Ali Salman (2004)",
+        "Zakaria Stapa dan Mohamed Asin Dolah (2001)"
+      ],
+      "en": [
+        "Abd al-Karim Zaydan (1987)",
+        "Sayyid Sabiq (2003)",
+        "Nuh ‘Ali Salman (2004)",
+        "Zakaria Stapa and Mohamed Asin Dolah (2001)"
+      ]
+    },
+    "ans": 3,
+    "why": {
+      "my": "Jadual 1.1 mencatatkan bahawa Zakaria Stapa dan Mohamed Asin Dolah (2001) mendefinisikan iman sebagai kepercayaan atau keyakinan yang cukup pasti lagi putus, tanpa sebarang rasa syak dan keraguan.",
+      "id": "Tabel 1.1 mencatat bahwa Zakaria Stapa dan Mohamed Asin Dolah (2001) mendefinisikan iman sebagai keyakinan yang cukup pasti dan mantap, tanpa keraguan sedikit pun.",
+      "en": "Table 1.1 records that Zakaria Stapa and Mohamed Asin Dolah (2001) define faith as a belief that is sufficiently certain and firm, free of any doubt or hesitation."
+    },
+    "src": {
+      "my": "Jadual 1.1, Zakaria Stapa & Mohamed Asin Dolah (2001)",
+      "id": "Tabel 1.1, Zakaria Stapa & Mohamed Asin Dolah (2001)",
+      "en": "Table 1.1, Zakaria Stapa & Mohamed Asin Dolah (2001)"
+    }
+  },
+  {
+    "q": {
+      "my": "Bilakah kepercayaan seseorang terhadap ajaran Rasulullah SAW (rukun iman dan rukun Islam) itu disebut sebagai akidah?",
+      "id": "Kapan keyakinan seseorang terhadap ajaran Rasulullah SAW (rukun iman dan rukun Islam) disebut sebagai akidah?",
+      "en": "When is a person’s belief in the Prophet’s teachings (the pillars of faith and of Islam) called ‘aqidah?"
+    },
+    "opts": {
+      "my": [
+        "Apabila kepercayaan itu diucapkan secara lisan di hadapan saksi",
+        "Apabila kepercayaan tersebut disimpulkan secara kemas dan mantap dalam hati sanubari mereka",
+        "Apabila seseorang selesai menunaikan rukun Islam yang kelima",
+        "Apabila kepercayaan itu diuji melalui perdebatan ilmu kalam"
+      ],
+      "id": [
+        "Ketika keyakinan itu diucapkan secara lisan di hadapan saksi",
+        "Ketika keyakinan itu tersimpul secara mantap dan kukuh dalam hati mereka",
+        "Ketika seseorang telah menunaikan rukun Islam yang kelima",
+        "Ketika keyakinan itu diuji melalui perdebatan ilmu kalam"
+      ],
+      "en": [
+        "When the belief is spoken aloud in front of witnesses",
+        "When the belief is firmly settled and established in their hearts",
+        "When a person has completed the fifth pillar of Islam",
+        "When the belief is tested through theological debate"
+      ]
+    },
+    "ans": 1,
+    "why": {
+      "my": "Apabila kepercayaan yang diyakini secara putus terhadap ajaran Rasulullah SAW disimpulkan secara kemas dan mantap dalam hati sanubari seseorang, ia disebut sebagai akidah.",
+      "id": "Ketika keyakinan yang dipercayai dengan pasti terhadap ajaran Rasulullah SAW tersimpul rapi dan mantap dalam hati seseorang, itulah yang disebut akidah.",
+      "en": "When the certain belief in the Prophet’s teachings becomes firmly and neatly established in a person’s heart, it is called ‘aqidah."
+    },
+    "src": {
+      "my": "Topik 1.1.2 Pengertian Iman",
+      "id": "Topik 1.1.2 Pengertian Iman",
+      "en": "Topic 1.1.2 Meaning of Iman"
+    }
+  },
+  {
+    "q": {
+      "my": "Menurut Sayyid Sabiq (2003) sebagaimana dirujuk dalam Rajah 1.1, berapakah perkara utama yang terkandung dalam akidah?",
+      "id": "Menurut Sayyid Sabiq (2003) sebagaimana dirujuk dalam Rajah 1.1, ada berapa perkara utama yang terkandung dalam akidah?",
+      "en": "According to Sayyid Sabiq (2003), as referenced in Diagram 1.1, how many main matters are contained in ‘aqidah?"
+    },
+    "opts": {
+      "my": [
+        "Tiga perkara",
+        "Lima perkara",
+        "Enam perkara",
+        "Tujuh perkara"
+      ],
+      "id": [
+        "Tiga perkara",
+        "Lima perkara",
+        "Enam perkara",
+        "Tujuh perkara"
+      ],
+      "en": [
+        "Three matters",
+        "Five matters",
+        "Six matters",
+        "Seven matters"
+      ]
+    },
+    "ans": 2,
+    "why": {
+      "my": "Berdasarkan Bahagian 1.1.2, menurut Sayyid Sabiq (2003), akidah terdiri daripada enam perkara sebagaimana yang ditunjukkan dalam Rajah 1.1.",
+      "id": "Berdasarkan Bagian 1.1.2, menurut Sayyid Sabiq (2003), akidah terdiri dari enam perkara sebagaimana ditunjukkan dalam Diagram 1.1.",
+      "en": "Based on Section 1.1.2, according to Sayyid Sabiq (2003), ‘aqidah consists of six matters, as shown in Diagram 1.1."
+    },
+    "src": {
+      "my": "Rajah 1.1, Sayyid Sabiq (2003)",
+      "id": "Diagram 1.1, Sayyid Sabiq (2003)",
+      "en": "Diagram 1.1, Sayyid Sabiq (2003)"
+    }
+  },
+  {
+    "q": {
+      "my": "Apakah maksud ihsan sebagaimana yang disabdakan oleh Rasulullah SAW dalam hadis riwayat Muslim?",
+      "id": "Apa makna ihsan sebagaimana disabdakan Rasulullah SAW dalam hadis riwayat Muslim?",
+      "en": "What is the meaning of ihsan as stated by the Prophet ﷺ in the Hadith narrated by Muslim?"
+    },
+    "opts": {
+      "my": [
+        "Menunaikan ibadat sebanyak mungkin tanpa mengira waktunya",
+        "Memberi sumbangan harta kepada fakir miskin secara terbuka",
+        "Memahami semua hukum fikah dan usuluddin secara mendalam",
+        "Engkau menyembah Allah seolah-olah engkau melihat-Nya; kalau engkau tidak melihat-Nya, sesungguhnya Dia melihat engkau"
+      ],
+      "id": [
+        "Beribadah sebanyak mungkin tanpa memperhatikan waktunya",
+        "Memberi sumbangan harta kepada fakir miskin secara terbuka",
+        "Memahami semua hukum fikih dan ushuluddin secara mendalam",
+        "Engkau menyembah Allah seolah-olah engkau melihat-Nya; jika engkau tidak melihat-Nya, sesungguhnya Dia melihatmu"
+      ],
+      "en": [
+        "Performing as much worship as possible, regardless of the time",
+        "Giving wealth openly to the poor",
+        "Understanding all the rulings of fiqh and usul al-din in depth",
+        "That you worship Allah as if you see Him; and if you do not see Him, He certainly sees you"
+      ]
+    },
+    "ans": 3,
+    "why": {
+      "my": "Dalam hadis riwayat Muslim, ihsan ditakrifkan sebagai menyembah Allah seolah-olah melihat-Nya, kerana jika tidak melihat-Nya, Dia tetap melihat kita.",
+      "id": "Dalam hadis riwayat Muslim, ihsan didefinisikan sebagai menyembah Allah seolah-olah melihat-Nya, karena jika tidak melihat-Nya, Dia tetap melihat kita.",
+      "en": "In the Hadith narrated by Muslim, ihsan is defined as worshipping Allah as though you see Him, for if you do not see Him, He still sees you."
+    },
+    "src": {
+      "my": "Hadis riwayat Muslim",
+      "id": "Hadis riwayat Muslim",
+      "en": "Hadith narrated by Muslim"
+    }
+  },
+  {
+    "q": {
+      "my": "Berdasarkan hadis mengenai ihsan, bagaimanakah bentuk pelaksanaan ibadat yang menepati pengertian ihsan?",
+      "id": "Berdasarkan hadis tentang ihsan, bagaimana bentuk pelaksanaan ibadah yang sesuai dengan makna ihsan?",
+      "en": "Based on the Hadith on ihsan, what is the way of performing worship that matches the meaning of ihsan?"
+    },
+    "opts": {
+      "my": [
+        "Menunaikan ibadat dalam bentuk yang paling sempurna, menepati garis panduan syariat Islam, dan penuh keikhlasan hati",
+        "Menunaikan ibadat secara tergesa-gesa supaya sempat menyelesaikan banyak amalan",
+        "Menunaikan ibadat mengikut pandangan peribadi agar lebih mudah diamalkan",
+        "Menunaikan ibadat hanya apabila disaksikan oleh guru atau pemimpin"
+      ],
+      "id": [
+        "Beribadah dengan cara yang paling sempurna, sesuai tuntunan syariat Islam, dan penuh keikhlasan hati",
+        "Beribadah secara tergesa-gesa agar sempat menyelesaikan banyak amal",
+        "Beribadah menurut pandangan pribadi agar lebih mudah diamalkan",
+        "Beribadah hanya ketika disaksikan oleh guru atau pemimpin"
+      ],
+      "en": [
+        "Performing worship in the most perfect form, in line with shariah guidelines, and with full sincerity of heart",
+        "Rushing through worship so as to finish many good deeds",
+        "Worshipping according to personal opinion so that it is easier to practise",
+        "Worshipping only when watched by a teacher or leader"
+      ]
+    },
+    "ans": 0,
+    "why": {
+      "my": "Berdasarkan hadis tersebut, ihsan bermaksud menunaikan ibadat dalam bentuk yang paling sempurna dan menepati garis panduan syariat, dengan penuh keikhlasan hati kepada Allah SWT.",
+      "id": "Berdasarkan hadis tersebut, ihsan berarti beribadah dalam bentuk yang paling sempurna dan sesuai tuntunan syariat, dengan penuh keikhlasan hati kepada Allah SWT.",
+      "en": "According to that Hadith, ihsan means performing worship in the most perfect form, in line with shariah guidelines, with full sincerity of heart towards Allah SWT."
+    },
+    "src": {
+      "my": "Topik 1.1.3 Pengertian Ihsan",
+      "id": "Topik 1.1.3 Pengertian Ihsan",
+      "en": "Topic 1.1.3 Meaning of Ihsan"
+    }
+  },
+  {
+    "q": {
+      "my": "Apakah dorongan sebenar bagi seorang individu yang memiliki sifat ihsan dalam melaksanakan sesuatu ibadat?",
+      "id": "Apa dorongan sebenar bagi orang yang memiliki sifat ihsan dalam melaksanakan ibadah?",
+      "en": "What is the true motivation of a person who has ihsan when performing an act of worship?"
+    },
+    "opts": {
+      "my": [
+        "Mendapat pujian masyarakat dan kemasyhuran diri",
+        "Mengejar harta kekayaan serta pangkat dalam kerjaya",
+        "Memperoleh keredaan Allah SWT semata-mata dengan penuh ikhlas tanpa tujuan peribadi",
+        "Menunjuk-nunjuk kealiman diri kepada orang lain"
+      ],
+      "id": [
+        "Mendapat pujian masyarakat dan kemasyhuran",
+        "Mengejar harta dan jabatan dalam karier",
+        "Memperoleh ridha Allah SWT semata-mata dengan penuh keikhlasan tanpa tujuan pribadi",
+        "Memamerkan keilmuan diri kepada orang lain"
+      ],
+      "en": [
+        "Gaining people’s praise and fame",
+        "Chasing wealth and status in one’s career",
+        "Seeking Allah’s pleasure alone, sincerely, with no personal aim",
+        "Showing off one’s knowledge to others"
+      ]
+    },
+    "ans": 2,
+    "why": {
+      "my": "Orang yang berihsan beribadat semata-mata untuk mendapat keredaan Allah SWT dengan penuh ikhlas, bukan untuk harta, pangkat, kemasyhuran, atau menunjuk-nunjuk.",
+      "id": "Orang yang berihsan beribadah semata-mata untuk meraih ridha Allah SWT dengan penuh keikhlasan, bukan untuk harta, jabatan, popularitas, atau pamer.",
+      "en": "A person of ihsan worships purely to earn Allah SWT’s pleasure, with sincerity, and not for wealth, status, fame, or showing off."
+    },
+    "src": {
+      "my": "Topik 1.1.3 Pengertian Ihsan",
+      "id": "Topik 1.1.3 Pengertian Ihsan",
+      "en": "Topic 1.1.3 Meaning of Ihsan"
+    }
+  },
+  {
+    "q": {
+      "my": "Ihsan merupakan kualiti manifestasi Islam dalam diri seseorang. Apakah dua aspek yang digunakan untuk mengukur kualiti tersebut?",
+      "id": "Ihsan adalah kualitas perwujudan Islam dalam diri seseorang. Apa dua aspek yang digunakan untuk mengukur kualitas itu?",
+      "en": "Ihsan is the quality of Islam as manifested in a person. What two aspects are used to measure that quality?"
+    },
+    "opts": {
+      "my": [
+        "Kekayaan harta yang diinfakkan dan bilangan ibadat sunat",
+        "Sejauh mana ibadat itu menepati syariat dan sejauh mana keikhlasan dalam jiwa pelakunya",
+        "Ketinggian jawatan agama dan kepetahan seseorang berhujah",
+        "Tempoh masa memeluk Islam dan kekerapan menunaikan haji"
+      ],
+      "id": [
+        "Jumlah harta yang diinfakkan dan banyaknya ibadah sunnah",
+        "Sejauh mana ibadah itu sesuai syariat dan sejauh mana keikhlasan dalam jiwa pelakunya",
+        "Tingginya jabatan agama dan kefasihan berargumen",
+        "Lamanya memeluk Islam dan seringnya menunaikan haji"
+      ],
+      "en": [
+        "The amount of wealth given in charity and the number of voluntary acts of worship",
+        "How closely the worship follows shariah and how sincere the heart of the doer is",
+        "The height of one’s religious office and eloquence in argument",
+        "How long one has been Muslim and how often one performs Hajj"
+      ]
+    },
+    "ans": 1,
+    "why": {
+      "my": "Bahagian 1.3 menyatakan kualiti manifestasi ihsan boleh diukur dari dua aspek: sejauh mana ibadat menepati syariat, dan sejauh mana keikhlasan dalam jiwa pelakunya.",
+      "id": "Bagian 1.3 menyatakan kualitas perwujudan ihsan dapat diukur dari dua aspek: sejauh mana ibadah sesuai syariat, dan sejauh mana keikhlasan dalam jiwa pelakunya.",
+      "en": "Section 1.3 states that the quality of ihsan can be measured by two aspects: how closely worship follows shariah, and how sincere the doer’s heart is."
+    },
+    "src": {
+      "my": "Topik 1.3 Perbandingan Konsep",
+      "id": "Topik 1.3 Perbandingan Konsep",
+      "en": "Topic 1.3 Comparison of Concepts"
+    }
+  },
+  {
+    "q": {
+      "my": "Apakah maksud pernyataan ulama bahawa “semua Mukmin itu Muslim dan tidak semua Muslim itu Mukmin” menurut Nuh ‘Ali Salman (2004)?",
+      "id": "Apa makna pernyataan ulama bahwa “setiap Mukmin adalah Muslim, dan tidak setiap Muslim adalah Mukmin” menurut Nuh ‘Ali Salman (2004)?",
+      "en": "What does the scholars’ statement “every believer is a Muslim, but not every Muslim is a believer” mean according to Nuh ‘Ali Salman (2004)?"
+    },
+    "opts": {
+      "my": [
+        "Setiap orang Mukmin pasti terdiri daripada orang Muslim, tetapi tidak semua Muslim mencapai tahap iman yang lengkap dan sempurna",
+        "Orang Islam tidak perlu beriman selagi mereka menunaikan solat lima waktu",
+        "Golongan Muslim dan golongan Mukmin merupakan dua kelompok agama yang berbeza",
+        "Seseorang boleh menjadi Mukmin terlebih dahulu sebelum mengucapkan syahadah"
+      ],
+      "id": [
+        "Setiap Mukmin pasti Muslim, tetapi tidak setiap Muslim mencapai iman yang lengkap dan sempurna",
+        "Orang Islam tidak perlu beriman selama sudah salat lima waktu",
+        "Muslim dan Mukmin adalah dua kelompok agama yang berbeda",
+        "Seseorang bisa menjadi Mukmin sebelum mengucapkan syahadat"
+      ],
+      "en": [
+        "Every believer is necessarily a Muslim, but not every Muslim reaches complete and perfect faith",
+        "A Muslim need not have faith as long as they pray five times a day",
+        "Muslims and believers are two different religious groups",
+        "A person can become a believer before pronouncing the shahadah"
+      ]
+    },
+    "ans": 0,
+    "why": {
+      "my": "Semua ulama bersepakat bahawa semua Mukmin itu Muslim, namun tidak semua Muslim itu Mukmin dengan maksud memiliki iman yang lengkap dan sempurna.",
+      "id": "Para ulama sepakat bahwa setiap Mukmin adalah Muslim, namun tidak setiap Muslim adalah Mukmin dalam arti memiliki iman yang lengkap dan sempurna.",
+      "en": "Scholars agree that every believer is a Muslim, but not every Muslim is a believer in the sense of possessing complete and perfect faith."
+    },
+    "src": {
+      "my": "Topik 1.2 & Nuh ‘Ali Salman (2004)",
+      "id": "Topik 1.2 & Nuh ‘Ali Salman (2004)",
+      "en": "Topic 1.2 & Nuh ‘Ali Salman (2004)"
+    }
+  },
+  {
+    "q": {
+      "my": "Dalam Surah al-Hujurat (49:14), Allah SWT menegah orang-orang Arab Badwi yang baru memeluk Islam daripada mendakwa “Kami telah beriman”. Apakah yang diperintahkan kepada mereka untuk diucapkan?",
+      "id": "Dalam Surah al-Hujurat (49:14), Allah SWT melarang orang-orang Arab Badui yang baru masuk Islam dari mengklaim “Kami telah beriman”. Apa yang diperintahkan kepada mereka untuk diucapkan?",
+      "en": "In Surah al-Hujurat (49:14), Allah SWT forbids newly converted Bedouin Arabs from claiming “We have believed”. What were they instructed to say instead?"
+    },
+    "opts": {
+      "my": [
+        "Katakanlah “Kami telah mencapai ihsan”",
+        "Katakanlah “Kami telah berjihad di jalan Allah”",
+        "Jangan berkata apa-apa sehingga selesai menunaikan zakat",
+        "Katakanlah “Kami telah Islam (tunduk menyerah diri)” sementara iman belum meresap ke dalam hati"
+      ],
+      "id": [
+        "Katakanlah “Kami telah mencapai ihsan”",
+        "Katakanlah “Kami telah berjihad di jalan Allah”",
+        "Jangan berkata apa pun sampai selesai menunaikan zakat",
+        "Katakanlah “Kami telah Islam (berserah diri)” selagi iman belum meresap ke dalam hati"
+      ],
+      "en": [
+        "Say “We have attained ihsan”",
+        "Say “We have striven in the way of Allah”",
+        "Say nothing until they have paid zakat",
+        "Say “We have submitted (Islam)” while faith has not yet settled in the heart"
+      ]
+    },
+    "ans": 3,
+    "why": {
+      "my": "Surah al-Hujurat ayat 14 melarang mereka mendakwa sudah beriman sebelum iman meresap ke dalam hati, lalu menyuruh mereka berkata “kami telah Islam”, iaitu tunduk menyerah diri secara zahir.",
+      "id": "Surah al-Hujurat ayat 14 melarang mereka mengklaim sudah beriman sebelum iman meresap ke dalam hati, dan menyuruh mereka mengatakan “kami telah Islam”, yaitu berserah diri secara lahiriah.",
+      "en": "Surah al-Hujurat, verse 14, forbids them from claiming to have faith before faith has entered their hearts, and tells them to say “we have submitted”, meaning outward submission."
+    },
+    "src": {
+      "my": "Surah al-Hujurat, 49:14",
+      "id": "Surah al-Hujurat, 49:14",
+      "en": "Surah al-Hujurat, 49:14"
+    }
+  },
+  {
+    "q": {
+      "my": "Apakah pandangan majoriti ulama mazhab Asya‘irah (pegangan majoriti umat Islam di Malaysia) tentang pengertian iman dan Islam?",
+      "id": "Apa pandangan mayoritas ulama mazhab Asy‘ariyah (mayoritas umat Islam di Malaysia) tentang makna iman dan Islam?",
+      "en": "What is the view of the majority of Ash‘ari scholars (the majority creed of Muslims in Malaysia) on the meaning of faith and Islam?"
+    },
+    "opts": {
+      "my": [
+        "Pengertian iman dan Islam adalah sama sahaja dan merujuk satu hakikat",
+        "Pengertian iman adalah berbeza dengan pengertian Islam",
+        "Pengertian iman hanya merujuk amalan fizikal tanpa melibatkan hati",
+        "Pengertian Islam menggantikan keperluan terhadap iman"
+      ],
+      "id": [
+        "Makna iman dan Islam sama saja dan merujuk satu hakikat",
+        "Makna iman berbeda dengan makna Islam",
+        "Makna iman hanya merujuk amalan fisik tanpa melibatkan hati",
+        "Makna Islam menggantikan kebutuhan terhadap iman"
+      ],
+      "en": [
+        "The meanings of faith and Islam are the same and refer to one reality",
+        "The meaning of faith is different from the meaning of Islam",
+        "The meaning of faith refers only to physical acts without involving the heart",
+        "The meaning of Islam replaces the need for faith"
+      ]
+    },
+    "ans": 1,
+    "why": {
+      "my": "Menurut Jadual 1.2, majoriti ulama mazhab Asya‘irah berpandangan bahawa pengertian iman adalah berbeza dengan pengertian Islam, dan pandangan inilah yang lebih kuat berdasarkan dalilnya.",
+      "id": "Menurut Tabel 1.2, mayoritas ulama mazhab Asy‘ariyah berpendapat bahwa makna iman berbeda dengan makna Islam, dan pendapat inilah yang lebih kuat berdasarkan dalilnya.",
+      "en": "According to Table 1.2, the majority of Ash‘ari scholars hold that the meaning of faith differs from the meaning of Islam, and this view is stronger in terms of its evidence."
+    },
+    "src": {
+      "my": "Jadual 1.2, Mazhab Asya‘irah",
+      "id": "Tabel 1.2, Mazhab Asy‘ariyah",
+      "en": "Table 1.2, Ash‘ari school"
+    }
+  },
+  {
+    "q": {
+      "my": "Bagaimanakah peristiwa kedatangan Malaikat Jibrail a.s. dalam majlis ilmu Rasulullah SAW menjadi dalil bahawa konsep iman dan Islam adalah berbeza?",
+      "id": "Bagaimana peristiwa kedatangan Malaikat Jibril a.s. dalam majelis ilmu Rasulullah SAW menjadi dalil bahwa konsep iman dan Islam berbeda?",
+      "en": "How does the incident of the Angel Jibril (Gabriel) coming to the Prophet ﷺ’s gathering show that the concepts of faith and Islam are different?"
+    },
+    "opts": {
+      "my": [
+        "Malaikat Jibrail hanya bertanya tentang ihsan dan tidak menyentuh soal Islam",
+        "Rasulullah SAW meminta para sahabat membezakan kedua-duanya melalui tulisan",
+        "Malaikat Jibrail bertanya tentang pengertian “iman” dan “Islam” dalam dua soalan yang berasingan",
+        "Malaikat Jibrail menegur sahabat yang menyamakan iman dengan ibadat haji"
+      ],
+      "id": [
+        "Malaikat Jibril hanya bertanya tentang ihsan dan tidak menyinggung soal Islam",
+        "Rasulullah SAW meminta para sahabat membedakan keduanya melalui tulisan",
+        "Malaikat Jibril bertanya tentang makna “iman” dan “Islam” dalam dua pertanyaan terpisah",
+        "Malaikat Jibril menegur sahabat yang menyamakan iman dengan ibadah haji"
+      ],
+      "en": [
+        "Jibril only asked about ihsan and did not mention Islam",
+        "The Prophet ﷺ asked the companions to distinguish the two in writing",
+        "Jibril asked about the meanings of “faith” and “Islam” in two separate questions",
+        "Jibril rebuked a companion who equated faith with Hajj"
+      ]
+    },
+    "ans": 2,
+    "why": {
+      "my": "Dalam hadis kedatangan Malaikat Jibrail a.s., baginda bertanya tentang pengertian “iman” dan “Islam” dalam dua soalan berasingan. Ini seiring dengan penggunaan kata sendi “dan” dalam Surah al-Ahzab (33:35) serta perbezaan maksud bahasanya.",
+      "id": "Dalam hadis kedatangan Malaikat Jibril a.s., beliau bertanya tentang makna “iman” dan “Islam” dalam dua pertanyaan terpisah. Hal ini sejalan dengan penggunaan kata penghubung “dan” dalam Surah al-Ahzab (33:35) serta perbedaan makna bahasanya.",
+      "en": "In the Hadith of the coming of Angel Jibril, he asked about the meanings of “faith” and “Islam” in two separate questions. This fits the use of the conjunction “and” in Surah al-Ahzab (33:35) and the difference in their linguistic meanings."
+    },
+    "src": {
+      "my": "Jadual 1.2 & Surah al-Ahzab, 33:35",
+      "id": "Tabel 1.2 & Surah al-Ahzab, 33:35",
+      "en": "Table 1.2 & Surah al-Ahzab, 33:35"
+    }
+  },
+  {
+    "q": {
+      "my": "Aliran ulama manakah yang berpendapat bahawa pengertian iman dan Islam adalah sama sahaja (merujuk satu hakikat) dengan berdalilkan Surah az-Zariyat (51:35–36) tentang keluarga Nabi Lut a.s.?",
+      "id": "Aliran ulama manakah yang berpendapat bahwa makna iman dan Islam sama (merujuk satu hakikat), dengan berdalil Surah az-Zariyat (51:35–36) tentang keluarga Nabi Luth a.s.?",
+      "en": "Which school of scholars holds that the meanings of faith and Islam are the same (referring to one reality), citing Surah adh-Dhariyat (51:35–36) about the family of Prophet Lut (Lot) a.s.?"
+    },
+    "opts": {
+      "my": [
+        "Jumhur ulama mazhab Maturidiyyah dan sebahagian ulama Asya‘irah",
+        "Semua ulama mazhab Asya‘irah secara keseluruhan",
+        "Golongan Arab Badwi dalam Surah al-Hujurat",
+        "Para sarjana moden tanpa sokongan dalil al-Quran"
+      ],
+      "id": [
+        "Mayoritas ulama mazhab Maturidiyah dan sebagian ulama Asy‘ariyah",
+        "Seluruh ulama mazhab Asy‘ariyah secara keseluruhan",
+        "Orang-orang Arab Badui dalam Surah al-Hujurat",
+        "Para cendekiawan modern tanpa dukungan dalil Al-Quran"
+      ],
+      "en": [
+        "The majority of Maturidi scholars and some Ash‘ari scholars",
+        "All Ash‘ari scholars without exception",
+        "The Bedouin Arabs in Surah al-Hujurat",
+        "Modern scholars without any Quranic evidence"
+      ]
+    },
+    "ans": 0,
+    "why": {
+      "my": "Jadual 1.2 merekodkan bahawa jumhur ulama mazhab Maturidiyyah dan sebahagian ulama Asya‘irah berpendapat iman dan Islam adalah sama, berdasarkan Surah az-Zariyat (51:35–36) yang merujuk keluarga Nabi Lut a.s. sebagai Mukmin dan Muslim.",
+      "id": "Tabel 1.2 mencatat bahwa mayoritas ulama mazhab Maturidiyah dan sebagian ulama Asy‘ariyah berpendapat iman dan Islam sama, berdasarkan Surah az-Zariyat (51:35–36) yang menyebut keluarga Nabi Luth a.s. sebagai orang beriman dan Muslim.",
+      "en": "Table 1.2 records that the majority of Maturidi scholars and some Ash‘ari scholars hold that faith and Islam are the same, based on Surah adh-Dhariyat (51:35–36), which describes the family of Prophet Lut as believers and Muslims."
+    },
+    "src": {
+      "my": "Jadual 1.2 & Surah az-Zariyat, 51:35–36",
+      "id": "Tabel 1.2 & Surah az-Zariyat, 51:35–36",
+      "en": "Table 1.2 & Surah adh-Dhariyat, 51:35–36"
+    }
+  },
+  {
+    "q": {
+      "my": "Apakah perbezaan utama antara dimensi penyerahan diri dalam konsep Islam berbanding konsep Iman?",
+      "id": "Apa perbedaan utama dimensi penyerahan diri dalam konsep Islam dibanding konsep iman?",
+      "en": "What is the main difference in the dimension of submission between the concept of Islam and the concept of faith?"
+    },
+    "opts": {
+      "my": [
+        "Islam ialah penyerahan secara batin, manakala iman ialah amalan secara zahir",
+        "Islam berkait dengan penyerahan diri secara zahir, manakala iman merujuk ketundukan dan penyerahan secara batin menerusi hati sanubari",
+        "Kedua-duanya hanya berlaku dalam hati tanpa sebarang kesan amalan praktikal",
+        "Islam hanya melibatkan ibadat harta, manakala iman hanya melibatkan ucapan lisan"
+      ],
+      "id": [
+        "Islam adalah penyerahan batin, sedangkan iman adalah amalan lahiriah",
+        "Islam berkaitan penyerahan diri secara lahiriah, sedangkan iman merujuk ketundukan dan penyerahan batin melalui hati",
+        "Keduanya hanya terjadi dalam hati tanpa dampak amal praktis",
+        "Islam hanya melibatkan ibadah harta, sedangkan iman hanya melibatkan ucapan lisan"
+      ],
+      "en": [
+        "Islam is inner submission, while faith is outward practice",
+        "Islam relates to outward submission, while faith refers to inner submission and surrender through the heart",
+        "Both happen only in the heart, with no practical effect",
+        "Islam involves only wealth-based worship, while faith involves only spoken words"
+      ]
+    },
+    "ans": 1,
+    "why": {
+      "my": "Islam berkait dengan penyerahan diri secara zahir (syahadah, solat, zakat, haji), manakala iman merujuk ketundukan secara batin menerusi hati sanubari. Ringkasnya, Islam ialah buah daripada iman.",
+      "id": "Islam berkaitan penyerahan diri secara lahiriah (syahadat, salat, zakat, haji), sedangkan iman merujuk ketundukan batin melalui hati. Singkatnya, Islam adalah buah dari iman.",
+      "en": "Islam relates to outward submission (shahadah, prayer, zakat, Hajj), while faith refers to inner submission through the heart. In short, Islam is the fruit of faith."
+    },
+    "src": {
+      "my": "Topik 1.3 & Rumusan",
+      "id": "Topik 1.3 & Rumusan",
+      "en": "Topic 1.3 & Summary"
+    }
+  },
+  {
+    "q": {
+      "my": "Menurut Bahagian 1.3, apakah bukti penting yang menzahirkan keislaman seseorang secara zahir?",
+      "id": "Menurut Bagian 1.3, apa bukti penting yang menampakkan keislaman seseorang secara lahiriah?",
+      "en": "According to Section 1.3, what is the key outward evidence of a person’s Islam?"
+    },
+    "opts": {
+      "my": [
+        "Menulis risalah berkaitan ilmu akidah",
+        "Memencilkan diri daripada urusan masyarakat",
+        "Mengaku dirinya telah mencapai tahap ihsan yang sempurna",
+        "Mengucapkan dua kalimah syahadah"
+      ],
+      "id": [
+        "Menulis risalah tentang ilmu akidah",
+        "Menyendiri dari urusan masyarakat",
+        "Mengaku telah mencapai tingkat ihsan yang sempurna",
+        "Mengucapkan dua kalimat syahadat"
+      ],
+      "en": [
+        "Writing treatises on the science of creed",
+        "Withdrawing from community affairs",
+        "Claiming to have reached perfect ihsan",
+        "Pronouncing the two testimonies of faith (shahadah)"
+      ]
+    },
+    "ans": 3,
+    "why": {
+      "my": "Bahagian 1.3 menyatakan bahawa ucapan dua kalimah syahadah ialah bukti penting keislaman seseorang secara zahir, diikuti amalan seperti solat, zakat, dan haji.",
+      "id": "Bagian 1.3 menyatakan bahwa mengucapkan dua kalimat syahadat adalah bukti penting keislaman seseorang secara lahiriah, diikuti amalan seperti salat, zakat, dan haji.",
+      "en": "Section 1.3 states that pronouncing the two testimonies is the key outward proof of a person’s Islam, followed by practices such as prayer, zakat, and Hajj."
+    },
+    "src": {
+      "my": "Topik 1.3(a)",
+      "id": "Topik 1.3(a)",
+      "en": "Topic 1.3(a)"
+    }
+  },
+  {
+    "q": {
+      "my": "Dalam hadis riwayat Bukhari, apabila seseorang mengucap syahadah, bersolat seperti solat umat Islam, menghadap kiblat, dan makan sembelihan umat Islam, apakah kesan hukumnya di dunia?",
+      "id": "Dalam hadis riwayat Bukhari, jika seseorang mengucapkan syahadat, salat seperti salatnya kaum Muslimin, menghadap kiblat, dan memakan sembelihan kaum Muslimin, apa konsekuensi hukumnya di dunia?",
+      "en": "In the Hadith narrated by Bukhari, if a person pronounces the shahadah, prays as Muslims do, faces the qiblah, and eats Muslim-slaughtered meat, what is the legal consequence in this world?"
+    },
+    "opts": {
+      "my": [
+        "Mereka terus dianggap memiliki iman batin yang sempurna tanpa sebarang hisab",
+        "Harta mereka perlu dibahagikan sama rata kepada masyarakat setempat",
+        "Darah dan harta mereka diharamkan melainkan dengan haknya, dan hitungan amalan terserah kepada Allah SWT",
+        "Mereka dikecualikan daripada kewajipan zakat dan ibadat haji"
+      ],
+      "id": [
+        "Mereka langsung dianggap memiliki iman batin yang sempurna tanpa hisab",
+        "Harta mereka harus dibagi rata kepada masyarakat setempat",
+        "Darah dan harta mereka haram diganggu kecuali dengan haknya, dan perhitungan amalnya diserahkan kepada Allah SWT",
+        "Mereka dibebaskan dari kewajiban zakat dan haji"
+      ],
+      "en": [
+        "They are immediately regarded as having perfect inner faith, with no reckoning",
+        "Their wealth must be divided equally among the local community",
+        "Their blood and property are protected, except by right, and the reckoning of their deeds is left to Allah SWT",
+        "They are exempt from the obligations of zakat and Hajj"
+      ]
+    },
+    "ans": 2,
+    "why": {
+      "my": "Hadis riwayat Bukhari menjelaskan bahawa apabila mereka melakukan tanda-tanda zahir Islam tersebut, darah dan harta mereka diharamkan daripada dicerobohi melainkan dengan haknya, manakala hitungan amalan mereka terserah kepada Allah SWT.",
+      "id": "Hadis riwayat Bukhari menjelaskan bahwa ketika mereka melakukan tanda-tanda lahiriah Islam tersebut, darah dan harta mereka dilindungi dari gangguan kecuali dengan haknya, sedangkan perhitungan amal mereka diserahkan kepada Allah SWT.",
+      "en": "The Hadith narrated by Bukhari explains that when they display these outward signs of Islam, their blood and property are protected from violation except by right, while the reckoning of their deeds rests with Allah SWT."
+    },
+    "src": {
+      "my": "Hadis riwayat Bukhari",
+      "id": "Hadis riwayat Bukhari",
+      "en": "Hadith narrated by Bukhari"
+    }
+  },
+  {
+    "q": {
+      "my": "Berdasarkan kesimpulan Zakaria Stapa dan Mohamed Asin Dolah (2001), daripada sumber manakah kefahaman minda dan ilmu yang mantap bagi iman atau akidah wajib diperoleh?",
+      "id": "Berdasarkan kesimpulan Zakaria Stapa dan Mohamed Asin Dolah (2001), dari sumber manakah pemahaman akal dan ilmu yang kokoh bagi iman atau akidah wajib diperoleh?",
+      "en": "Based on the conclusion of Zakaria Stapa and Mohamed Asin Dolah (2001), from which source must the firm understanding and knowledge of faith or ‘aqidah be obtained?"
+    },
+    "opts": {
+      "my": [
+        "Sumber yang sahih, iaitu daripada wahyu Allah SWT",
+        "Pengalaman peribadi dan mimpi individu semata-mata",
+        "Andaian akal tanpa berpandukan nas al-Quran dan hadis",
+        "Adat resam turun-temurun yang tidak pernah disemak"
+      ],
+      "id": [
+        "Sumber yang sahih, yaitu wahyu Allah SWT",
+        "Pengalaman pribadi dan mimpi semata",
+        "Dugaan akal tanpa berpedoman nas Al-Quran dan hadis",
+        "Adat istiadat turun-temurun yang tidak pernah diperiksa"
+      ],
+      "en": [
+        "A reliable source, namely the revelation of Allah SWT",
+        "Personal experience and dreams alone",
+        "Speculation of reason without guidance from the Quran and Hadith",
+        "Inherited customs that have never been examined"
+      ]
+    },
+    "ans": 0,
+    "why": {
+      "my": "Ciri pertama iman atau akidah menurut Zakaria Stapa dan Mohamed Asin Dolah (2001) ialah kepercayaan dan keyakinan mestilah berasaskan kefahaman minda dan ilmu yang mantap daripada sumber yang sahih, iaitu wahyu Allah SWT.",
+      "id": "Ciri pertama iman atau akidah menurut Zakaria Stapa dan Mohamed Asin Dolah (2001) adalah keyakinan harus berlandaskan pemahaman akal dan ilmu yang kokoh dari sumber yang sahih, yaitu wahyu Allah SWT.",
+      "en": "The first characteristic of faith or ‘aqidah according to Zakaria Stapa and Mohamed Asin Dolah (2001) is that belief must rest on a firm understanding and knowledge from a reliable source, namely the revelation of Allah SWT."
+    },
+    "src": {
+      "my": "Zakaria Stapa & Mohamed Asin Dolah (2001)",
+      "id": "Zakaria Stapa & Mohamed Asin Dolah (2001)",
+      "en": "Zakaria Stapa & Mohamed Asin Dolah (2001)"
+    }
+  },
+  {
+    "q": {
+      "my": "Surah al-Hujurat (49:15) menjadi dalil kepada keteguhan iman dan kesannya terhadap amalan. Apakah sifat orang beriman yang benar menurut ayat tersebut?",
+      "id": "Surah al-Hujurat (49:15) menjadi dalil keteguhan iman dan pengaruhnya terhadap amal. Apa sifat orang beriman yang benar menurut ayat tersebut?",
+      "en": "Surah al-Hujurat (49:15) is evidence for the firmness of faith and its effect on action. According to that verse, what are the characteristics of true believers?"
+    },
+    "opts": {
+      "my": [
+        "Banyak berdebat tentang falsafah tanpa mengamalkan suruhan agama",
+        "Beriman kepada Allah dan rasul-Nya, kemudian tidak ragu-ragu serta berjihad dengan harta dan jiwa raga pada jalan Allah",
+        "Menunaikan solat secara sembunyi dan menjauhkan diri daripada kerja kemasyarakatan",
+        "Mengumpulkan harta kekayaan tanpa sebarang pengorbanan"
+      ],
+      "id": [
+        "Banyak berdebat tentang filsafat tanpa mengamalkan perintah agama",
+        "Beriman kepada Allah dan rasul-Nya, kemudian tidak ragu serta berjihad dengan harta dan jiwa di jalan Allah",
+        "Salat secara sembunyi dan menjauhkan diri dari kegiatan masyarakat",
+        "Mengumpulkan harta tanpa pengorbanan apa pun"
+      ],
+      "en": [
+        "Arguing much about philosophy without practising religious duties",
+        "Believing in Allah and His Messenger, then having no doubt, and striving with their wealth and their lives in the way of Allah",
+        "Praying in secret and keeping away from community work",
+        "Accumulating wealth without any sacrifice"
+      ]
+    },
+    "ans": 1,
+    "why": {
+      "my": "Surah al-Hujurat ayat 15 menegaskan bahawa orang-orang beriman yang benar ialah mereka yang beriman kepada Allah dan rasul-Nya, tidak ragu-ragu, serta berjihad dengan harta dan jiwa raga pada jalan Allah.",
+      "id": "Surah al-Hujurat ayat 15 menegaskan bahwa orang-orang beriman yang benar adalah mereka yang beriman kepada Allah dan rasul-Nya, tidak ragu, serta berjihad dengan harta dan jiwa di jalan Allah.",
+      "en": "Surah al-Hujurat, verse 15, confirms that true believers are those who believe in Allah and His Messenger, have no doubt, and strive with their wealth and their lives in the way of Allah."
+    },
+    "src": {
+      "my": "Surah al-Hujurat, 49:15",
+      "id": "Surah al-Hujurat, 49:15",
+      "en": "Surah al-Hujurat, 49:15"
+    }
+  },
+  {
+    "q": {
+      "my": "Dalam rumusan perbandingan antara Iman, Islam, dan Ihsan, bagaimanakah ketiga-tiga istilah ini diwakili dan digandingkan antara satu sama lain?",
+      "id": "Dalam rumusan perbandingan antara iman, Islam, dan ihsan, bagaimana ketiga istilah ini diwakili dan dihubungkan satu sama lain?",
+      "en": "In the summary comparing faith, Islam and ihsan, how are these three terms represented and related to one another?"
+    },
+    "opts": {
+      "my": [
+        "Iman diwakili syariat, Islam diwakili akhlak, dan Ihsan diwakili akidah secara berasingan",
+        "Ketiga-tiganya boleh dipilih salah satu sahaja mengikut kemampuan individu",
+        "Ihsan menggantikan keperluan terhadap syariat apabila iman seseorang sudah kukuh",
+        "Iman diwakili akidah, Islam diwakili syariat, dan Ihsan diwakili akhlak — saling lengkap-melengkapi bagaikan ikatan antara premis dengan kesimpulan"
+      ],
+      "id": [
+        "Iman diwakili syariat, Islam diwakili akhlak, dan ihsan diwakili akidah secara terpisah",
+        "Salah satu dari ketiganya boleh dipilih sesuai kemampuan individu",
+        "Ihsan menggantikan kewajiban syariat apabila iman seseorang sudah kuat",
+        "Iman diwakili akidah, Islam diwakili syariat, dan ihsan diwakili akhlak — saling melengkapi seperti hubungan antara premis dan kesimpulan"
+      ],
+      "en": [
+        "Faith is represented by shariah, Islam by ethics, and ihsan by creed, each separately",
+        "Any one of the three may be chosen according to the individual’s ability",
+        "Ihsan replaces the need for shariah once a person’s faith is strong",
+        "Faith is represented by ‘aqidah, Islam by shariah, and ihsan by akhlaq — each completing the others, like the link between a premise and its conclusion"
+      ]
+    },
+    "ans": 3,
+    "why": {
+      "my": "Bahagian 1.3 merumuskan bahawa iman yang diwakili akidah, Islam yang diwakili syariat, dan ihsan yang diwakili akhlak adalah saling lengkap-melengkapi antara satu sama lain, bagaikan ikatan antara premis dengan kesimpulan.",
+      "id": "Bagian 1.3 menyimpulkan bahwa iman yang diwakili akidah, Islam yang diwakili syariat, dan ihsan yang diwakili akhlak saling melengkapi satu sama lain, seperti hubungan antara premis dan kesimpulan.",
+      "en": "Section 1.3 concludes that faith, represented by ‘aqidah, Islam, represented by shariah, and ihsan, represented by akhlaq, complete one another, like the link between a premise and its conclusion."
+    },
+    "src": {
+      "my": "Topik 1.3 & Rumusan Topik 1",
+      "id": "Topik 1.3 & Rumusan Topik 1",
+      "en": "Topic 1.3 & Topic 1 Summary"
+    }
+  }
+];
+
+        // Semester 1: Kursus Akidah (Fakulti Pengajian Islam). Only live course for now.
         const lessons = [
+            { id: 'f3-akidah', fac: 'f3', facLabel: { my: 'Fakulti 03', id: 'Fakultas 03', en: 'Faculty 03' }, lecturer: 'Madrasah I AM',
+              title: { my: 'Kursus Akidah', id: 'Kursus Akidah', en: 'Aqidah Course' },
+              desc: { my: 'Kursus Akidah Semester 1: Rukun Iman, Tauhid, dan asas keyakinan ahli sunnah untuk semua pelajar & mualaf.', id: 'Kursus Akidah Semester 1: Rukun Iman, Tauhid, dan dasar keyakinan bagi pelajar & mualaf.', en: 'Semester 1 Aqidah course: Pillars of Faith, Tawhid, and core creed for all learners & reverts.' },
+              quiz: { pass: 70, items: AKIDAH_QUIZ_ITEMS } }
+        ];
+
+        // Quiz wording per language
+        const quizT = {
+            my: { shareText: 'Kongsikan pengalaman pembelajaran dan keputusan kuiz anda di ruangan komen video YouTube ini:', shareLink: 'Buka video di YouTube', qLabel: 'Soalan', next: 'Seterusnya', finish: 'Lihat Keputusan', retry: 'Cuba Semula', right: 'Betul!', wrong: 'Kurang tepat. Jawapan yang betul ditanda hijau.', result: 'Keputusan Kuiz', score: 'Skor', pass: 'Tahniah! Anda lulus dan modul ini telah ditandakan selesai.', fail: 'Belum cukup markah untuk lulus. Ulang kaji kursus dan cuba lagi.' },
+            id: { shareText: 'Bagikan pengalaman belajar dan hasil kuis Anda di kolom komentar video YouTube ini:', shareLink: 'Buka video di YouTube', qLabel: 'Soal', next: 'Berikutnya', finish: 'Lihat Hasil', retry: 'Coba Lagi', right: 'Benar!', wrong: 'Kurang tepat. Jawaban yang benar ditandai hijau.', result: 'Hasil Kuis', score: 'Skor', pass: 'Selamat! Anda lulus dan modul ini telah ditandai selesai.', fail: 'Skor belum mencukupi untuk lulus. Pelajari ulang kursus dan coba lagi.' },
+            en: { shareText: 'Share your learning experience and quiz result in the comments on this YouTube video:', shareLink: 'Open the video on YouTube', qLabel: 'Question', next: 'Next', finish: 'See Result', retry: 'Try Again', right: 'Correct!', wrong: 'Not quite. The correct answer is shown in green.', result: 'Quiz Result', score: 'Score', pass: 'Well done! You passed and this module is marked complete.', fail: 'Not enough to pass yet. Review the course and try again.' }
+        };
+        let quizState = null;
+
+        // Archived catalogue (not shown; kept for later semesters)
+        const archivedLessons = [
             // Faculty 1: Body & Brain (ANS)
             { id: 'f1-1', fac: 'f1', facLabel: { my: 'Fakulti 01', id: 'Fakultas 01', en: 'Faculty 01' }, lecturer: 'Ustaz Solihin',
               title: { my: 'Pengenalan Sistem Saraf Autonomik (ANS)', id: 'Pengenalan Sistem Saraf Otonom (ANS)', en: 'Intro to Autonomic Nervous System (ANS)' },
@@ -597,7 +1645,7 @@
         let currentLang = localStorage.getItem('miam_locked_lang') || 'my';
         let lockedLang = localStorage.getItem('miam_locked_lang') || null;
         let currentFaculty = 'f3';
-        let activeLessonId = 'f3-1';
+        let activeLessonId = 'f3-akidah';
         let completedIds = JSON.parse(localStorage.getItem('miam_completed_lessons') || '[]');
         let quizLogs = JSON.parse(localStorage.getItem('miam_quiz_logs') || '[]');
         const sessionStartTime = new Date();
@@ -681,11 +1729,17 @@
             activeFacBadge.textContent = lesson.facLabel[currentLang];
             activeLecturer.textContent = lesson.lecturer;
             activeTitle.textContent = lesson.title[currentLang];
-            activeDesc.textContent = lesson.desc[currentLang];
-
             const v = videoByLang[currentLang];
-            if (iframeEl.src !== v.embed) iframeEl.src = v.embed;
-            ytLinkEl.href = v.link;
+            const noVideoNote = { my: ' Video Bahasa Inggeris akan datang.', id: ' Video Bahasa Inggris akan segera hadir.', en: ' The English video is coming soon.' };
+            activeDesc.textContent = lesson.desc[currentLang] + (v ? '' : noVideoNote[currentLang]);
+            if (v) {
+                if (iframeEl.src !== v.embed) iframeEl.src = v.embed;
+                ytLinkEl.href = v.link;
+                ytLinkEl.classList.remove('hidden');
+            } else {
+                iframeEl.removeAttribute('src');
+                ytLinkEl.classList.add('hidden');
+            }
 
             const isDone = completedIds.includes(lesson.id);
             btnComplete.classList.toggle('bg-emeraldDeep', isDone);
@@ -703,47 +1757,148 @@
                 bestScoreBadge.textContent = best !== null ? `Skor Terbaik: ${best}%` : 'Skor Terbaik: -';
             }
 
-            quizQuestion.textContent = lesson.quiz.q[currentLang];
+            startQuiz(lesson);
+        }
+
+        const quizProgress = document.getElementById('quiz-progress');
+        const quizNav = document.getElementById('quiz-nav');
+        const quizNext = document.getElementById('quiz-next');
+        const quizShare = document.getElementById('quiz-share');
+        const quizWhy = document.getElementById('quiz-why');
+        const quizShareText = document.getElementById('quiz-share-text');
+        const quizShareLink = document.getElementById('quiz-share-link');
+
+        function startQuiz(lesson) {
+            quizState = { lesson, i: 0, correct: 0, answered: false };
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const qt = quizT[currentLang];
+            const { lesson, i } = quizState;
+            const items = lesson.quiz.items;
+            const item = items[i];
+            quizProgress.textContent = `${qt.qLabel} ${i + 1} / ${items.length}`;
+            quizQuestion.textContent = item.q[currentLang];
             quizFeedback.classList.add('hidden');
+            quizNav.classList.add('hidden');
+            quizShare.classList.add('hidden');
+            quizWhy.classList.add('hidden');
             quizOptions.innerHTML = '';
-            lesson.quiz.opts[currentLang].forEach((optText, idx) => {
+            item.opts[currentLang].forEach((optText, idx) => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = 'w-full text-left px-4 py-3 rounded-xl border-2 border-emeraldDeep/15 bg-creamSoft/40 hover:border-goldWarm text-sm font-medium text-charcoal transition cursor-pointer';
+                btn.className = 'quiz-opt w-full text-left px-4 py-3 rounded-xl border-2 border-emeraldDeep/15 bg-creamSoft/40 hover:border-goldWarm text-sm font-medium text-charcoal transition cursor-pointer';
                 btn.textContent = optText;
-                btn.addEventListener('click', () => {
-                    const correct = idx === lesson.quiz.ans;
-                    const attemptNum = quizLogs.filter(l => l.lessonId === lesson.id).length + 1;
-                    quizLogs.unshift({
-                        lessonId: lesson.id,
-                        topic: lesson.title[currentLang],
-                        attempt: attemptNum,
-                        score: correct ? 100 : 0,
-                        passed: correct,
-                        time: formatDateTime(new Date()),
-                        feedback: correct ? 'Cemerlang — Lulus' : 'Ulang kaji & cuba lagi'
-                    });
-                    renderQuizHistory();
-                    MIAM.addQuizLog(lesson.id, correct ? 100 : 0).catch(err => console.error(err));
-
-                    quizFeedback.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200', 'bg-red-50', 'text-red-900', 'border-red-200');
-                    if (correct) {
-                        quizFeedback.classList.add('bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200');
-                        quizFeedback.textContent = t.quizCorrect;
-                        if (!completedIds.includes(lesson.id)) {
-                            completedIds.push(lesson.id);
-                            MIAM.setComplete(lesson.id, true).catch(err => console.error(err));
-                            saveProgress();
-                        }
-                    } else {
-                        quizFeedback.classList.add('bg-red-50', 'text-red-900', 'border', 'border-red-200');
-                        quizFeedback.textContent = t.quizWrong;
-                    }
-                    renderActiveLesson();
-                    renderLessonList();
-                });
+                btn.addEventListener('click', () => answerQuiz(idx));
                 quizOptions.appendChild(btn);
             });
+        }
+
+        function answerQuiz(idx) {
+            if (!quizState || quizState.answered) return;
+            const qt = quizT[currentLang];
+            const { lesson, i } = quizState;
+            const items = lesson.quiz.items;
+            const item = items[i];
+            quizState.answered = true;
+            const correct = idx === item.ans;
+            if (correct) quizState.correct++;
+
+            Array.from(quizOptions.children).forEach((b, k) => {
+                b.disabled = true;
+                b.classList.add('cursor-default');
+                if (k === item.ans) b.classList.add('border-emerald-500', 'bg-emerald-50');
+                else if (k === idx && !correct) b.classList.add('border-red-400', 'bg-red-50');
+            });
+
+            quizFeedback.className = 'rounded-xl p-3.5 text-xs sm:text-sm font-medium leading-relaxed ' +
+                (correct ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-red-50 text-red-900 border border-red-200');
+            quizFeedback.textContent = correct ? qt.right : qt.wrong;
+            if (item.why) {
+                quizWhy.innerHTML = '';
+                const whyText = document.createElement('p');
+                whyText.textContent = item.why[currentLang];
+                const srcText = document.createElement('p');
+                srcText.className = 'mt-1.5 font-bold text-emeraldDeep';
+                srcText.textContent = item.src[currentLang];
+                quizWhy.append(whyText, srcText);
+                quizWhy.classList.remove('hidden');
+            }
+            quizNext.textContent = i + 1 < items.length ? qt.next : qt.finish;
+            quizNav.classList.remove('hidden');
+        }
+
+        quizNext.addEventListener('click', () => {
+            if (!quizState) return;
+            const qt = quizT[currentLang];
+            const { lesson, i } = quizState;
+            if (quizNext.dataset.mode === 'retry') { startQuiz(lesson); quizNext.dataset.mode = ''; return; }
+            if (i + 1 < lesson.quiz.items.length) {
+                quizState.i++;
+                quizState.answered = false;
+                renderQuizQuestion();
+            } else {
+                finishQuiz();
+            }
+        });
+
+        function finishQuiz() {
+            const qt = quizT[currentLang];
+            const { lesson, correct } = quizState;
+            const total = lesson.quiz.items.length;
+            const score = Math.round((correct / total) * 100);
+            const passed = score >= lesson.quiz.pass;
+
+            // Attempts are recorded until the learner first reaches the pass mark
+            const alreadyPassed = quizLogs.some(l => l.lessonId === lesson.id && l.passed);
+            if (!alreadyPassed) {
+                quizLogs.unshift({
+                    lessonId: lesson.id,
+                    topic: lesson.title[currentLang],
+                    attempt: quizLogs.filter(l => l.lessonId === lesson.id).length + 1,
+                    score,
+                    passed,
+                    time: formatDateTime(new Date()),
+                    feedback: passed ? 'Lulus' : 'Belum lulus'
+                });
+                saveQuizLogs();
+                renderQuizHistory();
+                MIAM.addQuizLog(lesson.id, score).catch(err => console.error(err));
+            }
+
+            if (passed && !completedIds.includes(lesson.id)) {
+                completedIds.push(lesson.id);
+                MIAM.setComplete(lesson.id, true).catch(err => console.error(err));
+                saveProgress();
+            }
+
+            quizProgress.textContent = qt.result;
+            quizQuestion.textContent = `${qt.score}: ${score}% (${correct} / ${total})`;
+            quizOptions.innerHTML = '';
+            quizFeedback.className = 'rounded-xl p-3.5 text-xs sm:text-sm font-medium leading-relaxed ' +
+                (passed ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-red-50 text-red-900 border border-red-200');
+            quizFeedback.textContent = passed ? qt.pass : qt.fail;
+            quizNext.textContent = qt.retry;
+            quizNext.dataset.mode = 'retry';
+            quizNav.classList.remove('hidden');
+
+            const shareVideo = videoByLang[currentLang];
+            if (shareVideo) {
+                quizShareText.textContent = qt.shareText;
+                quizShareLink.href = shareVideo.link;
+                quizShareLink.textContent = `▶ ${qt.shareLink}: ${shareVideo.link}`;
+                quizShare.classList.remove('hidden');
+            } else {
+                quizShare.classList.add('hidden');
+            }
+
+            const attemptBadge = document.getElementById('quiz-attempt-badge');
+            const bestScoreBadge = document.getElementById('quiz-best-score');
+            const logs = quizLogs.filter(l => l.lessonId === lesson.id);
+            if (attemptBadge) attemptBadge.textContent = `Ulangan Topik Ini: ${logs.length}`;
+            if (bestScoreBadge) bestScoreBadge.textContent = `Skor Terbaik: ${Math.max(...logs.map(l => l.score))}%`;
+            renderLessonList();
         }
 
         function renderLessonList() {
@@ -939,7 +2094,8 @@
         const shareToast = document.getElementById('share-toast');
         if (btnShareLesson) {
             btnShareLesson.addEventListener('click', () => {
-                const link = videoByLang[currentLang].link;
+                const link = (videoByLang[currentLang] || {}).link;
+                if (!link) return;
                 const tempInput = document.createElement('input');
                 tempInput.value = link;
                 document.body.appendChild(tempInput);
