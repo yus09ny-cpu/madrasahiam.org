@@ -1546,9 +1546,9 @@
 
         // Quiz wording per language
         const quizT = {
-            my: { shareText: 'Kongsikan pengalaman pembelajaran dan keputusan kuiz anda di ruangan komen video YouTube ini:', shareLink: 'Buka video di YouTube', qLabel: 'Soalan', next: 'Seterusnya', finish: 'Lihat Keputusan', retry: 'Cuba Semula', right: 'Betul!', wrong: 'Kurang tepat. Jawapan yang betul ditanda hijau.', result: 'Keputusan Kuiz', score: 'Skor', pass: 'Tahniah! Anda lulus dan modul ini telah ditandakan selesai.', fail: 'Belum cukup markah untuk lulus. Ulang kaji kursus dan cuba lagi.' },
-            id: { shareText: 'Bagikan pengalaman belajar dan hasil kuis Anda di kolom komentar video YouTube ini:', shareLink: 'Buka video di YouTube', qLabel: 'Soal', next: 'Berikutnya', finish: 'Lihat Hasil', retry: 'Coba Lagi', right: 'Benar!', wrong: 'Kurang tepat. Jawaban yang benar ditandai hijau.', result: 'Hasil Kuis', score: 'Skor', pass: 'Selamat! Anda lulus dan modul ini telah ditandai selesai.', fail: 'Skor belum mencukupi untuk lulus. Pelajari ulang kursus dan coba lagi.' },
-            en: { shareText: 'Share your learning experience and quiz result in the comments on this YouTube video:', shareLink: 'Open the video on YouTube', qLabel: 'Question', next: 'Next', finish: 'See Result', retry: 'Try Again', right: 'Correct!', wrong: 'Not quite. The correct answer is shown in green.', result: 'Quiz Result', score: 'Score', pass: 'Well done! You passed and this module is marked complete.', fail: 'Not enough to pass yet. Review the course and try again.' }
+            my: { locked: 'Dikunci: lulus modul sebelumnya dahulu', shareText: 'Kongsikan pengalaman pembelajaran dan keputusan kuiz anda di ruangan komen video YouTube ini:', shareLink: 'Buka video di YouTube', qLabel: 'Soalan', next: 'Seterusnya', finish: 'Lihat Keputusan', retry: 'Cuba Semula', right: 'Betul!', wrong: 'Kurang tepat. Jawapan yang betul ditanda hijau.', result: 'Keputusan Kuiz', score: 'Skor', pass: 'Tahniah! Anda lulus dan modul ini telah ditandakan selesai.', fail: 'Belum cukup markah untuk lulus. Ulang kaji kursus dan cuba lagi.' },
+            id: { locked: 'Terkunci: lulus modul sebelumnya dahulu', shareText: 'Bagikan pengalaman belajar dan hasil kuis Anda di kolom komentar video YouTube ini:', shareLink: 'Buka video di YouTube', qLabel: 'Soal', next: 'Berikutnya', finish: 'Lihat Hasil', retry: 'Coba Lagi', right: 'Benar!', wrong: 'Kurang tepat. Jawaban yang benar ditandai hijau.', result: 'Hasil Kuis', score: 'Skor', pass: 'Selamat! Anda lulus dan modul ini telah ditandai selesai.', fail: 'Skor belum mencukupi untuk lulus. Pelajari ulang kursus dan coba lagi.' },
+            en: { locked: 'Locked: pass the previous module first', shareText: 'Share your learning experience and quiz result in the comments on this YouTube video:', shareLink: 'Open the video on YouTube', qLabel: 'Question', next: 'Next', finish: 'See Result', retry: 'Try Again', right: 'Correct!', wrong: 'Not quite. The correct answer is shown in green.', result: 'Quiz Result', score: 'Score', pass: 'Well done! You passed and this module is marked complete.', fail: 'Not enough to pass yet. Review the course and try again.' }
         };
         let quizState = null;
 
@@ -1901,6 +1901,11 @@
             renderLessonList();
         }
 
+        // A lesson with `requires` stays locked until that lesson is passed
+        function isLessonLocked(lesson) {
+            return !!lesson.requires && !completedIds.includes(lesson.requires);
+        }
+
         function renderLessonList() {
             const t = uiText[currentLang];
             const filtered = currentFaculty === 'all' ? lessons : lessons.filter(l => l.fac === currentFaculty);
@@ -1910,9 +1915,11 @@
             filtered.forEach(lesson => {
                 const isActive = lesson.id === activeLessonId;
                 const isDone = completedIds.includes(lesson.id);
+                const locked = isLessonLocked(lesson);
                 const card = document.createElement('button');
                 card.type = 'button';
-                card.className = `lesson-card w-full text-left p-4 rounded-2xl border-2 flex items-start gap-3 cursor-pointer ${
+                card.disabled = locked;
+                card.className = `lesson-card w-full text-left p-4 rounded-2xl border-2 flex items-start gap-3 ${locked ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'} ${
                     isActive ? 'bg-emeraldDeep text-white border-emeraldDeep shadow-md' : 'bg-white text-charcoal border-emeraldDeep/10'
                 }`;
                 card.innerHTML = `
@@ -1926,9 +1933,11 @@
                     <div class="flex-1 min-w-0">
                         <p class="text-[10px] font-bold uppercase tracking-wider ${isActive ? 'text-goldLight' : 'text-goldWarm'}">${lesson.facLabel[currentLang]} • ${lesson.lecturer}</p>
                         <p class="text-xs sm:text-sm font-bold mt-0.5 leading-snug">${lesson.title[currentLang]}</p>
+                        ${locked ? `<p class="text-[10px] font-semibold mt-1 text-goldWarm">🔒 ${quizT[currentLang].locked}</p>` : ''}
                     </div>
                 `;
                 card.addEventListener('click', () => {
+                    if (locked) return;
                     activeLessonId = lesson.id;
                     renderActiveLesson();
                     renderLessonList();
