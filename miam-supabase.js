@@ -90,17 +90,17 @@ const MIAM = {
   /* ---------- Quiz logs ---------- */
   async loadQuizLogs() {
     const { data, error } = await sb.from('quiz_logs')
-      .select('lesson_id, score, created_at')
+      .select('lesson_id, score, created_at, lang')
       .order('created_at', { ascending: false })
       .limit(200);
     if (error) throw new Error(error.message);
     return data;
   },
 
-  async addQuizLog(lessonId, score) {
+  async addQuizLog(lessonId, score, lang) {
     const { data: u } = await sb.auth.getUser();
     const { error } = await sb.from('quiz_logs')
-      .insert({ user_id: u.user.id, lesson_id: lessonId, score });
+      .insert({ user_id: u.user.id, lesson_id: lessonId, score, lang });
     if (error) throw new Error(error.message);
   }
 };

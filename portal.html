@@ -235,24 +235,26 @@
                 <div class="bg-white rounded-3xl shadow-xl border border-goldWarm/25 p-6 sm:p-7 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-creamCard">
                         <div>
-                            <h3 class="font-serif text-xl font-bold text-emeraldDeep">Rekod Prestasi, Ulangan &amp; Maklum Balas Kuiz</h3>
-                            <p class="text-xs text-charcoal/70">Semua percubaan kuiz anda disimpan secara automatik dalam pelayar ini.</p>
+                            <h3 id="qh-title" class="font-serif text-xl font-bold text-emeraldDeep">Rekod Prestasi, Ulangan &amp; Maklum Balas Kuiz</h3>
+                            <p id="qh-sub" class="text-xs text-charcoal/70">Semua percubaan kuiz anda disimpan secara automatik dalam pelayar ini.</p>
                         </div>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-xs">
                             <thead>
                                 <tr class="bg-creamSoft text-emeraldDeep border-b border-goldWarm/25">
-                                    <th class="py-2.5 px-3 font-bold">Tarikh &amp; Masa</th>
-                                    <th class="py-2.5 px-3 font-bold">Topik</th>
-                                    <th class="py-2.5 px-3 font-bold text-center">Ulangan</th>
-                                    <th class="py-2.5 px-3 font-bold">Markah</th>
-                                    <th class="py-2.5 px-3 font-bold">Maklum Balas</th>
+                                    <th id="qh-date" class="py-2.5 px-3 font-bold">Tarikh &amp; Masa</th>
+                                    <th id="qh-topic" class="py-2.5 px-3 font-bold">Topik</th>
+                                    <th id="qh-lang" class="py-2.5 px-3 font-bold">Bahasa Kuiz</th>
+                                    <th id="qh-attempt" class="py-2.5 px-3 font-bold text-center">Ulangan</th>
+                                    <th id="qh-score" class="py-2.5 px-3 font-bold">Markah</th>
+                                    <th id="qh-grade" class="py-2.5 px-3 font-bold">Gred</th>
+                                    <th id="qh-feedback" class="py-2.5 px-3 font-bold">Maklum Balas</th>
                                 </tr>
                             </thead>
                             <tbody id="quiz-history-body" class="divide-y divide-creamCard">
                                 <tr>
-                                    <td colspan="5" class="py-4 px-3 text-center text-charcoal/50 italic">Belum ada rekod kuiz. Jawab kuiz di atas untuk mula mencatat kemajuan anda.</td>
+                                    <td id="qh-empty" colspan="7" class="py-4 px-3 text-center text-charcoal/50 italic">Belum ada rekod kuiz. Jawab kuiz di atas untuk mula mencatat kemajuan anda.</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -303,6 +305,28 @@
                     Ya, Sahkan
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- Peringatan Bahasa Setiap Kali Hadir -->
+    <div id="lang-reminder-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl border border-goldWarm/40 max-w-md w-full p-6 sm:p-7 text-center space-y-4">
+            <h3 class="font-serif text-2xl font-bold text-emeraldDeep">Pilih Bahasa Kelas Anda</h3>
+            <p class="text-sm text-charcoal/80 leading-relaxed">
+                Sila pastikan bahasa yang dipilih betul. Kuiz dan keputusan akan direkod mengikut bahasa ini.
+            </p>
+            <p class="text-xs text-charcoal/70 leading-relaxed">
+                Pastikan bahasa yang dipilih benar. Kuis dan hasil dicatat sesuai bahasa ini. · Please make sure the language is correct. Quiz results are recorded under the language you choose.
+            </p>
+            <p class="text-sm font-bold text-emeraldDeep">Bahasa semasa: <span id="lang-reminder-current">—</span></p>
+            <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-rem-lang="my" class="px-3 py-2.5 rounded-xl border border-emeraldDeep/20 text-sm font-bold text-charcoal hover:bg-creamSoft transition cursor-pointer">Melayu</button>
+                <button type="button" data-rem-lang="id" class="px-3 py-2.5 rounded-xl border border-emeraldDeep/20 text-sm font-bold text-charcoal hover:bg-creamSoft transition cursor-pointer">Indonesia</button>
+                <button type="button" data-rem-lang="en" class="px-3 py-2.5 rounded-xl border border-emeraldDeep/20 text-sm font-bold text-charcoal hover:bg-creamSoft transition cursor-pointer">English</button>
+            </div>
+            <button type="button" id="btn-rem-continue" class="w-full px-4 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldLight text-white text-sm font-bold transition cursor-pointer">
+                Teruskan · Lanjutkan · Continue
+            </button>
         </div>
     </div>
 
@@ -399,20 +423,25 @@
             try {
                 completedIds = await MIAM.loadProgress();
                 const rows = await MIAM.loadQuizLogs();
-                quizLogs = rows.map(l => {
+                // rows arrive newest first; count attempts oldest first
+                const counter = {};
+                const chrono = [...rows].reverse().map(l => {
+                    counter[l.lesson_id] = (counter[l.lesson_id] || 0) + 1;
                     const lesson = [...lessons, ...archivedLessons].find(x => x.id === l.lesson_id);
+                    const pass = lesson ? lesson.quiz.pass : 70;
                     return {
                         lessonId: l.lesson_id,
-                        topic: lesson ? lesson.title[currentLang] : l.lesson_id,
-                        attempt: 0,
+                        lang: l.lang || null,
+                        attempt: counter[l.lesson_id],
                         score: l.score,
-                        passed: l.score === 100,
-                        time: formatDateTime(new Date(l.created_at)),
-                        feedback: l.score === 100 ? 'Cemerlang — Lulus' : 'Ulang kaji & cuba lagi'
+                        passed: l.score >= pass,
+                        time: formatDateTime(new Date(l.created_at))
                     };
                 });
+                quizLogs = chrono.reverse();
             } catch (err) { console.error(err); }
             updateProgressUI(); renderActiveLesson(); renderLessonList(); renderQuizHistory();
+            showLangReminder();
         }
 
         const videoByLang = {
@@ -1827,22 +1856,54 @@
             renderQuizHistory();
         }
 
+        const LANG_NAMES = { my: 'Melayu', id: 'Indonesia', en: 'English' };
+        const GRADE_T = {
+            my: { 'A+': 'A+', 'A': 'A', 'B': 'B', pass: 'Lulus', fail: 'Ulang kaji & cuba lagi' },
+            id: { 'A+': 'A+', 'A': 'A', 'B': 'B', pass: 'Lulus', fail: 'Pelajari ulang & coba lagi' },
+            en: { 'A+': 'A+', 'A': 'A', 'B': 'B', pass: 'Pass', fail: 'Review the course and try again' }
+        };
+        const quizHistT = {
+            my: { title: 'Rekod Prestasi, Ulangan & Maklum Balas Kuiz', sub: 'Semua percubaan kuiz anda disimpan secara automatik dalam pelayar ini.', date: 'Tarikh & Masa', topic: 'Topik', lang: 'Bahasa Kuiz', attempt: 'Ulangan', score: 'Markah', grade: 'Gred', feedback: 'Maklum Balas', empty: 'Belum ada rekod kuiz. Jawab kuiz di atas untuk mula mencatat kemajuan anda.', passed: 'Lulus — modul selesai', retry: 'Tidak lulus — ulang kaji & cuba lagi' },
+            id: { title: 'Catatan Prestasi, Percobaan & Umpan Balik Kuis', sub: 'Semua percobaan kuis Anda disimpan otomatis di peramban ini.', date: 'Tanggal & Waktu', topic: 'Topik', lang: 'Bahasa Kuis', attempt: 'Percobaan', score: 'Nilai', grade: 'Predikat', feedback: 'Umpan Balik', empty: 'Belum ada catatan kuis. Jawab kuis di atas untuk mulai mencatat kemajuan Anda.', passed: 'Lulus — modul selesai', retry: 'Tidak lulus — pelajari ulang & coba lagi' },
+            en: { title: 'Quiz Results, Attempts & Feedback', sub: 'All your quiz attempts are saved automatically in this browser.', date: 'Date & Time', topic: 'Topic', lang: 'Quiz Language', attempt: 'Attempt', score: 'Score', grade: 'Grade', feedback: 'Feedback', empty: 'No quiz records yet. Answer the quiz above to start tracking your progress.', passed: 'Passed — module complete', retry: 'Not passed — review the course and try again' }
+        };
+
+        // Grade bands: A+ 95+, A 90+, B 85+, pass mark and above = Pass, below = Not yet passed
+        function gradeKey(score, pass) {
+            if (score >= 95) return 'A+';
+            if (score >= 90) return 'A';
+            if (score >= 85) return 'B';
+            return score >= pass ? 'pass' : 'fail';
+        }
+
         function renderQuizHistory() {
             const tbody = document.getElementById('quiz-history-body');
             if (!tbody) return;
+            const h = quizHistT[currentLang];
+            const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+            set('qh-title', h.title); set('qh-sub', h.sub); set('qh-date', h.date); set('qh-topic', h.topic);
+            set('qh-lang', h.lang); set('qh-attempt', h.attempt); set('qh-score', h.score); set('qh-grade', h.grade); set('qh-feedback', h.feedback);
             if (quizLogs.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" class="py-4 px-3 text-center text-charcoal/50 italic">Belum ada rekod kuiz. Jawab kuiz di atas untuk mula mencatat kemajuan anda.</td></tr>';
+                tbody.innerHTML = `<tr><td colspan="7" class="py-4 px-3 text-center text-charcoal/50 italic">${h.empty}</td></tr>`;
                 return;
             }
-            tbody.innerHTML = quizLogs.slice(0, 30).map(log => `
+            tbody.innerHTML = quizLogs.slice(0, 30).map(log => {
+                const lesson = [...lessons, ...archivedLessons].find(x => x.id === log.lessonId);
+                const topic = lesson ? lesson.title[currentLang] : log.lessonId;
+                const pass = lesson ? lesson.quiz.pass : 70;
+                const gk = gradeKey(log.score, pass);
+                const langLabel = log.lang ? LANG_NAMES[log.lang] : '—';
+                return `
                 <tr>
                     <td class="py-2.5 px-3 font-mono text-[11px] whitespace-nowrap">${log.time}</td>
-                    <td class="py-2.5 px-3 font-semibold text-emeraldDeep">${log.topic}</td>
+                    <td class="py-2.5 px-3 font-semibold text-emeraldDeep">${topic}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">${langLabel}</td>
                     <td class="py-2.5 px-3 text-center">#${log.attempt}</td>
                     <td class="py-2.5 px-3 font-bold ${log.passed ? 'text-emerald-700' : 'text-amber-700'}">${log.score}%</td>
-                    <td class="py-2.5 px-3">${log.feedback}</td>
-                </tr>
-            `).join('');
+                    <td class="py-2.5 px-3 font-bold ${log.passed ? 'text-emerald-700' : 'text-amber-700'}">${GRADE_T[currentLang][gk]}</td>
+                    <td class="py-2.5 px-3">${log.passed ? h.passed : '—'}</td>
+                </tr>`;
+            }).join('');
         }
 
         const iframeEl = document.getElementById('lesson-iframe');
@@ -2007,16 +2068,15 @@
             if (!alreadyPassed) {
                 quizLogs.unshift({
                     lessonId: lesson.id,
-                    topic: lesson.title[currentLang],
+                    lang: currentLang,
                     attempt: quizLogs.filter(l => l.lessonId === lesson.id).length + 1,
                     score,
                     passed,
-                    time: formatDateTime(new Date()),
-                    feedback: passed ? 'Lulus' : 'Belum lulus'
+                    time: formatDateTime(new Date())
                 });
                 saveQuizLogs();
                 renderQuizHistory();
-                MIAM.addQuizLog(lesson.id, score).catch(err => console.error(err));
+                MIAM.addQuizLog(lesson.id, score, currentLang).catch(err => console.error(err));
             }
 
             if (passed && !completedIds.includes(lesson.id)) {
@@ -2026,7 +2086,7 @@
             }
 
             quizProgress.textContent = qt.result;
-            quizQuestion.textContent = `${qt.score}: ${score}% (${correct} / ${total})`;
+            quizQuestion.textContent = `${qt.score}: ${score}% (${correct} / ${total}) — ${GRADE_T[currentLang][gradeKey(score, lesson.quiz.pass)]}`;
             quizOptions.innerHTML = '';
             quizFeedback.className = 'rounded-xl p-3.5 text-xs sm:text-sm font-medium leading-relaxed ' +
                 (passed ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-red-50 text-red-900 border border-red-200');
@@ -2147,6 +2207,7 @@
             updateProgressUI();
             renderActiveLesson();
             renderLessonList();
+            renderQuizHistory();
         }
 
         // Event Listeners — Pengesahan & Reset Bahasa
@@ -2269,6 +2330,35 @@
                 }
             });
         }
+
+        // Peringatan bahasa: dipaparkan setiap kali pelajar hadir (sekali setiap muat semula)
+        let langReminderShown = false;
+        function showLangReminder() {
+            if (langReminderShown) return;
+            langReminderShown = true;
+            const cur = lockedLang || currentLang;
+            const rm = document.getElementById('lang-reminder-modal');
+            const curEl = document.getElementById('lang-reminder-current');
+            if (curEl) curEl.textContent = langNames[cur];
+            rm.querySelectorAll('[data-rem-lang]').forEach(b => {
+                const on = b.dataset.remLang === cur;
+                b.classList.toggle('bg-goldWarm', on);
+                b.classList.toggle('text-emeraldDark', on);
+            });
+            rm.classList.remove('hidden');
+        }
+        document.querySelectorAll('[data-rem-lang]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const chosen = btn.dataset.remLang;
+                lockedLang = chosen;
+                localStorage.setItem('miam_locked_lang', chosen);
+                document.getElementById('lang-reminder-modal').classList.add('hidden');
+                applyLanguage(chosen);
+            });
+        });
+        document.getElementById('btn-rem-continue').addEventListener('click', () => {
+            document.getElementById('lang-reminder-modal').classList.add('hidden');
+        });
 
         // Init
         renderQuizHistory();
