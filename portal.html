@@ -1889,32 +1889,27 @@
             return score >= pass ? 'pass' : 'fail';
         }
 
-        // Video for a specific language (used by history rows, which may be in another language)
-        function logVideo(lesson, lang) {
-            if (lesson.videos) return lesson.videos[lang] || null;
-            return videoByLang[lang] || null;
-        }
-
-        function logCommentText(log, lesson, lang) {
-            const ct = COMMENT_T[lang];
-            const topic = lesson ? lesson.title[lang] : log.lessonId;
+        // Data-only WhatsApp message for one history row
+        const ROW_SHARE_T = {
+            my: { topic: 'Topik', attempt: 'Ulangan', score: 'Markah', grade: 'Gred', date: 'Tarikh' },
+            id: { topic: 'Topik', attempt: 'Percobaan', score: 'Nilai', grade: 'Predikat', date: 'Tanggal' },
+            en: { topic: 'Topic', attempt: 'Attempt', score: 'Score', grade: 'Grade', date: 'Date' }
+        };
+        function logShareText(log, lesson, lang) {
+            const r = ROW_SHARE_T[lang];
             const pass = lesson ? lesson.quiz.pass : 70;
-            return log.passed
-                ? ct.pass(topic, log.score, GRADE_T[lang][gradeKey(log.score, pass)])
-                : ct.fail(topic, log.score);
+            const topic = lesson ? lesson.title[lang] : log.lessonId;
+            const grade = GRADE_T[lang][gradeKey(log.score, pass)];
+            return [
+                `${r.topic}: ${topic}`,
+                `${r.attempt}: #${log.attempt}`,
+                `${r.score}: ${log.score}%`,
+                `${r.grade}: ${grade}`,
+                `${r.date}: ${log.time}`,
+                '',
+                'Madrasah I AM - https://madrasahiam.org'
+            ].join('\n');
         }
-
-        document.getElementById('quiz-history-body').addEventListener('click', e => {
-            const btn = e.target.closest('[data-copy-text]');
-            if (!btn) return;
-            const ta = document.getElementById('quiz-comment-template');
-            ta.value = decodeURIComponent(btn.dataset.copyText);
-            ta.select();
-            document.execCommand('copy');
-            const label = btn.textContent;
-            btn.textContent = 'Disalin!';
-            setTimeout(() => { btn.textContent = label; }, 1500);
-        });
 
         function renderQuizHistory() {
             const tbody = document.getElementById('quiz-history-body');
@@ -1934,15 +1929,8 @@
                 const gk = gradeKey(log.score, pass);
                 const langLabel = log.lang ? LANG_NAMES[log.lang] : '—';
                 const sLang = log.lang || currentLang;
-                const sVideo = lesson ? logVideo(lesson, sLang) : null;
-                const sText = logCommentText(log, lesson, sLang);
-                const waHref = sVideo ? `https://wa.me/?text=${encodeURIComponent(sText + '\n' + sVideo.link)}` : '';
-                const tgHref = sVideo ? `https://t.me/share/url?url=${encodeURIComponent(sVideo.link)}&text=${encodeURIComponent(sText)}` : '';
-                const shareCell = `<td class="py-2.5 px-3"><div class="flex flex-wrap gap-1.5">
-                        <button type="button" data-copy-text="${encodeURIComponent(sText)}" class="bg-emeraldDeep hover:bg-emeraldLight text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition cursor-pointer">Salin Komen</button>
-                        ${sVideo ? `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="bg-[#25D366] hover:bg-[#1ebe5a] text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">WhatsApp</a>
-                        <a href="${tgHref}" target="_blank" rel="noopener noreferrer" class="bg-[#229ED9] hover:bg-[#1c8bc2] text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">Telegram</a>` : ''}
-                    </div></td>`;
+                const waHref = `https://wa.me/?text=${encodeURIComponent(logShareText(log, lesson, sLang))}`;
+                const shareCell = `<td class="py-2.5 px-3"><a href="${waHref}" target="_blank" rel="noopener noreferrer" class="inline-flex bg-[#25D366] hover:bg-[#1ebe5a] text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition whitespace-nowrap">WhatsApp</a></td>`;
                 return `
                 <tr>
                     <td class="py-2.5 px-3 font-mono text-[11px] whitespace-nowrap">${log.time}</td>
