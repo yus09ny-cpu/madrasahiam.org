@@ -201,6 +201,16 @@
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
                                     <span>Salin Pautan (Share)</span>
                                 </button>
+                                <a id="btn-share-wa" href="#" target="_blank" rel="noopener noreferrer"
+                                    class="hidden inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#1ebe5a] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow transition">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.4 1 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.3 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.5 3.5C18.2 1.2 15.2 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.7.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.3z"/></svg>
+                                    <span>WhatsApp</span>
+                                </a>
+                                <a id="btn-share-tg" href="#" target="_blank" rel="noopener noreferrer"
+                                    class="hidden inline-flex items-center gap-1.5 bg-[#229ED9] hover:bg-[#1c8bc2] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow transition">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M11.9 0C5.3 0 0 5.3 0 11.9S5.3 23.8 11.9 23.8 23.8 18.5 23.8 11.9 18.5 0 11.9 0zm5.6 8.2-1.9 9c-.1.7-.5.8-1.1.5l-2.9-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3 5.5-5c.2-.2 0-.3-.3-.1l-6.8 4.3-2.9-.9c-.6-.2-.6-.6.1-.9l11.4-4.4c.5-.2 1 .1.8 1z"/></svg>
+                                    <span>Telegram</span>
+                                </a>
                                 <span id="share-toast" class="hidden text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Pautan disalin!</span>
                             </div>
                         </div>
@@ -228,6 +238,11 @@
                     <div id="quiz-share" class="hidden rounded-xl border border-goldWarm/40 bg-creamSoft/60 p-3.5 text-xs sm:text-sm text-charcoal leading-relaxed space-y-2">
                         <p id="quiz-share-text"></p>
                         <a id="quiz-share-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-bold text-emeraldDeep underline break-all"></a>
+                        <textarea id="quiz-comment-template" readonly rows="3" class="w-full rounded-lg border border-goldWarm/40 bg-white p-2.5 text-xs text-charcoal leading-relaxed"></textarea>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="btn-copy-comment" class="inline-flex items-center gap-1.5 bg-emeraldDeep hover:bg-emeraldLight text-white text-xs font-bold px-4 py-2 rounded-lg transition cursor-pointer">Salin Komen</button>
+                            <span id="comment-toast" class="hidden text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Disalin!</span>
+                        </div>
                     </div>
                 </div>
 
@@ -324,9 +339,6 @@
                 <button type="button" data-rem-lang="id" class="px-3 py-2.5 rounded-xl border border-emeraldDeep/20 text-sm font-bold text-charcoal hover:bg-creamSoft transition cursor-pointer">Indonesia</button>
                 <button type="button" data-rem-lang="en" class="px-3 py-2.5 rounded-xl border border-emeraldDeep/20 text-sm font-bold text-charcoal hover:bg-creamSoft transition cursor-pointer">English</button>
             </div>
-            <button type="button" id="btn-rem-continue" class="w-full px-4 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldLight text-white text-sm font-bold transition cursor-pointer">
-                Teruskan · Lanjutkan · Continue
-            </button>
         </div>
     </div>
 
@@ -1970,7 +1982,24 @@
                 bestScoreBadge.textContent = best !== null ? `Skor Terbaik: ${best}%` : 'Skor Terbaik: -';
             }
 
+            updateMessageShareLinks(lesson);
             startQuiz(lesson);
+        }
+
+        // WhatsApp / Telegram share buttons for the active lesson's video link
+        function updateMessageShareLinks(lesson) {
+            const wa = document.getElementById('btn-share-wa');
+            const tg = document.getElementById('btn-share-tg');
+            if (!wa || !tg) return;
+            const video = lessonVideo(lesson);
+            if (!video) { wa.classList.add('hidden'); tg.classList.add('hidden'); return; }
+            const title = lesson.title[currentLang];
+            const text = `${title} — Madrasah I AM`;
+            const waText = encodeURIComponent(`${text}\n${video.link}`);
+            wa.href = `https://wa.me/?text=${waText}`;
+            tg.href = `https://t.me/share/url?url=${encodeURIComponent(video.link)}&text=${encodeURIComponent(text)}`;
+            wa.classList.remove('hidden');
+            tg.classList.remove('hidden');
         }
 
         const quizProgress = document.getElementById('quiz-progress');
@@ -1982,7 +2011,7 @@
         const quizShareLink = document.getElementById('quiz-share-link');
 
         function startQuiz(lesson) {
-            quizState = { lesson, i: 0, correct: 0, answered: false };
+            quizState = { lesson, i: 0, correct: 0, answered: false, langConfirmed: false, lang: null };
             renderQuizQuestion();
         }
 
@@ -2010,6 +2039,14 @@
 
         function answerQuiz(idx) {
             if (!quizState || quizState.answered) return;
+            if (!quizState.langConfirmed) {
+                openLangPicker(() => {
+                    quizState.langConfirmed = true;
+                    quizState.lang = currentLang;
+                    renderQuizQuestion();
+                });
+                return;
+            }
             const qt = quizT[currentLang];
             const { lesson, i } = quizState;
             const items = lesson.quiz.items;
@@ -2056,6 +2093,35 @@
             }
         });
 
+        const COMMENT_T = {
+            my: {
+                intro: 'Kongsikan pencapaian anda di ruangan komen video YouTube ini. Salin teks di bawah, tambah pengalaman anda, dan hantar.',
+                pass: (t, s, g) => `Alhamdulillah, saya telah lulus kuiz ${t} dengan markah ${s}% (Gred ${g}). Saya berbangga dengan pencapaian ini! Pengalaman saya: `,
+                fail: (t, s) => `Saya telah mengambil kuiz ${t} dengan markah ${s}%. Saya akan ulang kaji dan cuba lagi sehingga lulus! Pengalaman saya: `
+            },
+            id: {
+                intro: 'Bagikan pencapaian Anda di kolom komentar video YouTube ini. Salin teks di bawah, tambahkan pengalaman Anda, lalu kirim.',
+                pass: (t, s, g) => `Alhamdulillah, saya lulus kuis ${t} dengan nilai ${s}% (Predikat ${g}). Saya bangga dengan pencapaian ini! Pengalaman saya: `,
+                fail: (t, s) => `Saya telah mengikuti kuis ${t} dengan nilai ${s}%. Saya akan belajar ulang dan mencoba lagi sampai lulus! Pengalaman saya: `
+            },
+            en: {
+                intro: 'Share your achievement in the comments on this YouTube video. Copy the text below, add your experience, and post it.',
+                pass: (t, s, g) => `Alhamdulillah, I passed the ${t} quiz with a score of ${s}% (Grade ${g}). I am proud of this achievement! My experience: `,
+                fail: (t, s) => `I took the ${t} quiz and scored ${s}%. I will review and try again until I pass! My experience: `
+            }
+        };
+        const quizCommentTemplate = document.getElementById('quiz-comment-template');
+        const commentToast = document.getElementById('comment-toast');
+        const btnCopyComment = document.getElementById('btn-copy-comment');
+        if (btnCopyComment) {
+            btnCopyComment.addEventListener('click', () => {
+                quizCommentTemplate.select();
+                document.execCommand('copy');
+                commentToast.classList.remove('hidden');
+                setTimeout(() => commentToast.classList.add('hidden'), 2000);
+            });
+        }
+
         function finishQuiz() {
             const qt = quizT[currentLang];
             const { lesson, correct } = quizState;
@@ -2068,7 +2134,7 @@
             if (!alreadyPassed) {
                 quizLogs.unshift({
                     lessonId: lesson.id,
-                    lang: currentLang,
+                    lang: quizState.lang || currentLang,
                     attempt: quizLogs.filter(l => l.lessonId === lesson.id).length + 1,
                     score,
                     passed,
@@ -2076,7 +2142,7 @@
                 });
                 saveQuizLogs();
                 renderQuizHistory();
-                MIAM.addQuizLog(lesson.id, score, currentLang).catch(err => console.error(err));
+                MIAM.addQuizLog(lesson.id, score, quizState.lang || currentLang).catch(err => console.error(err));
             }
 
             if (passed && !completedIds.includes(lesson.id)) {
@@ -2097,7 +2163,14 @@
 
             const shareVideo = lessonVideo(lesson);
             if (shareVideo) {
-                quizShareText.textContent = qt.shareText;
+                const ct = COMMENT_T[currentLang];
+                const topicTitle = lesson.title[currentLang];
+                const gradeLabel = GRADE_T[currentLang][gradeKey(score, lesson.quiz.pass)];
+                quizShareText.textContent = ct.intro;
+                quizCommentTemplate.value = passed
+                    ? ct.pass(topicTitle, score, gradeLabel)
+                    : ct.fail(topicTitle, score);
+                commentToast.classList.add('hidden');
                 quizShareLink.href = shareVideo.link;
                 quizShareLink.textContent = `▶ ${qt.shareLink}: ${shareVideo.link}`;
                 quizShare.classList.remove('hidden');
@@ -2208,6 +2281,7 @@
             renderActiveLesson();
             renderLessonList();
             renderQuizHistory();
+            updateMessageShareLinks(lessons.find(l => l.id === activeLessonId) || lessons[0]);
         }
 
         // Event Listeners — Pengesahan & Reset Bahasa
@@ -2331,11 +2405,10 @@
             });
         }
 
-        // Peringatan bahasa: dipaparkan setiap kali pelajar hadir (sekali setiap muat semula)
+        // Peringatan bahasa: wajib pilih sebelum belajar / menjawab kuiz
+        let langPickerCb = null;
         let langReminderShown = false;
-        function showLangReminder() {
-            if (langReminderShown) return;
-            langReminderShown = true;
+        function openLangPicker(cb) {
             const cur = lockedLang || currentLang;
             const rm = document.getElementById('lang-reminder-modal');
             const curEl = document.getElementById('lang-reminder-current');
@@ -2345,7 +2418,14 @@
                 b.classList.toggle('bg-goldWarm', on);
                 b.classList.toggle('text-emeraldDark', on);
             });
+            langPickerCb = cb || null;
             rm.classList.remove('hidden');
+        }
+        // Shown once each time the portal loads after sign-in
+        function showLangReminder() {
+            if (langReminderShown) return;
+            langReminderShown = true;
+            openLangPicker(null);
         }
         document.querySelectorAll('[data-rem-lang]').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -2354,10 +2434,10 @@
                 localStorage.setItem('miam_locked_lang', chosen);
                 document.getElementById('lang-reminder-modal').classList.add('hidden');
                 applyLanguage(chosen);
+                const cb = langPickerCb;
+                langPickerCb = null;
+                if (cb) cb();
             });
-        });
-        document.getElementById('btn-rem-continue').addEventListener('click', () => {
-            document.getElementById('lang-reminder-modal').classList.add('hidden');
         });
 
         // Init
