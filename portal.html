@@ -265,11 +265,12 @@
                                     <th id="qh-score" class="py-2.5 px-3 font-bold">Markah</th>
                                     <th id="qh-grade" class="py-2.5 px-3 font-bold">Gred</th>
                                     <th id="qh-feedback" class="py-2.5 px-3 font-bold">Maklum Balas</th>
+                                    <th id="qh-share" class="py-2.5 px-3 font-bold">Kongsi</th>
                                 </tr>
                             </thead>
                             <tbody id="quiz-history-body" class="divide-y divide-creamCard">
                                 <tr>
-                                    <td id="qh-empty" colspan="7" class="py-4 px-3 text-center text-charcoal/50 italic">Belum ada rekod kuiz. Jawab kuiz di atas untuk mula mencatat kemajuan anda.</td>
+                                    <td id="qh-empty" colspan="8" class="py-4 px-3 text-center text-charcoal/50 italic">Belum ada rekod kuiz. Jawab kuiz di atas untuk mula mencatat kemajuan anda.</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1875,9 +1876,9 @@
             en: { 'A+': 'A+', 'A': 'A', 'B': 'B', pass: 'Pass', fail: 'Review the course and try again' }
         };
         const quizHistT = {
-            my: { title: 'Rekod Prestasi, Ulangan & Maklum Balas Kuiz', sub: 'Semua percubaan kuiz anda disimpan secara automatik dalam pelayar ini.', date: 'Tarikh & Masa', topic: 'Topik', lang: 'Bahasa Kuiz', attempt: 'Ulangan', score: 'Markah', grade: 'Gred', feedback: 'Maklum Balas', empty: 'Belum ada rekod kuiz. Jawab kuiz di atas untuk mula mencatat kemajuan anda.', passed: 'Lulus — modul selesai', retry: 'Tidak lulus — ulang kaji & cuba lagi' },
-            id: { title: 'Catatan Prestasi, Percobaan & Umpan Balik Kuis', sub: 'Semua percobaan kuis Anda disimpan otomatis di peramban ini.', date: 'Tanggal & Waktu', topic: 'Topik', lang: 'Bahasa Kuis', attempt: 'Percobaan', score: 'Nilai', grade: 'Predikat', feedback: 'Umpan Balik', empty: 'Belum ada catatan kuis. Jawab kuis di atas untuk mulai mencatat kemajuan Anda.', passed: 'Lulus — modul selesai', retry: 'Tidak lulus — pelajari ulang & coba lagi' },
-            en: { title: 'Quiz Results, Attempts & Feedback', sub: 'All your quiz attempts are saved automatically in this browser.', date: 'Date & Time', topic: 'Topic', lang: 'Quiz Language', attempt: 'Attempt', score: 'Score', grade: 'Grade', feedback: 'Feedback', empty: 'No quiz records yet. Answer the quiz above to start tracking your progress.', passed: 'Passed — module complete', retry: 'Not passed — review the course and try again' }
+            my: { title: 'Rekod Prestasi, Ulangan & Maklum Balas Kuiz', sub: 'Semua percubaan kuiz anda disimpan secara automatik dalam pelayar ini.', date: 'Tarikh & Masa', topic: 'Topik', lang: 'Bahasa Kuiz', attempt: 'Ulangan', score: 'Markah', grade: 'Gred', feedback: 'Maklum Balas', share: 'Kongsi', empty: 'Belum ada rekod kuiz. Jawab kuiz di atas untuk mula mencatat kemajuan anda.', passed: 'Lulus — modul selesai', retry: 'Tidak lulus — ulang kaji & cuba lagi' },
+            id: { title: 'Catatan Prestasi, Percobaan & Umpan Balik Kuis', sub: 'Semua percobaan kuis Anda disimpan otomatis di peramban ini.', date: 'Tanggal & Waktu', topic: 'Topik', lang: 'Bahasa Kuis', attempt: 'Percobaan', score: 'Nilai', grade: 'Predikat', feedback: 'Umpan Balik', share: 'Bagikan', empty: 'Belum ada catatan kuis. Jawab kuis di atas untuk mulai mencatat kemajuan Anda.', passed: 'Lulus — modul selesai', retry: 'Tidak lulus — pelajari ulang & coba lagi' },
+            en: { title: 'Quiz Results, Attempts & Feedback', sub: 'All your quiz attempts are saved automatically in this browser.', date: 'Date & Time', topic: 'Topic', lang: 'Quiz Language', attempt: 'Attempt', score: 'Score', grade: 'Grade', feedback: 'Feedback', share: 'Share', empty: 'No quiz records yet. Answer the quiz above to start tracking your progress.', passed: 'Passed — module complete', retry: 'Not passed — review the course and try again' }
         };
 
         // Grade bands: A+ 95+, A 90+, B 85+, pass mark and above = Pass, below = Not yet passed
@@ -1888,23 +1889,60 @@
             return score >= pass ? 'pass' : 'fail';
         }
 
+        // Video for a specific language (used by history rows, which may be in another language)
+        function logVideo(lesson, lang) {
+            if (lesson.videos) return lesson.videos[lang] || null;
+            return videoByLang[lang] || null;
+        }
+
+        function logCommentText(log, lesson, lang) {
+            const ct = COMMENT_T[lang];
+            const topic = lesson ? lesson.title[lang] : log.lessonId;
+            const pass = lesson ? lesson.quiz.pass : 70;
+            return log.passed
+                ? ct.pass(topic, log.score, GRADE_T[lang][gradeKey(log.score, pass)])
+                : ct.fail(topic, log.score);
+        }
+
+        document.getElementById('quiz-history-body').addEventListener('click', e => {
+            const btn = e.target.closest('[data-copy-text]');
+            if (!btn) return;
+            const ta = document.getElementById('quiz-comment-template');
+            ta.value = decodeURIComponent(btn.dataset.copyText);
+            ta.select();
+            document.execCommand('copy');
+            const label = btn.textContent;
+            btn.textContent = 'Disalin!';
+            setTimeout(() => { btn.textContent = label; }, 1500);
+        });
+
         function renderQuizHistory() {
             const tbody = document.getElementById('quiz-history-body');
             if (!tbody) return;
             const h = quizHistT[currentLang];
             const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
             set('qh-title', h.title); set('qh-sub', h.sub); set('qh-date', h.date); set('qh-topic', h.topic);
-            set('qh-lang', h.lang); set('qh-attempt', h.attempt); set('qh-score', h.score); set('qh-grade', h.grade); set('qh-feedback', h.feedback);
+            set('qh-lang', h.lang); set('qh-attempt', h.attempt); set('qh-score', h.score); set('qh-grade', h.grade); set('qh-feedback', h.feedback); set('qh-share', h.share);
             if (quizLogs.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="py-4 px-3 text-center text-charcoal/50 italic">${h.empty}</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="8" class="py-4 px-3 text-center text-charcoal/50 italic">${h.empty}</td></tr>`;
                 return;
             }
-            tbody.innerHTML = quizLogs.slice(0, 30).map(log => {
+            tbody.innerHTML = quizLogs.slice(0, 30).map((log, idx) => {
                 const lesson = [...lessons, ...archivedLessons].find(x => x.id === log.lessonId);
                 const topic = lesson ? lesson.title[currentLang] : log.lessonId;
                 const pass = lesson ? lesson.quiz.pass : 70;
                 const gk = gradeKey(log.score, pass);
                 const langLabel = log.lang ? LANG_NAMES[log.lang] : '—';
+                const sLang = log.lang || currentLang;
+                const sVideo = lesson ? logVideo(lesson, sLang) : null;
+                const sText = logCommentText(log, lesson, sLang);
+                const waHref = sVideo ? `https://wa.me/?text=${encodeURIComponent(sText + '\n' + sVideo.link)}` : '';
+                const tgHref = sVideo ? `https://t.me/share/url?url=${encodeURIComponent(sVideo.link)}&text=${encodeURIComponent(sText)}` : '';
+                const shareCell = `<td class="py-2.5 px-3"><div class="flex flex-wrap gap-1.5">
+                        <button type="button" data-copy-text="${encodeURIComponent(sText)}" class="bg-emeraldDeep hover:bg-emeraldLight text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition cursor-pointer">Salin Komen</button>
+                        ${sVideo ? `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="bg-[#25D366] hover:bg-[#1ebe5a] text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">WhatsApp</a>
+                        <a href="${tgHref}" target="_blank" rel="noopener noreferrer" class="bg-[#229ED9] hover:bg-[#1c8bc2] text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">Telegram</a>` : ''}
+                    </div></td>`;
                 return `
                 <tr>
                     <td class="py-2.5 px-3 font-mono text-[11px] whitespace-nowrap">${log.time}</td>
@@ -1914,6 +1952,7 @@
                     <td class="py-2.5 px-3 font-bold ${log.passed ? 'text-emerald-700' : 'text-amber-700'}">${log.score}%</td>
                     <td class="py-2.5 px-3 font-bold ${log.passed ? 'text-emerald-700' : 'text-amber-700'}">${GRADE_T[currentLang][gk]}</td>
                     <td class="py-2.5 px-3">${log.passed ? h.passed : '—'}</td>
+                    ${shareCell}
                 </tr>`;
             }).join('');
         }
