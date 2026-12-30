@@ -2052,6 +2052,25 @@
             id: { topic: 'Topik', attempt: 'Percobaan', score: 'Nilai', grade: 'Predikat', date: 'Tanggal' },
             en: { topic: 'Topic', attempt: 'Attempt', score: 'Score', grade: 'Grade', date: 'Date' }
         };
+        const RESULT_INTRO_T = {
+            my: 'Saya telah mengambil kuiz di Madrasah I AM dan ini keputusan saya:',
+            id: 'Saya telah mengikuti kuis di Madrasah I AM dan ini hasil saya:',
+            en: 'I have taken the quiz at Madrasah I AM and this is my result:'
+        };
+        function resultShareText(lesson, score, lang, attempt, time) {
+            const r = ROW_SHARE_T[lang];
+            const grade = GRADE_T[lang][gradeKey(score, lesson.quiz.pass)];
+            return [
+                RESULT_INTRO_T[lang],
+                `${r.topic}: ${lesson.title[lang]}`,
+                `${r.attempt}: #${attempt}`,
+                `${r.score}: ${score}%`,
+                `${r.grade}: ${grade}`,
+                `${r.date}: ${time}`,
+                '',
+                'Madrasah I AM - https://madrasahiam.org'
+            ].join('\n');
+        }
         function logShareText(log, lesson, lang) {
             const r = ROW_SHARE_T[lang];
             const pass = lesson ? lesson.quiz.pass : 70;
@@ -2314,6 +2333,24 @@
         };
         const quizCommentTemplate = document.getElementById('quiz-comment-template');
         const commentToast = document.getElementById('comment-toast');
+        const quizYtBtnEl = document.getElementById('quiz-yt-button');
+        if (quizYtBtnEl) {
+            quizYtBtnEl.addEventListener('click', () => {
+                const text = quizCommentTemplate.value;
+                if (!text) return;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).catch(() => {
+                        quizCommentTemplate.select();
+                        document.execCommand('copy');
+                    });
+                } else {
+                    quizCommentTemplate.select();
+                    document.execCommand('copy');
+                }
+                commentToast.classList.remove('hidden');
+                setTimeout(() => commentToast.classList.add('hidden'), 2500);
+            });
+        }
         const btnCopyComment = document.getElementById('btn-copy-comment');
         if (btnCopyComment) {
             btnCopyComment.addEventListener('click', () => {
@@ -2366,12 +2403,9 @@
             const shareVideo = lessonVideo(lesson);
             if (shareVideo) {
                 const ct = COMMENT_T[currentLang];
-                const topicTitle = lesson.title[currentLang];
-                const gradeLabel = GRADE_T[currentLang][gradeKey(score, lesson.quiz.pass)];
                 quizShareText.textContent = ct.intro;
-                quizCommentTemplate.value = passed
-                    ? ct.pass(topicTitle, score, gradeLabel)
-                    : ct.fail(topicTitle, score);
+                quizCommentTemplate.value = resultShareText(lesson, score, currentLang,
+                    quizLogs.filter(l => l.lessonId === lesson.id).length, formatDateTime(new Date()));
                 commentToast.classList.add('hidden');
                 quizShareLink.href = shareVideo.link;
                 quizShareLink.textContent = `▶ ${qt.shareLink}: ${shareVideo.link}`;
