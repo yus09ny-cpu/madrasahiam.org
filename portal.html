@@ -2068,6 +2068,7 @@
             ].join('\n');
         }
 
+        const quizYtTableT = { my: 'YouTube', id: 'YouTube', en: 'YouTube' };
         function renderQuizHistory() {
             const tbody = document.getElementById('quiz-history-body');
             if (!tbody) return;
@@ -2087,7 +2088,12 @@
                 const langLabel = log.lang ? LANG_NAMES[log.lang] : '—';
                 const sLang = log.lang || currentLang;
                 const waHref = `https://wa.me/?text=${encodeURIComponent(logShareText(log, lesson, sLang))}`;
-                const shareCell = `<td class="py-2.5 px-3"><a href="${waHref}" target="_blank" rel="noopener noreferrer" class="inline-flex bg-[#25D366] hover:bg-[#1ebe5a] text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition whitespace-nowrap">WhatsApp</a></td>`;
+                // YouTube button: the video of this lesson in the language the attempt was taken in
+                const attemptVideo = lesson ? (lesson.videos ? lesson.videos[sLang] : videoByLang[sLang]) : null;
+                const ytBtn = attemptVideo
+                    ? `<a href="${attemptVideo.link}" target="_blank" rel="noopener noreferrer" class="inline-flex bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition whitespace-nowrap">${quizYtTableT[currentLang]}</a>`
+                    : '';
+                const shareCell = `<td class="py-2.5 px-3"><div class="flex flex-col gap-1.5 items-start"><a href="${waHref}" target="_blank" rel="noopener noreferrer" class="inline-flex bg-[#25D366] hover:bg-[#1ebe5a] text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition whitespace-nowrap">WhatsApp</a>${ytBtn}</div></td>`;
                 return `
                 <tr>
                     <td class="py-2.5 px-3 font-mono text-[11px] whitespace-nowrap">${log.time}</td>
