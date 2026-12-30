@@ -196,10 +196,6 @@
                                     <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
                                     <span data-i18n="openYtBtn">Buka di YouTube</span>
                                 </a>
-                                <a id="active-channel-link" href="https://www.youtube.com/@madrasahiam" target="_blank" rel="noopener noreferrer"
-                                   class="inline-flex items-center gap-2 bg-white hover:bg-creamCard border border-red-600/40 text-red-700 text-xs font-bold px-4 py-2.5 rounded-xl transition">
-                                    <span id="active-channel-text">Saluran @madrasahiam</span>
-                                </a>
                                 <button type="button" id="btn-share-lesson"
                                     class="inline-flex items-center gap-1.5 bg-white hover:bg-creamCard border border-emeraldDeep/20 text-emeraldDeep text-xs font-bold px-4 py-2.5 rounded-xl transition cursor-pointer">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
@@ -468,11 +464,6 @@
         };
 
         // Per-lesson video; falls back to the Kursus Akidah videos
-        const channelByLang = {
-            my: { url: 'https://www.youtube.com/@madrasahiam', label: 'Saluran @madrasahiam' },
-            id: { url: 'https://www.youtube.com/@madrasahiamid', label: 'Saluran @madrasahiamid' },
-            en: { url: 'https://www.youtube.com/@madrasahiam_en', label: 'Channel @madrasahiam_en' }
-        };
         function lessonVideo(lesson) {
             if (!lesson) return null;
             if (lesson.videos) return lesson.videos[currentLang] || null;
@@ -2153,12 +2144,6 @@
             const v = lessonVideo(lesson);
             const noVideoNote = { my: ' Video untuk bahasa ini akan datang.', id: ' Video untuk bahasa ini akan segera hadir.', en: ' The video in this language is coming soon.' };
             activeDesc.textContent = lesson.desc[currentLang] + (v ? '' : noVideoNote[currentLang]);
-            const chEl = document.getElementById('active-channel-link');
-            const chTextEl = document.getElementById('active-channel-text');
-            if (chEl && channelByLang[currentLang]) {
-                chEl.href = channelByLang[currentLang].url;
-                if (chTextEl) chTextEl.textContent = channelByLang[currentLang].label;
-            }
             if (v) {
                 if (iframeEl.src !== v.embed) iframeEl.src = v.embed;
                 ytLinkEl.href = v.link;
