@@ -2356,14 +2356,21 @@
                 if (!lastResultShareArgs) return;
                 const text = resultShareText(...lastResultShareArgs);
                 quizCommentTemplate.value = text;
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(text).catch(() => {
-                        quizCommentTemplate.select();
-                        document.execCommand('copy');
-                    });
-                } else {
-                    quizCommentTemplate.select();
-                    document.execCommand('copy');
+                // Copy synchronously inside the click, before the new YouTube tab takes focus
+                const tmp = document.createElement('textarea');
+                tmp.value = text;
+                tmp.setAttribute('readonly', '');
+                tmp.style.position = 'fixed';
+                tmp.style.opacity = '0';
+                tmp.style.top = '0';
+                document.body.appendChild(tmp);
+                tmp.select();
+                tmp.setSelectionRange(0, text.length);
+                let copied = false;
+                try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
+                document.body.removeChild(tmp);
+                if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).catch(() => {});
                 }
                 commentToast.classList.remove('hidden');
                 setTimeout(() => commentToast.classList.add('hidden'), 2500);
