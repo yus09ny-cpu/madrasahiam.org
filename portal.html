@@ -241,6 +241,10 @@
                         <textarea id="quiz-comment-template" readonly rows="3" class="w-full rounded-lg border border-goldWarm/40 bg-white p-2.5 text-xs text-charcoal leading-relaxed"></textarea>
                         <div class="flex flex-wrap items-center gap-2">
                             <button type="button" id="btn-copy-comment" class="inline-flex items-center gap-1.5 bg-emeraldDeep hover:bg-emeraldLight text-white text-xs font-bold px-4 py-2 rounded-lg transition cursor-pointer">Salin Komen</button>
+                            <a id="quiz-yt-button" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-4 py-2 rounded-lg shadow transition">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                                <span id="quiz-yt-button-text"></span>
+                            </a>
                             <span id="comment-toast" class="hidden text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Disalin!</span>
                         </div>
                     </div>
@@ -2280,6 +2284,11 @@
             }
         });
 
+        const quizYtButtonT = {
+            my: 'Tonton Video & Kongsi Komen di YouTube',
+            id: 'Tonton Video & Kirim Komentar di YouTube',
+            en: 'Watch the Video & Post Your Comment on YouTube'
+        };
         const COMMENT_T = {
             my: {
                 intro: 'Kongsikan pencapaian anda di ruangan komen video YouTube ini. Salin teks di bawah, tambah pengalaman anda, dan hantar.',
@@ -2360,6 +2369,10 @@
                 commentToast.classList.add('hidden');
                 quizShareLink.href = shareVideo.link;
                 quizShareLink.textContent = `▶ ${qt.shareLink}: ${shareVideo.link}`;
+                const quizYtBtn = document.getElementById('quiz-yt-button');
+                document.getElementById('quiz-yt-button-text').textContent = quizYtButtonT[currentLang];
+                quizYtBtn.href = shareVideo.link;
+                quizYtBtn.classList.remove('hidden');
                 quizShare.classList.remove('hidden');
             } else {
                 quizShare.classList.add('hidden');
