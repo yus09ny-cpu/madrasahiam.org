@@ -2053,15 +2053,32 @@
             en: { topic: 'Topic', attempt: 'Attempt', score: 'Score', grade: 'Grade', date: 'Date' }
         };
         const RESULT_INTRO_T = {
-            my: 'Saya telah mengambil kuiz di Madrasah I AM dan ini keputusan saya:',
-            id: 'Saya telah mengikuti kuis di Madrasah I AM dan ini hasil saya:',
-            en: 'I have taken the quiz at Madrasah I AM and this is my result:'
+            my: [
+                'Saya telah mengambil kuiz di Madrasah I AM dan ini keputusan saya:',
+                'Alhamdulillah, saya telah menduduki kuiz di Madrasah I AM. Inilah keputusan saya:',
+                'Saya baru sahaja mengambil kuiz di Madrasah I AM. Ini hasil saya:',
+                'Ini keputusan kuiz saya di Madrasah I AM:'
+            ],
+            id: [
+                'Saya telah mengikuti kuis di Madrasah I AM dan ini hasil saya:',
+                'Alhamdulillah, saya sudah mengerjakan kuis di Madrasah I AM. Ini hasil saya:',
+                'Saya baru saja mengikuti kuis di Madrasah I AM. Berikut hasil saya:',
+                'Ini hasil kuis saya di Madrasah I AM:'
+            ],
+            en: [
+                'I have taken the quiz at Madrasah I AM and this is my result:',
+                'Alhamdulillah, I just completed a quiz at Madrasah I AM. Here is my result:',
+                'I recently took a quiz at Madrasah I AM. This is how I did:',
+                'Here is my quiz result from Madrasah I AM:'
+            ]
         };
+        const pickIntro = lang => RESULT_INTRO_T[lang][Math.floor(Math.random() * RESULT_INTRO_T[lang].length)];
+        let lastResultShareArgs = null;
         function resultShareText(lesson, score, lang, attempt, time) {
             const r = ROW_SHARE_T[lang];
             const grade = GRADE_T[lang][gradeKey(score, lesson.quiz.pass)];
             return [
-                RESULT_INTRO_T[lang],
+                pickIntro(lang),
                 `${r.topic}: ${lesson.title[lang]}`,
                 `${r.attempt}: #${attempt}`,
                 `${r.score}: ${score}%`,
@@ -2336,8 +2353,9 @@
         const quizYtBtnEl = document.getElementById('quiz-yt-button');
         if (quizYtBtnEl) {
             quizYtBtnEl.addEventListener('click', () => {
-                const text = quizCommentTemplate.value;
-                if (!text) return;
+                if (!lastResultShareArgs) return;
+                const text = resultShareText(...lastResultShareArgs);
+                quizCommentTemplate.value = text;
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                     navigator.clipboard.writeText(text).catch(() => {
                         quizCommentTemplate.select();
@@ -2404,8 +2422,9 @@
             if (shareVideo) {
                 const ct = COMMENT_T[currentLang];
                 quizShareText.textContent = ct.intro;
-                quizCommentTemplate.value = resultShareText(lesson, score, currentLang,
-                    quizLogs.filter(l => l.lessonId === lesson.id).length, formatDateTime(new Date()));
+                lastResultShareArgs = [lesson, score, currentLang,
+                    quizLogs.filter(l => l.lessonId === lesson.id).length, formatDateTime(new Date())];
+                quizCommentTemplate.value = resultShareText(...lastResultShareArgs);
                 commentToast.classList.add('hidden');
                 quizShareLink.href = shareVideo.link;
                 quizShareLink.textContent = `▶ ${qt.shareLink}: ${shareVideo.link}`;
