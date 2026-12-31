@@ -985,7 +985,12 @@
         });
 
         // Language switcher listeners
-        document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => applyLanguage(btn.dataset.lang)));
+        document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => {
+            const chosen = btn.dataset.lang;
+            if (!i18n[chosen]) return;
+            try { localStorage.setItem('miam_ui_lang', chosen); } catch (e) {}
+            applyLanguage(chosen);
+        }));
 
         // Quiz listeners
         document.getElementById('btn-toggle-quiz').addEventListener('click', () => {
@@ -1133,8 +1138,15 @@
             updateInfaqVisibility();
         });
 
-        // Init
-        applyLanguage('my');
+        // Init: ikut pilihan bahasa dari portal (miam_locked_lang), kemudian pilihan terakhir di halaman ini (miam_ui_lang)
+        function getInitialLang() {
+            let saved = null;
+            try {
+                saved = localStorage.getItem('miam_locked_lang') || localStorage.getItem('miam_ui_lang');
+            } catch (e) {}
+            return (saved && i18n[saved]) ? saved : 'my';
+        }
+        applyLanguage(getInitialLang());
         updateFacultyConditionals();
         updateInfaqVisibility();
     </script>
