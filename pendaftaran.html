@@ -1147,8 +1147,50 @@
             return (saved && i18n[saved]) ? saved : 'my';
         }
         applyLanguage(getInitialLang());
+
+        // Popup peringatan pilih bahasa: muncul jika belum ada pilihan bahasa (portal atau halaman ini)
+        // Dibungkus DOMContentLoaded kerana modal berada di hujung <body>, selepas script ini.
+        document.addEventListener('DOMContentLoaded', () => {
+        const langPickModal = document.getElementById('lang-pick-modal');
+        function hasSavedLang() {
+            try {
+                return !!(localStorage.getItem('miam_locked_lang') || localStorage.getItem('miam_ui_lang'));
+            } catch (e) { return true; }
+        }
+        function closeLangPick() { langPickModal.classList.add('hidden'); }
+        function showLangPick() { langPickModal.classList.remove('hidden'); }
+        document.querySelectorAll('[data-pick-lang]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const chosen = btn.dataset.pickLang;
+                if (!i18n[chosen]) return;
+                try { localStorage.setItem('miam_ui_lang', chosen); } catch (e) {}
+                applyLanguage(chosen);
+                closeLangPick();
+            });
+        });
+        document.getElementById('lang-pick-close')?.addEventListener('click', closeLangPick);
+        if (!hasSavedLang()) showLangPick();
+        });
         updateFacultyConditionals();
         updateInfaqVisibility();
     </script>
+    <!-- Popup peringatan pilih bahasa -->
+    <div id="lang-pick-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 space-y-4">
+            <h3 class="font-serif text-2xl font-bold text-emeraldDeep">Pilih Bahasa Pendaftaran</h3>
+            <p class="text-sm text-charcoal/80 leading-relaxed">
+                Sila pilih bahasa anda sebelum mengisi borang. Bahasa yang dipilih akan digunakan untuk pendaftaran dan kelas anda.
+            </p>
+            <p class="text-xs text-charcoal/60 leading-relaxed">
+                Pilih bahasa anda sebelum mengisi borang. · Please choose your language before filling in the form.
+            </p>
+            <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-pick-lang="my" class="px-3 py-2.5 rounded-xl border border-emeraldDeep/20 text-sm font-bold text-charcoal hover:bg-creamSoft transition cursor-pointer">Melayu</button>
+                <button type="button" data-pick-lang="id" class="px-3 py-2.5 rounded-xl border border-emeraldDeep/20 text-sm font-bold text-charcoal hover:bg-creamSoft transition cursor-pointer">Indonesia</button>
+                <button type="button" data-pick-lang="en" class="px-3 py-2.5 rounded-xl border border-emeraldDeep/20 text-sm font-bold text-charcoal hover:bg-creamSoft transition cursor-pointer">English</button>
+            </div>
+            <button type="button" id="lang-pick-close" class="w-full text-xs font-semibold text-charcoal/60 hover:text-emeraldDeep underline underline-offset-2 cursor-pointer">Tutup</button>
+        </div>
+    </div>
 </body>
 </html>
